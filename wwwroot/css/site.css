@@ -1,0 +1,166 @@
+/* Premium Rent a Car — Cyberpunk / neon tema (Bootstrap 5 CDN ile birlikte) */
+
+:root {
+  --cyber-bg: #0b0f14;
+  --cyber-panel: #121a24;
+  --neon-cyan: #00f3ff;
+  --neon-pink: #ff007f;
+  --neon-green: #39ff14;
+  --neon-amber: #ffb020;
+}
+
+html {
+  font-size: 15px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(0, 243, 255, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 110% 10%, rgba(255, 0, 127, 0.12), transparent 50%),
+    linear-gradient(180deg, #070a0f, var(--cyber-bg) 40%, #05060a);
+  color: #e7eef7;
+}
+
+main {
+  padding-bottom: 4rem;
+}
+
+a {
+  color: var(--neon-cyan);
+}
+
+a:hover {
+  color: #7df9ff;
+}
+
+/* Navbar gradient */
+.cyber-navbar {
+  background: linear-gradient(90deg, rgba(0, 243, 255, 0.18), rgba(255, 0, 127, 0.18), rgba(57, 255, 20, 0.12)) !important;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.35) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.cyber-navbar .navbar-brand {
+  color: #fff !important;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 18px rgba(0, 243, 255, 0.55);
+}
+
+.cyber-navbar .nav-link {
+  color: #f4f7ff !important;
+}
+
+.cyber-navbar .nav-link:hover {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 12px rgba(0, 243, 255, 0.55);
+}
+
+/* Cards */
+.cyber-card {
+  background: linear-gradient(145deg, rgba(18, 26, 36, 0.92), rgba(10, 14, 20, 0.92));
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  border-radius: 1rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 0, 127, 0.08) inset;
+}
+
+.cyber-card:hover {
+  border-color: rgba(255, 0, 127, 0.45);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(0, 243, 255, 0.12);
+}
+
+.neon-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 18px rgba(0, 243, 255, 0.45);
+}
+
+.neon-text-pink {
+  color: var(--neon-pink);
+  text-shadow: 0 0 18px rgba(255, 0, 127, 0.45);
+}
+
+.neon-text-green {
+  color: var(--neon-green);
+  text-shadow: 0 0 18px rgba(57, 255, 20, 0.45);
+}
+
+/* Buttons */
+.btn-neon-cyan {
+  background: linear-gradient(90deg, #00d8ff, #00f3ff);
+  color: #041016 !important;
+  border: 0;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(0, 243, 255, 0.35);
+}
+
+.btn-neon-cyan:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 28px rgba(0, 243, 255, 0.55);
+}
+
+.btn-neon-pink {
+  background: linear-gradient(90deg, #ff007f, #ff4aa3);
+  color: #fff !important;
+  border: 0;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(255, 0, 127, 0.35);
+}
+
+.btn-neon-pink:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 0 28px rgba(255, 0, 127, 0.55);
+}
+
+.btn-outline-neon {
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0, 243, 255, 0.55);
+  background: transparent;
+}
+
+.btn-outline-neon:hover {
+  background: rgba(0, 243, 255, 0.12);
+  color: #fff;
+}
+
+/* Form controls */
+.cyber-form .form-control,
+.cyber-form .form-select {
+  background-color: rgba(5, 8, 12, 0.75);
+  color: #eef6ff;
+  border: 1px solid rgba(0, 243, 255, 0.35);
+}
+
+.cyber-form .form-control:focus,
+.cyber-form .form-select:focus {
+  border-color: rgba(255, 0, 127, 0.65);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.18), 0 0 22px rgba(0, 243, 255, 0.18);
+  background-color: rgba(5, 8, 12, 0.9);
+  color: #fff;
+}
+
+.cyber-form label {
+  color: #cfe6ff;
+}
+
+/* Availability pulse */
+.pulse-available {
+  animation: pulseGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 rgba(57, 255, 20, 0);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(57, 255, 20, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(57, 255, 20, 0);
+  }
+}
+
+.footer-cyber {
+  border-top: 1px solid rgba(0, 243, 255, 0.22);
+  color: rgba(231, 238, 247, 0.65);
+}

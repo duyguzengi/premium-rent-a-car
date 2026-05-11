@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Kirmizi coupe">
+  <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#e03131"/></linearGradient></defs>
+  <rect width="320" height="200" fill="#fff5f5"/>
+  <path d="M40 125 L120 82 L240 78 L285 108 L290 125 Z" fill="url(#gr)"/>
+  <rect x="130" y="95" width="110" height="32" rx="8" fill="#c92a2a"/>
+  <circle cx="95" cy="155" r="22" fill="#212529"/><circle cx="235" cy="155" r="22" fill="#212529"/>
+</svg>

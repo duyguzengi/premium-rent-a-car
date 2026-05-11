@@ -1,0 +1,59 @@
+@model MvcMimarisi.Models.Rental
+@{
+    ViewData["Title"] = "Kiralama Olustur";
+    var noCars = ViewBag.NoCars as bool? == true;
+}
+
+<h1 class="neon-text-pink mb-3">Kiralama Olustur</h1>
+
+@if (noCars)
+{
+    <div class="alert alert-warning border border-warning text-dark">
+        Musait arac kalmadi. Yonetim icin yeni arac ekleyin veya bir kiralamayi silerek araci musait yapin.
+    </div>
+    <a class="btn btn-outline-neon" asp-controller="Cars" asp-action="Index">Araclara Git</a>
+}
+else
+{
+    <div class="cyber-card p-4 col-lg-8">
+        <form asp-action="Create" class="cyber-form row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger col-12"></div>
+            <div class="col-12">
+                <label asp-for="CarId" class="form-label"></label>
+                <select asp-for="CarId" class="form-select" asp-items="ViewBag.CarId"></select>
+                <span asp-validation-for="CarId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="CustomerFullName" class="form-label"></label>
+                <input asp-for="CustomerFullName" class="form-control" />
+                <span asp-validation-for="CustomerFullName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="CustomerTcNumber" class="form-label"></label>
+                <input asp-for="CustomerTcNumber" class="form-control" maxlength="11" inputmode="numeric" />
+                <span asp-validation-for="CustomerTcNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="StartDate" class="form-label"></label>
+                <input asp-for="StartDate" class="form-control" type="date" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="EndDate" class="form-label"></label>
+                <input asp-for="EndDate" class="form-control" type="date" />
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+            <div class="col-12 small text-secondary">
+                Toplam tutar sunucuda hesaplanir: <code>(Bitis - Baslangic).Gun * Arac.GunlukFiyat</code>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-neon-cyan">Kaydet</button>
+                <a asp-action="Index" class="btn btn-outline-neon ms-2">Iptal</a>
+            </div>
+        </form>
+    </div>
+}
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

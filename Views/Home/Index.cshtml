@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="text-center py-4">
+    <p class="text-uppercase small neon-text-pink mb-2">Universite Projesi · ASP.NET Core MVC 8</p>
+    <h1 class="display-4 fw-bold neon-text-cyan mb-3">Premium Rent a Car</h1>
+    <p class="lead text-secondary col-lg-8 mx-auto">
+        Marka &rarr; Arac &rarr; Kiralama zinciri Code-First ile modellenmistir.
+        Neon arayuz, gercek gorsel baglantilari ve guclu dogrulama ile juri savunmasina hazir.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+        <a class="btn btn-lg btn-neon-cyan px-4" asp-controller="Cars" asp-action="Index">Araclari Kesfet</a>
+        <a class="btn btn-lg btn-neon-pink px-4" asp-controller="Rentals" asp-action="Create">Hemen Kirala</a>
+        <a class="btn btn-lg btn-outline-neon px-4" asp-controller="Brands" asp-action="Index">Markalar</a>
+    </div>
+</section>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-4">
+        <div class="cyber-card p-4 h-100">
+            <h3 class="h5 neon-text-green">1-N Marka &rarr; Arac</h3>
+            <p class="text-secondary mb-0">Her markanin birden fazla araci olabilir; <code>BrandId</code> ile FK baglanir.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="cyber-card p-4 h-100">
+            <h3 class="h5 neon-text-pink">1-N Arac &rarr; Kiralama</h3>
+            <p class="text-secondary mb-0">Kiralama gecmisi <code>CarId</code> ile araca baglanir; Include/ThenInclude ile raporlanir.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="cyber-card p-4 h-100">
+            <h3 class="h5 neon-text-cyan">Is Mantigi</h3>
+            <p class="text-secondary mb-0">Kiralama olusturulunca arac musaitligi kapanir; silinince tekrar acilir.</p>
+        </div>
+    </div>
+</div>

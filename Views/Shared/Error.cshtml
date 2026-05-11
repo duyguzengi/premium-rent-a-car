@@ -1,0 +1,16 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<div class="cyber-card p-4 text-center">
+    <h1 class="neon-text-pink display-5 mb-3">Bir seyler ters gitti</h1>
+    <p class="text-secondary mb-4">Sistem beklenmeyen bir hatayi yakaladi. Asagidaki izleme kimligi destek ekibine iletilebilir.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="mb-0"><span class="badge bg-dark border border-info text-info px-3 py-2">Izleme: <code>@Model.RequestId</code></span></p>
+    }
+    <div class="mt-4">
+        <a class="btn btn-neon-cyan" asp-controller="Home" asp-action="Index">Ana sayfaya don</a>
+    </div>
+</div>

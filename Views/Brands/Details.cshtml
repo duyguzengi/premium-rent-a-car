@@ -1,0 +1,35 @@
+@model MvcMimarisi.Models.Brand
+@{
+    ViewData["Title"] = "Marka Detay";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h1 class="neon-text-cyan m-0">@Model.Name</h1>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-neon" asp-action="Index">Listeye Don</a>
+        <a class="btn btn-neon-pink" asp-action="Edit" asp-route-id="@Model.Id">Duzenle</a>
+    </div>
+</div>
+
+<div class="cyber-card p-4 mb-4">
+    <h2 class="h5 neon-text-green mb-3">Bu markaya bagli araclar</h2>
+    @if (Model.Cars is null || !Model.Cars.Any())
+    {
+        <p class="text-secondary mb-0">Henuz arac yok.</p>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var c in Model.Cars.OrderBy(x => x.Model))
+            {
+                <div class="col-md-6">
+                    <div class="p-3 rounded border border-secondary bg-black bg-opacity-25">
+                        <div class="fw-semibold">@c.Model <span class="text-muted">(@c.Year)</span></div>
+                        <div class="small text-secondary">@c.PlateNumber</div>
+                        <a class="btn btn-sm btn-neon-cyan mt-2" asp-controller="Cars" asp-action="Details" asp-route-id="@c.Id">Araca Git</a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

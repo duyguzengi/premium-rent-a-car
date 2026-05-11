@@ -1,0 +1,131 @@
+@model MvcMimarisi.Models.Car
+@{
+    ViewData["Title"] = "Arac Detay";
+    var carouselId = "carCarousel_" + Model.Id;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <div class="text-uppercase small text-secondary">@Model.Brand?.Name</div>
+        <h1 class="neon-text-cyan m-0">@Model.Model</h1>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-outline-neon" asp-action="Index">Listeye Don</a>
+        <a class="btn btn-neon-pink" asp-action="Edit" asp-route-id="@Model.Id">Duzenle</a>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    @if (Model.IsAvailable)
+    {
+        <span class="badge fs-5 bg-success pulse-available">MUSAIT</span>
+    }
+    else
+    {
+        <span class="badge fs-5 bg-secondary">KIRADA</span>
+    }
+    <span class="badge fs-6 bg-warning text-dark">@Model.HorsePower HP</span>
+    <span class="badge fs-6 bg-info text-dark">@Model.EngineCapacity</span>
+    <span class="badge fs-6 bg-danger">0-100: @Model.Acceleration0To100</span>
+    <span class="badge fs-6 bg-primary">@Model.TransmissionType</span>
+    <span class="badge fs-6 bg-dark border border-secondary">@Model.FuelType</span>
+    <span class="badge fs-6 bg-success bg-opacity-25 border border-success text-success">@Model.Drivetrain</span>
+</div>
+
+<div class="cyber-card p-3 mb-4">
+    <div id="@carouselId" class="carousel slide carousel-dark" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#@carouselId" data-bs-slide-to="0" class="active" aria-current="true" aria-label="On"></button>
+            <button type="button" data-bs-target="#@carouselId" data-bs-slide-to="1" aria-label="Arka"></button>
+            <button type="button" data-bs-target="#@carouselId" data-bs-slide-to="2" aria-label="Yan"></button>
+            <button type="button" data-bs-target="#@carouselId" data-bs-slide-to="3" aria-label="Ic"></button>
+        </div>
+        <div class="carousel-inner rounded">
+            <div class="carousel-item active">
+                <div class="ratio ratio-21x9 bg-black">
+                    <img src="@Model.FrontImageUrl" class="d-block w-100 object-fit-cover" alt="On" />
+                </div>
+                <div class="carousel-caption d-none d-md-block">
+                    <span class="badge bg-dark bg-opacity-75">On</span>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="ratio ratio-21x9 bg-black">
+                    <img src="@Model.RearImageUrl" class="d-block w-100 object-fit-cover" alt="Arka" />
+                </div>
+                <div class="carousel-caption d-none d-md-block">
+                    <span class="badge bg-dark bg-opacity-75">Arka</span>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="ratio ratio-21x9 bg-black">
+                    <img src="@Model.SideImageUrl" class="d-block w-100 object-fit-cover" alt="Yan" />
+                </div>
+                <div class="carousel-caption d-none d-md-block">
+                    <span class="badge bg-dark bg-opacity-75">Yan</span>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="ratio ratio-21x9 bg-black">
+                    <img src="@Model.InteriorImageUrl" class="d-block w-100 object-fit-cover" alt="Ic mekan" />
+                </div>
+                <div class="carousel-caption d-none d-md-block">
+                    <span class="badge bg-dark bg-opacity-75">Ic / Kokpit</span>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#@carouselId" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Onceki</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#@carouselId" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Sonraki</span>
+        </button>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="cyber-card p-2 h-100">
+            <div class="ratio ratio-4x3">
+                <img src="@Model.FrontImageUrl" class="rounded w-100 h-100 object-fit-cover" alt="On kucuk" />
+            </div>
+            <div class="text-center small mt-2 text-secondary">On</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="cyber-card p-2 h-100">
+            <div class="ratio ratio-4x3">
+                <img src="@Model.RearImageUrl" class="rounded w-100 h-100 object-fit-cover" alt="Arka kucuk" />
+            </div>
+            <div class="text-center small mt-2 text-secondary">Arka</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="cyber-card p-2 h-100">
+            <div class="ratio ratio-4x3">
+                <img src="@Model.SideImageUrl" class="rounded w-100 h-100 object-fit-cover" alt="Yan kucuk" />
+            </div>
+            <div class="text-center small mt-2 text-secondary">Yan</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="cyber-card p-2 h-100">
+            <div class="ratio ratio-4x3">
+                <img src="@Model.InteriorImageUrl" class="rounded w-100 h-100 object-fit-cover" alt="Ic kucuk" />
+            </div>
+            <div class="text-center small mt-2 text-secondary">Ic</div>
+        </div>
+    </div>
+</div>
+
+<div class="cyber-card p-4">
+    <h3 class="h5 neon-text-green mb-3">Teknik ozet</h3>
+    <ul class="list-unstyled row g-3 mb-0">
+        <li class="col-md-6"><span class="text-secondary">Plaka:</span> <strong>@Model.PlateNumber</strong></li>
+        <li class="col-md-6"><span class="text-secondary">Model yili:</span> <strong>@Model.Year</strong></li>
+        <li class="col-md-6"><span class="text-secondary">Gunluk:</span> <strong class="neon-text-cyan">@Model.DailyPrice.ToString("N0") TL</strong></li>
+        <li class="col-md-6"><span class="text-secondary">Cekis:</span> <strong>@Model.Drivetrain</strong></li>
+    </ul>
+</div>

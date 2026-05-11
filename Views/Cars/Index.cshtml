@@ -1,0 +1,51 @@
+@model IEnumerable<MvcMimarisi.Models.Car>
+@{
+    ViewData["Title"] = "Araclar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h1 class="neon-text-cyan m-0">Arac Filosu</h1>
+    <a class="btn btn-neon-pink" asp-action="Create">Yeni Arac</a>
+</div>
+
+<div class="row row-cols-1 row-cols-lg-2 g-4">
+@foreach (var c in Model)
+{
+    <div class="col">
+        <div class="cyber-card overflow-hidden h-100">
+            <div class="ratio ratio-16x9">
+                <img src="@c.FrontImageUrl" class="w-100 h-100 object-fit-cover" alt="@c.Model on" />
+            </div>
+            <div class="p-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div>
+                        <div class="text-uppercase small text-secondary">@c.Brand?.Name</div>
+                        <h2 class="h4 mb-1 neon-text-pink">@c.Model</h2>
+                        <div class="small text-secondary">@c.Year · @c.PlateNumber</div>
+                    </div>
+                    @if (c.IsAvailable)
+                    {
+                        <span class="badge fs-6 bg-success pulse-available">MUSAIT</span>
+                    }
+                    else
+                    {
+                        <span class="badge fs-6 bg-secondary">KIRADA</span>
+                    }
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="badge rounded-pill bg-warning text-dark">@c.HorsePower HP</span>
+                    <span class="badge rounded-pill bg-info text-dark">@c.EngineCapacity</span>
+                    <span class="badge rounded-pill bg-danger">@c.Acceleration0To100</span>
+                    <span class="badge rounded-pill bg-primary">@c.TransmissionType</span>
+                    <span class="badge rounded-pill bg-dark border border-secondary">@c.FuelType</span>
+                </div>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <a class="btn btn-sm btn-neon-cyan" asp-action="Details" asp-route-id="@c.Id">Detay & Gorseller</a>
+                    <a class="btn btn-sm btn-outline-neon" asp-action="Edit" asp-route-id="@c.Id">Duzenle</a>
+                    <a class="btn btn-sm btn-outline-danger border-danger text-danger" asp-action="Delete" asp-route-id="@c.Id">Sil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>

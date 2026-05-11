@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Arac">
+  <rect width="320" height="200" fill="#e9ecef"/>
+  <rect x="40" y="90" width="240" height="60" rx="12" fill="#adb5bd"/>
+  <circle cx="85" cy="155" r="22" fill="#495057"/>
+  <circle cx="235" cy="155" r="22" fill="#495057"/>
+  <text x="160" y="55" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#6c757d">Gorsel yok</text>
+</svg>

@@ -1,0 +1,16 @@
+@model MvcMimarisi.Models.Rental
+@{
+    ViewData["Title"] = "Kiralama Sil";
+}
+
+<h1 class="text-danger mb-3">Kiralama Sil</h1>
+<div class="cyber-card p-4 border-danger col-lg-8">
+    <p class="lead">Bu kiralamayi silmek istediginize emin misiniz?</p>
+    <p><strong>@Model.CustomerFullName</strong> — @Model.Car?.Brand?.Name @Model.Car?.Model</p>
+    <p class="text-secondary small">Silindiginde arac tekrar <span class="text-success">MUSAIT</span> yapilir.</p>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Evet, sil</button>
+        <a asp-action="Index" class="btn btn-outline-neon ms-2">Iptal</a>
+    </form>
+</div>

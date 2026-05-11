@@ -1,0 +1,22 @@
+@model MvcMimarisi.Models.Brand
+@{
+    ViewData["Title"] = "Marka Ekle";
+}
+
+<h1 class="neon-text-pink mb-3">Marka Ekle</h1>
+<div class="cyber-card p-4 col-lg-6">
+    <form asp-action="Create" class="cyber-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-neon-cyan">Kaydet</button>
+        <a asp-action="Index" class="btn btn-outline-neon ms-2">Iptal</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

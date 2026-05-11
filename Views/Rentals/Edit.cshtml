@@ -1,0 +1,46 @@
+@model MvcMimarisi.Models.Rental
+@{
+    ViewData["Title"] = "Kiralama Duzenle";
+}
+
+<h1 class="neon-text-pink mb-3">Kiralama Duzenle</h1>
+<div class="cyber-card p-4 col-lg-8">
+    <form asp-action="Edit" class="cyber-form row g-3">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger col-12"></div>
+        <div class="col-12">
+            <label asp-for="CarId" class="form-label"></label>
+            <select asp-for="CarId" class="form-select" asp-items="ViewBag.CarId"></select>
+            <span asp-validation-for="CarId" class="text-danger"></span>
+            <div class="form-text text-secondary">Arac degistirirseniz eski arac musait, yeni arac musait degil olur (is kurali).</div>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CustomerFullName" class="form-label"></label>
+            <input asp-for="CustomerFullName" class="form-control" />
+            <span asp-validation-for="CustomerFullName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CustomerTcNumber" class="form-label"></label>
+            <input asp-for="CustomerTcNumber" class="form-control" maxlength="11" />
+            <span asp-validation-for="CustomerTcNumber" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" class="form-control" type="date" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" class="form-control" type="date" />
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-neon-cyan">Guncelle</button>
+            <a asp-action="Index" class="btn btn-outline-neon ms-2">Iptal</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

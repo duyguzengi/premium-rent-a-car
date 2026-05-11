@@ -1,0 +1,26 @@
+@model IEnumerable<MvcMimarisi.Models.Brand>
+@{
+    ViewData["Title"] = "Markalar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h1 class="neon-text-cyan m-0">Markalar</h1>
+    <a class="btn btn-neon-pink" asp-action="Create">Yeni Marka</a>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+@foreach (var b in Model)
+{
+    <div class="col">
+        <div class="cyber-card p-4 h-100 d-flex flex-column">
+            <h2 class="h4 neon-text-pink">@b.Name</h2>
+            <p class="text-secondary small flex-grow-1">Marka Id: <span class="badge bg-dark border border-secondary">@b.Id</span></p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-sm btn-neon-cyan" asp-action="Details" asp-route-id="@b.Id">Detay</a>
+                <a class="btn btn-sm btn-outline-neon" asp-action="Edit" asp-route-id="@b.Id">Duzenle</a>
+                <a class="btn btn-sm btn-outline-danger border-danger text-danger" asp-action="Delete" asp-route-id="@b.Id">Sil</a>
+            </div>
+        </div>
+    </div>
+}
+</div>

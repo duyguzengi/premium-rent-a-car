@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Yesil hatchback">
+  <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8ce99a"/><stop offset="1" stop-color="#37b24d"/></linearGradient></defs>
+  <rect width="320" height="200" fill="#f1f3f5"/>
+  <path d="M45 120 L95 85 L210 80 L275 95 L285 120 Z" fill="url(#gg)"/>
+  <rect x="55" y="115" width="210" height="38" rx="10" fill="#2f9e44"/>
+  <circle cx="95" cy="155" r="23" fill="#212529"/><circle cx="225" cy="155" r="23" fill="#212529"/>
+</svg>

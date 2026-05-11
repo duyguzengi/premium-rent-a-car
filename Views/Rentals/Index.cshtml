@@ -1,0 +1,37 @@
+@model IEnumerable<MvcMimarisi.Models.Rental>
+@{
+    ViewData["Title"] = "Kiralamalar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h1 class="neon-text-cyan m-0">Kiralama Gecmisi</h1>
+    <a class="btn btn-neon-pink" asp-action="Create">Yeni Kiralama</a>
+</div>
+
+<div class="row g-4">
+@foreach (var r in Model)
+{
+    <div class="col-12">
+        <div class="cyber-card p-4 d-flex flex-column flex-lg-row gap-3 align-items-lg-center">
+            <div class="ratio ratio-16x9 flex-lg-shrink-0" style="max-width: 420px;width:100%;">
+                <img src="@r.Car?.FrontImageUrl" class="rounded object-fit-cover" alt="@r.Car?.Model" />
+            </div>
+            <div class="flex-grow-1">
+                <div class="text-uppercase small text-secondary">@r.Car?.Brand?.Name</div>
+                <h2 class="h4 neon-text-pink mb-1">@r.Car?.Model</h2>
+                <div class="small text-secondary mb-2">@r.CustomerFullName · TC: @r.CustomerTcNumber</div>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge bg-info text-dark">Baslangic: @r.StartDate.ToShortDateString()</span>
+                    <span class="badge bg-warning text-dark">Bitis: @r.EndDate.ToShortDateString()</span>
+                    <span class="badge bg-success">Toplam: @r.TotalPrice.ToString("N2") TL</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-sm btn-neon-cyan" asp-action="Details" asp-route-id="@r.Id">Detay</a>
+                    <a class="btn btn-sm btn-outline-neon" asp-action="Edit" asp-route-id="@r.Id">Duzenle</a>
+                    <a class="btn btn-sm btn-outline-danger border-danger text-danger" asp-action="Delete" asp-route-id="@r.Id">Sil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>

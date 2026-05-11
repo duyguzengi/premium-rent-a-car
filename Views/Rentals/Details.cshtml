@@ -1,0 +1,32 @@
+@model MvcMimarisi.Models.Rental
+@{
+    ViewData["Title"] = "Kiralama Detay";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h1 class="neon-text-cyan m-0">Kiralama #@Model.Id</h1>
+    <a class="btn btn-outline-neon" asp-action="Index">Listeye Don</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="cyber-card p-3">
+            <div class="ratio ratio-4x3 mb-2">
+                <img src="@Model.Car?.FrontImageUrl" class="rounded object-fit-cover w-100 h-100" alt="" />
+            </div>
+            <div class="small text-secondary">@Model.Car?.Brand?.Name</div>
+            <div class="h4 neon-text-pink">@Model.Car?.Model</div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="cyber-card p-4 h-100">
+            <h2 class="h5 neon-text-green mb-3">Musteri</h2>
+            <p class="mb-1"><strong>@Model.CustomerFullName</strong></p>
+            <p class="text-secondary mb-4">TC: <code>@Model.CustomerTcNumber</code></p>
+            <h2 class="h5 neon-text-green mb-3">Tarih & Ucret</h2>
+            <p class="mb-1">Baslangic: <span class="badge bg-info text-dark">@Model.StartDate.ToShortDateString()</span></p>
+            <p class="mb-1">Bitis: <span class="badge bg-warning text-dark">@Model.EndDate.ToShortDateString()</span></p>
+            <p class="mb-0">Toplam: <span class="badge bg-success fs-6">@Model.TotalPrice.ToString("N2") TL</span></p>
+        </div>
+    </div>
+</div>

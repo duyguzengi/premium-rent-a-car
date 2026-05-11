@@ -1,0 +1,15 @@
+@model MvcMimarisi.Models.Brand
+@{
+    ViewData["Title"] = "Marka Sil";
+}
+
+<h1 class="text-danger mb-3">Marka Sil</h1>
+<div class="cyber-card p-4 col-lg-6 border-danger">
+    <p class="lead">Bu markayi silmek istediginize emin misiniz?</p>
+    <p><strong>@Model.Name</strong></p>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Evet, sil</button>
+        <a asp-action="Index" class="btn btn-outline-neon ms-2">Iptal</a>
+    </form>
+</div>

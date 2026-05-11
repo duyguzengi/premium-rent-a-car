@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Mavi sedan">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#228be6"/></linearGradient></defs>
+  <rect width="320" height="200" fill="#f1f3f5"/>
+  <rect x="35" y="85" width="250" height="65" rx="14" fill="url(#g)"/>
+  <rect x="95" y="65" width="130" height="40" rx="10" fill="#339af0"/>
+  <circle cx="90" cy="155" r="24" fill="#212529"/><circle cx="230" cy="155" r="24" fill="#212529"/>
+  <rect x="115" y="72" width="90" height="26" rx="6" fill="#a5d8ff" opacity="0.55"/>
+</svg>
