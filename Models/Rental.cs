@@ -25,7 +25,7 @@ public class Rental
     [Display(Name = "TC Kimlik No")]
     [Required(ErrorMessage = "TC kimlik numarasi zorunludur.")]
     [RegularExpression(@"^\d{11}$", ErrorMessage = "TC kimlik numarasi tam olarak 11 rakamdan olusmalidir.")]
-    [StringLength(11, MinimumLength = 11)]
+    [StringLength(11, MinimumLength = 11, ErrorMessage = "TC kimlik numarasi tam olarak 11 karakter olmalidir.")]
     public string CustomerTcNumber { get; set; } = string.Empty;
 
     [Display(Name = "Baslangic Tarihi")]
