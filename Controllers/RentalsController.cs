@@ -12,23 +12,34 @@ namespace MvcMimarisi.Controllers;
 public class RentalsController : Controller
 {
     private readonly RentACarDbContext _context;
+    private readonly ILogger<RentalsController> _logger;
 
-    public RentalsController(RentACarDbContext context)
+    public RentalsController(RentACarDbContext context, ILogger<RentalsController> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public async Task<IActionResult> Index()
     {
-        // Juri sorusu: "Neden ThenInclude?" -> Rental -> Car -> Brand zincirini eager load eder; N+1 sorgu engellenir.
-        var rentals = await _context.Rentals
-            .AsNoTracking()
-            .Include(r => r.Car)
-            .ThenInclude(c => c!.Brand)
-            .OrderByDescending(r => r.StartDate)
-            .ToListAsync();
+        try
+        {
+            // Juri sorusu: "Neden ThenInclude?" -> Rental -> Car -> Brand zincirini eager load eder; N+1 sorgu engellenir.
+            var rentals = await _context.Rentals
+                .AsNoTracking()
+                .Include(r => r.Car)
+                .ThenInclude(c => c!.Brand)
+                .OrderByDescending(r => r.StartDate)
+                .ToListAsync();
 
-        return View(rentals);
+            return View(rentals);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Kiralama listesi yuklenirken hata olustu.");
+            TempData["Toast"] = "Kiralama listesi yuklenirken bir hata olustu.";
+            return View(new List<Rental>());
+        }
     }
 
     public async Task<IActionResult> Details(int? id)
@@ -38,13 +49,28 @@ public class RentalsController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        var rental = await _context.Rentals
-            .AsNoTracking()
-            .Include(r => r.Car)
-            .ThenInclude(c => c!.Brand)
-            .FirstOrDefaultAsync(m => m.Id == id);
+        try
+        {
+            var rental = await _context.Rentals
+                .AsNoTracking()
+                .Include(r => r.Car)
+                .ThenInclude(c => c!.Brand)
+                .FirstOrDefaultAsync(m => m.Id == id);
 
-        return rental is null ? RedirectToAction(nameof(Index)) : View(rental);
+            if (rental is null)
+            {
+                TempData["Toast"] = "Kiralama bulunamadi.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(rental);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Kiralama detayi yuklenirken hata olustu. Id: {Id}", id);
+            TempData["Toast"] = "Kiralama detayi yuklenirken bir hata olustu.";
+            return RedirectToAction(nameof(Index));
+        }
     }
 
     public async Task<IActionResult> Create()
@@ -96,13 +122,23 @@ public class RentalsController : Controller
         var days = Math.Max(1, (rental.EndDate.Date - rental.StartDate.Date).Days);
         rental.TotalPrice = days * car.DailyPrice;
 
-        // 5) Kayit + araci musait degil yap (aynı anda baska kiralama engeli).
-        car.IsAvailable = false;
-        _context.Rentals.Add(rental);
-        await _context.SaveChangesAsync();
+        try
+        {
+            // 5) Kayit + araci musait degil yap (ayni anda baska kiralama engeli).
+            car.IsAvailable = false;
+            _context.Rentals.Add(rental);
+            await _context.SaveChangesAsync();
 
-        TempData["Toast"] = $"Kiralama olusturuldu. Toplam: {rental.TotalPrice:N2} TL ({days} gun).";
-        return RedirectToAction(nameof(Index));
+            TempData["Toast"] = $"Kiralama olusturuldu. Toplam: {rental.TotalPrice:N2} TL ({days} gun).";
+            return RedirectToAction(nameof(Index));
+        }
+        catch (DbUpdateException ex)
+        {
+            _logger.LogError(ex, "Kiralama olusturulurken veritabani hatasi olustu.");
+            ModelState.AddModelError(string.Empty, "Kiralama kaydedilirken bir hata olustu. Lutfen tekrar deneyin.");
+            await PopulateAvailableCarsAsync(rental.CarId);
+            return View(rental);
+        }
     }
 
     public async Task<IActionResult> Edit(int? id)
@@ -155,6 +191,7 @@ public class RentalsController : Controller
             var existing = await _context.Rentals.Include(r => r.Car).FirstOrDefaultAsync(r => r.Id == rental.Id);
             if (existing is null)
             {
+                TempData["Toast"] = "Guncellenmek istenen kiralama bulunamadi.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -195,19 +232,29 @@ public class RentalsController : Controller
             existing.TotalPrice = rental.TotalPrice;
 
             await _context.SaveChangesAsync();
+            TempData["Toast"] = "Kiralama guncellendi.";
+            return RedirectToAction(nameof(Index));
         }
         catch (DbUpdateConcurrencyException)
         {
             if (!await RentalExistsAsync(rental.Id))
             {
+                TempData["Toast"] = "Guncellenmek istenen kiralama artik mevcut degil.";
                 return RedirectToAction(nameof(Index));
             }
 
-            throw;
+            _logger.LogWarning("Kiralama guncellenirken esZamanlilik catismasi. Id: {Id}", rental.Id);
+            ModelState.AddModelError(string.Empty, "Kayit baska bir kullanici tarafindan degistirilmis. Lutfen tekrar deneyin.");
+            await PopulateAllCarsAsync(rental.CarId);
+            return View(rental);
         }
-
-        TempData["Toast"] = "Kiralama guncellendi.";
-        return RedirectToAction(nameof(Index));
+        catch (DbUpdateException ex)
+        {
+            _logger.LogError(ex, "Kiralama guncellenirken veritabani hatasi olustu. Id: {Id}", rental.Id);
+            ModelState.AddModelError(string.Empty, "Kiralama guncellenirken bir hata olustu. Lutfen tekrar deneyin.");
+            await PopulateAllCarsAsync(rental.CarId);
+            return View(rental);
+        }
     }
 
     public async Task<IActionResult> Delete(int? id)
@@ -230,26 +277,35 @@ public class RentalsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var rental = await _context.Rentals
-            .Include(r => r.Car)
-            .FirstOrDefaultAsync(r => r.Id == id);
-
-        if (rental is null)
+        try
         {
-            TempData["Toast"] = "Silinecek kiralama bulunamadi.";
+            var rental = await _context.Rentals
+                .Include(r => r.Car)
+                .FirstOrDefaultAsync(r => r.Id == id);
+
+            if (rental is null)
+            {
+                TempData["Toast"] = "Silinecek kiralama bulunamadi.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            // Kiralama silinince arac tekrar kiralanabilir olmali (is kurali).
+            if (rental.Car is not null)
+            {
+                rental.Car.IsAvailable = true;
+            }
+
+            _context.Rentals.Remove(rental);
+            await _context.SaveChangesAsync();
+            TempData["Toast"] = "Kiralama silindi ve arac tekrar musait yapildi.";
             return RedirectToAction(nameof(Index));
         }
-
-        // Kiralama silinince arac tekrar kiralanabilir olmalı (is kurali).
-        if (rental.Car is not null)
+        catch (DbUpdateException ex)
         {
-            rental.Car.IsAvailable = true;
+            _logger.LogError(ex, "Kiralama silinirken veritabani hatasi olustu. Id: {Id}", id);
+            TempData["Toast"] = "Kiralama silinirken bir hata olustu.";
+            return RedirectToAction(nameof(Index));
         }
-
-        _context.Rentals.Remove(rental);
-        await _context.SaveChangesAsync();
-        TempData["Toast"] = "Kiralama silindi ve arac tekrar musait yapildi.";
-        return RedirectToAction(nameof(Index));
     }
 
     private async Task PopulateAvailableCarsAsync(object? selectedId = null)
