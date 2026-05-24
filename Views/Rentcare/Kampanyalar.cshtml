@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Kampanyalar";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Kampanyalar</h1>
+    <p>RENTCARE'in özel fırsatları ve indirimli kiralama kampanyaları</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-promo-grid">
+        <div class="rc-promo-card rc-promo-featured">
+            <div class="rc-promo-badge">%25 İNDİRİM</div>
+            <div class="rc-promo-icon"><i class="fas fa-gift"></i></div>
+            <h3>Hafta Sonu Fırsatı</h3>
+            <p>Cuma-Pazartesi arası kiralamalarda tüm araçlarda %25 indirim! Premium araçlarla hafta sonunun keyfini çıkarın.</p>
+            <div class="rc-promo-period"><i class="fas fa-clock"></i> Her Hafta Sonu Geçerli</div>
+            <a asp-action="Araclar" class="rc-btn-primary rc-btn-sm">ARAÇLARI GÖR</a>
+        </div>
+
+        <div class="rc-promo-card">
+            <div class="rc-promo-badge">%15 İNDİRİM</div>
+            <div class="rc-promo-icon"><i class="fas fa-calendar-week"></i></div>
+            <h3>Haftalık Kiralama</h3>
+            <p>7 gün ve üzeri kiralamalarda otomatik %15 indirim uygulanır.</p>
+            <div class="rc-promo-period"><i class="fas fa-infinity"></i> Süresiz Kampanya</div>
+            <a asp-action="Araclar" class="rc-btn-outline rc-btn-sm">DETAY</a>
+        </div>
+
+        <div class="rc-promo-card">
+            <div class="rc-promo-badge">%10 İNDİRİM</div>
+            <div class="rc-promo-icon"><i class="fas fa-user-tie"></i></div>
+            <h3>Kurumsal Avantaj</h3>
+            <p>Kurumsal üyelere tüm kiralamalarda ekstra %10 indirim ve öncelikli hizmet.</p>
+            <div class="rc-promo-period"><i class="fas fa-infinity"></i> Süresiz Kampanya</div>
+            <a asp-action="KurumsalGiris" class="rc-btn-outline rc-btn-sm">KURUMSAL GİRİŞ</a>
+        </div>
+
+        <div class="rc-promo-card">
+            <div class="rc-promo-badge">ÜCRETSİZ</div>
+            <div class="rc-promo-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Havalimanı Teslimat</h3>
+            <p>İstanbul Havalimanı ve Sabiha Gökçen'de ücretsiz araç teslim ve iade.</p>
+            <div class="rc-promo-period"><i class="fas fa-plane"></i> Tüm Havalimanları</div>
+            <a asp-action="Ofisler" class="rc-btn-outline rc-btn-sm">OFİSLER</a>
+        </div>
+    </div>
+</div>

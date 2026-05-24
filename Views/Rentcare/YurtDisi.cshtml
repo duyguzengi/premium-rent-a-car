@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Yurt Dışı Araç Kiralama";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Yurt Dışı Araç Kiralama</h1>
+    <p>Dünya genelinde 180+ ülkede araç kiralama hizmeti</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-world-grid">
+        @{
+            var destinations = new[] {
+                new { Icon = "🇩🇪", Country = "Almanya", Cities = "Berlin, Münih, Frankfurt", Price = "€45/gün" },
+                new { Icon = "🇫🇷", Country = "Fransa", Cities = "Paris, Nice, Lyon", Price = "€50/gün" },
+                new { Icon = "🇮🇹", Country = "İtalya", Cities = "Roma, Milano, Floransa", Price = "€42/gün" },
+                new { Icon = "🇪🇸", Country = "İspanya", Cities = "Barcelona, Madrid, Malaga", Price = "€38/gün" },
+                new { Icon = "🇬🇧", Country = "İngiltere", Cities = "Londra, Manchester, Edinburgh", Price = "£55/gün" },
+                new { Icon = "🇺🇸", Country = "ABD", Cities = "New York, Los Angeles, Miami", Price = "$60/gün" },
+                new { Icon = "🇦🇪", Country = "BAE", Cities = "Dubai, Abu Dhabi", Price = "$70/gün" },
+                new { Icon = "🇬🇷", Country = "Yunanistan", Cities = "Atina, Selanik, Girit", Price = "€35/gün" }
+            };
+        }
+
+        @foreach (var dest in destinations)
+        {
+            <div class="rc-destination-card">
+                <div class="rc-dest-flag">@dest.Icon</div>
+                <h3>@dest.Country</h3>
+                <p class="rc-dest-cities">@dest.Cities</p>
+                <div class="rc-dest-price">@dest.Price'den başlayan fiyatlarla</div>
+                <a href="#" class="rc-btn-outline rc-btn-sm">ARAÇLARI GÖR</a>
+            </div>
+        }
+    </div>
+
+    <div class="rc-info-box">
+        <h3><i class="fas fa-info-circle"></i> Yurt Dışı Kiralama Bilgileri</h3>
+        <div class="rc-info-grid">
+            <div><i class="fas fa-check-circle"></i> Uluslararası ehliyet gereklidir</div>
+            <div><i class="fas fa-check-circle"></i> Full kasko sigorta dahil</div>
+            <div><i class="fas fa-check-circle"></i> Sınırsız kilometre</div>
+            <div><i class="fas fa-check-circle"></i> 7/24 yol yardım</div>
+            <div><i class="fas fa-check-circle"></i> Havalimanı teslim/iade</div>
+            <div><i class="fas fa-check-circle"></i> Farklı şehir iade seçeneği</div>
+        </div>
+    </div>
+</div>

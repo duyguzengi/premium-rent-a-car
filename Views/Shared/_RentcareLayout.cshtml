@@ -15,11 +15,11 @@
 
     <!-- ===== TOP RED BAR ===== -->
     <div class="rc-top-bar">
-        <a href="/" class="rc-logo">RENTCARE</a>
+        <a asp-controller="Rentcare" asp-action="Index" class="rc-logo">RENTCARE</a>
         <div class="rc-top-actions">
-            <button class="rc-top-btn">KURUMSAL &Uuml;ye Girişi</button>
-            <button class="rc-top-btn active">BİREYSEL &Uuml;ye Girişi</button>
-            <button class="rc-top-btn signup-btn">Rentcare'e &Uuml;ye Ol</button>
+            <a asp-controller="Rentcare" asp-action="KurumsalGiris" class="rc-top-btn">KURUMSAL &Uuml;ye Girişi</a>
+            <a asp-controller="Rentcare" asp-action="BireyselGiris" class="rc-top-btn active">BİREYSEL &Uuml;ye Girişi</a>
+            <a asp-controller="Rentcare" asp-action="UyeOl" class="rc-top-btn signup-btn">Rentcare'e &Uuml;ye Ol</a>
             <div class="rc-lang-select">
                 <img src="https://flagcdn.com/w40/tr.png" alt="TR" class="flag-icon" />
                 <span>TR</span>
@@ -31,12 +31,12 @@
     <!-- ===== NAVIGATION BAR ===== -->
     <nav class="rc-nav-bar">
         <ul class="rc-nav-menu">
-            <li><a href="#">Rezervasyon Y&ouml;netimi</a></li>
-            <li><a asp-controller="Cars" asp-action="Index">Ara&ccedil;lar</a></li>
-            <li><a href="#">Kampanyalar</a></li>
-            <li><a href="#">Ofisler</a></li>
-            <li><a href="#">Hizmetler</a></li>
-            <li><a href="#">Yurt Dışı Ara&ccedil; Kiralama</a></li>
+            <li><a asp-controller="Rentcare" asp-action="Rezervasyon">Rezervasyon Y&ouml;netimi</a></li>
+            <li><a asp-controller="Rentcare" asp-action="Araclar">Ara&ccedil;lar</a></li>
+            <li><a asp-controller="Rentcare" asp-action="Kampanyalar">Kampanyalar</a></li>
+            <li><a asp-controller="Rentcare" asp-action="Ofisler">Ofisler</a></li>
+            <li><a asp-controller="Rentcare" asp-action="Hizmetler">Hizmetler</a></li>
+            <li><a asp-controller="Rentcare" asp-action="YurtDisi">Yurt Dışı Ara&ccedil; Kiralama</a></li>
         </ul>
         <button class="rc-nav-search" aria-label="Ara">
             <i class="fas fa-search"></i>
@@ -48,7 +48,30 @@
 
     <!-- ===== FOOTER ===== -->
     <footer class="rc-footer">
-        &copy; @DateTime.UtcNow.Year RENTCARE — T&uuml;m hakları saklıdır. | Premium Ara&ccedil; Kiralama Hizmetleri
+        <div class="rc-footer-content">
+            <div class="rc-footer-col">
+                <h4>RENTCARE</h4>
+                <p>Premium araç kiralama hizmetleri. İstanbul genelinde 10 noktada 7/24 hizmetinizdeyiz.</p>
+            </div>
+            <div class="rc-footer-col">
+                <h4>Hızlı Linkler</h4>
+                <ul>
+                    <li><a asp-controller="Rentcare" asp-action="Araclar">Araçlar</a></li>
+                    <li><a asp-controller="Rentcare" asp-action="Kampanyalar">Kampanyalar</a></li>
+                    <li><a asp-controller="Rentcare" asp-action="Ofisler">Ofisler</a></li>
+                    <li><a asp-controller="Rentcare" asp-action="Hizmetler">Hizmetler</a></li>
+                </ul>
+            </div>
+            <div class="rc-footer-col">
+                <h4>İletişim</h4>
+                <p><i class="fas fa-phone"></i> 0850 000 00 00</p>
+                <p><i class="fas fa-envelope"></i> info@rentcare.com.tr</p>
+                <p><i class="fas fa-map-marker-alt"></i> İstanbul, Türkiye</p>
+            </div>
+        </div>
+        <div class="rc-footer-bottom">
+            &copy; @DateTime.UtcNow.Year RENTCARE — T&uuml;m hakları saklıdır. | Premium Ara&ccedil; Kiralama Hizmetleri
+        </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

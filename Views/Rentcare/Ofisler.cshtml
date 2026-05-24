@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Ofisler";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Ofislerimiz</h1>
+    <p>İstanbul genelinde 10 noktada hizmetinizdeyiz.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-offices-grid">
+        @{
+            var offices = new[] {
+                new { No = "1", Name = "Atatürk Havalimanı", Address = "Yeşilköy, Bakırköy", Phone = "0212 465 00 00", Hours = "7/24" },
+                new { No = "2", Name = "Bakırköy Merkez", Address = "İstanbul Caddesi No:42, Bakırköy", Phone = "0212 543 00 00", Hours = "08:00 - 20:00" },
+                new { No = "3", Name = "Avcılar", Address = "E-5 Yanyol, Avcılar", Phone = "0212 509 00 00", Hours = "08:00 - 20:00" },
+                new { No = "4", Name = "Şişli Merkez", Address = "Halaskargazi Caddesi No:88, Şişli", Phone = "0212 234 00 00", Hours = "08:00 - 21:00" },
+                new { No = "5", Name = "Kadıköy", Address = "Bağdat Caddesi No:120, Kadıköy", Phone = "0216 345 00 00", Hours = "08:00 - 20:00" },
+                new { No = "6", Name = "Beşiktaş", Address = "Barbaros Bulvarı No:66, Beşiktaş", Phone = "0212 259 00 00", Hours = "08:00 - 20:00" },
+                new { No = "7", Name = "Ümraniye", Address = "Alemdağ Caddesi No:200, Ümraniye", Phone = "0216 461 00 00", Hours = "08:00 - 19:00" },
+                new { No = "8", Name = "Pendik", Address = "Ankara Caddesi No:55, Pendik", Phone = "0216 390 00 00", Hours = "08:00 - 19:00" },
+                new { No = "9", Name = "Sabiha Gökçen Havalimanı", Address = "Kurtköy, Pendik", Phone = "0216 588 00 00", Hours = "7/24" },
+                new { No = "10", Name = "Tuzla", Address = "Evliya Çelebi Mh., Tuzla", Phone = "0216 395 00 00", Hours = "09:00 - 18:00" }
+            };
+        }
+
+        @foreach (var office in offices)
+        {
+            <div class="rc-office-card">
+                <div class="rc-office-number">@office.No</div>
+                <div class="rc-office-info">
+                    <h3>@office.Name</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> @office.Address</p>
+                    <p><i class="fas fa-phone"></i> @office.Phone</p>
+                    <p><i class="fas fa-clock"></i> @office.Hours</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Map -->
+    <div class="rc-map-container" style="margin-top:30px;">
+        <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=28.6%2C40.85%2C29.35%2C41.25&layer=mapnik"
+            loading="lazy"
+            title="İstanbul Ofis Haritası">
+        </iframe>
+        <div class="rc-map-overlay">
+            <div class="rc-marker" style="top:28%; left:18%;">1</div>
+            <div class="rc-marker" style="top:22%; left:32%;">2</div>
+            <div class="rc-marker" style="top:38%; left:26%;">3</div>
+            <div class="rc-marker" style="top:18%; left:48%;">4</div>
+            <div class="rc-marker" style="top:30%; left:55%;">5</div>
+            <div class="rc-marker" style="top:15%; left:62%;">6</div>
+            <div class="rc-marker" style="top:42%; left:68%;">7</div>
+            <div class="rc-marker" style="top:55%; left:45%;">8</div>
+            <div class="rc-marker" style="top:25%; left:78%;">9</div>
+            <div class="rc-marker" style="top:48%; left:82%;">10</div>
+        </div>
+    </div>
+</div>

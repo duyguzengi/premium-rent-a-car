@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "İstanbul Araç Kiralama";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+@if (TempData["Toast"] is string toast)
+{
+    <div class="rc-toast">
+        <i class="fas fa-check-circle"></i> @toast
+    </div>
+}
+
+<!-- ===== BANNER ===== -->
+<div class="rc-banner">
+    <h1>İstanbul Araç Kiralama</h1>
+</div>
+
+<!-- ===== FLOATING SEARCH FORM ===== -->
+<div class="rc-search-wrapper">
+    <div class="rc-search-box">
+        <div class="rc-search-section location-section">
+            <span class="rc-search-label">TESLİMAT KONUMU</span>
+            <div class="rc-input-group">
+                <span class="input-icon"><i class="fas fa-search"></i></span>
+                <input type="text" placeholder="Konum Seçiniz" id="locationInput" />
+                <span class="input-icon input-icon-right"><i class="fas fa-map-marker-alt"></i></span>
+            </div>
+            <label class="rc-checkbox-row">
+                <input type="checkbox" />
+                Farklı bir noktaya teslim etmek istiyorum.
+            </label>
+        </div>
+        <div class="rc-search-section">
+            <span class="rc-search-label">Alış Tarihi</span>
+            <div class="rc-input-group">
+                <input type="date" id="startDate" />
+            </div>
+            <div class="rc-time-select">
+                <select id="startTime">
+                    @for (int h = 8; h <= 20; h++)
+                    {
+                        <option value="@h:00">@h.ToString("D2"):00</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="rc-date-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="rc-search-section">
+            <span class="rc-search-label">İade Tarihi</span>
+            <div class="rc-input-group">
+                <input type="date" id="endDate" />
+            </div>
+            <div class="rc-time-select">
+                <select id="endTime">
+                    @for (int h = 8; h <= 20; h++)
+                    {
+                        <option value="@h:00">@h.ToString("D2"):00</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="rc-search-section action-section">
+            <a href="@Url.Action("Araclar", "Rentcare")" class="rc-rent-btn" id="rentBtn">ARAÇLARI GÖR &rsaquo;</a>
+            <span class="rc-discount-link">RENTCARE İNDİRİM NUMARASI &rsaquo;</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MAP SECTION ===== -->
+<div class="rc-map-section">
+    <div class="rc-map-container">
+        <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=28.6%2C40.85%2C29.35%2C41.25&layer=mapnik"
+            loading="lazy"
+            title="İstanbul Haritası">
+        </iframe>
+        <div class="rc-map-overlay">
+            <div class="rc-marker" style="top:28%; left:18%;" title="Atatürk Havalimanı">1</div>
+            <div class="rc-marker" style="top:22%; left:32%;" title="Bakırköy">2</div>
+            <div class="rc-marker" style="top:38%; left:26%;" title="Avcılar">3</div>
+            <div class="rc-marker" style="top:18%; left:48%;" title="Şişli">4</div>
+            <div class="rc-marker" style="top:30%; left:55%;" title="Kadıköy">5</div>
+            <div class="rc-marker" style="top:15%; left:62%;" title="Beşiktaş">6</div>
+            <div class="rc-marker" style="top:42%; left:68%;" title="Ümraniye">7</div>
+            <div class="rc-marker" style="top:55%; left:45%;" title="Pendik">8</div>
+            <div class="rc-marker" style="top:25%; left:78%;" title="Sabiha Gökçen Havalimanı">9</div>
+            <div class="rc-marker" style="top:48%; left:82%;" title="Tuzla">10</div>
+        </div>
+        <button class="rc-map-refresh" title="Konumumu Bul">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var today = new Date();
+        var end = new Date(today);
+        end.setDate(end.getDate() + 2);
+        document.getElementById('startDate').valueAsDate = today;
+        document.getElementById('endDate').valueAsDate = end;
+    });
+</script>
+}
