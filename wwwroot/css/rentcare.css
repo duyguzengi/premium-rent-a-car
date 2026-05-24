@@ -1,0 +1,410 @@
+/* RENTCARE — Professional Car Rental UI */
+
+:root {
+  --rc-red: #E30613;
+  --rc-dark-red: #B5000F;
+  --rc-darker-red: #8B0000;
+  --rc-white: #FFFFFF;
+  --rc-light-gray: #F5F5F5;
+  --rc-gray: #6C757D;
+  --rc-dark-gray: #333333;
+  --rc-text: #222222;
+}
+
+/* ===== RESET / BASE ===== */
+html { font-size: 14px; }
+
+body.rentcare-body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--rc-text);
+  background: var(--rc-white);
+  min-height: 100vh;
+}
+
+body.rentcare-body a { color: var(--rc-red); text-decoration: none; }
+body.rentcare-body a:hover { color: var(--rc-dark-red); text-decoration: underline; }
+
+/* ===== TOP RED BAR ===== */
+.rc-top-bar {
+  background: var(--rc-red);
+  padding: 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+}
+
+.rc-logo {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--rc-white) !important;
+  letter-spacing: 0.12em;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+.rc-logo:hover { color: var(--rc-white) !important; text-decoration: none !important; }
+
+.rc-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rc-top-btn {
+  background: transparent;
+  color: var(--rc-white);
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 3px;
+  cursor: pointer;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+.rc-top-btn:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.7); }
+.rc-top-btn.active { text-decoration: underline; }
+.rc-top-btn.signup-btn {
+  background: var(--rc-white);
+  color: var(--rc-red);
+  border-color: var(--rc-white);
+  font-weight: 700;
+}
+.rc-top-btn.signup-btn:hover { background: #f0f0f0; }
+
+.rc-lang-select {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+  color: var(--rc-white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rc-lang-select .flag-icon {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+/* ===== NAVIGATION BAR ===== */
+.rc-nav-bar {
+  background: var(--rc-dark-red);
+  padding: 0 24px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rc-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rc-nav-menu li a {
+  color: var(--rc-white) !important;
+  text-decoration: none !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  display: block;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  transition: background 0.2s;
+}
+.rc-nav-menu li a:hover {
+  background: rgba(255,255,255,0.12);
+  text-decoration: none !important;
+}
+
+.rc-nav-search {
+  color: var(--rc-white);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 6px;
+  border: none;
+  background: transparent;
+}
+.rc-nav-search:hover { opacity: 0.8; }
+
+/* ===== BANNER ===== */
+.rc-banner {
+  background: linear-gradient(135deg, var(--rc-red) 0%, var(--rc-dark-red) 60%, var(--rc-darker-red) 100%);
+  padding: 50px 24px 90px;
+  text-align: center;
+  position: relative;
+}
+
+.rc-banner h1 {
+  color: var(--rc-white);
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* ===== FLOATING SEARCH FORM ===== */
+.rc-search-wrapper {
+  position: relative;
+  z-index: 50;
+  margin-top: -55px;
+  padding: 0 24px;
+}
+
+.rc-search-box {
+  background: var(--rc-white);
+  border-radius: 10px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  padding: 24px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rc-search-section {
+  flex: 1;
+  min-width: 0;
+}
+.rc-search-section.location-section { flex: 1.5; }
+.rc-search-section.action-section {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+}
+
+.rc-search-label {
+  color: var(--rc-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.rc-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--rc-light-gray);
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 0 10px;
+  height: 40px;
+}
+
+.rc-input-group input,
+.rc-input-group select {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.88rem;
+  color: var(--rc-dark-gray);
+  flex: 1;
+  height: 100%;
+  padding: 0 4px;
+}
+
+.rc-input-group .input-icon {
+  color: var(--rc-gray);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.rc-input-group .input-icon-right {
+  color: var(--rc-red);
+}
+
+.rc-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--rc-dark-gray);
+}
+.rc-checkbox-row input[type="checkbox"] {
+  accent-color: var(--rc-red);
+  width: 15px;
+  height: 15px;
+}
+
+.rc-time-select {
+  margin-top: 8px;
+}
+.rc-time-select select {
+  width: 100%;
+  border: 1px solid #ddd;
+  background: var(--rc-light-gray);
+  border-radius: 5px;
+  height: 36px;
+  font-size: 0.85rem;
+  color: var(--rc-dark-gray);
+  padding: 0 10px;
+  outline: none;
+}
+
+.rc-date-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--rc-red);
+  padding-top: 22px;
+  flex: 0 0 30px;
+}
+
+.rc-rent-btn {
+  background: var(--rc-red);
+  color: var(--rc-white);
+  border: none;
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(227,6,19,0.3);
+  width: 100%;
+}
+.rc-rent-btn:hover {
+  background: var(--rc-dark-red);
+  box-shadow: 0 6px 20px rgba(227,6,19,0.45);
+}
+
+.rc-discount-link {
+  color: var(--rc-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rc-discount-link:hover { text-decoration: underline; }
+
+/* ===== MAP SECTION ===== */
+.rc-map-section {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto 0;
+  padding: 0 24px;
+}
+
+.rc-map-container {
+  width: 100%;
+  height: 460px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: #e8e8e8;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.rc-map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Map marker overlay */
+.rc-map-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rc-marker {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--rc-red);
+  color: var(--rc-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  border: 2px solid var(--rc-white);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.rc-marker:hover {
+  transform: scale(1.2);
+  z-index: 10;
+}
+
+.rc-map-refresh {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  background: #3B82F6;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  border: none;
+  z-index: 20;
+}
+.rc-map-refresh:hover { background: #2563EB; }
+
+/* ===== FOOTER ===== */
+.rc-footer {
+  background: var(--rc-dark-gray);
+  color: rgba(255,255,255,0.7);
+  padding: 20px 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  margin-top: 40px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .rc-search-box {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .rc-date-arrow { display: none; }
+  .rc-search-section.action-section { min-width: 100%; }
+  .rc-top-actions { gap: 4px; }
+  .rc-top-btn { font-size: 0.7rem; padding: 4px 8px; }
+}
+
+@media (max-width: 600px) {
+  .rc-banner h1 { font-size: 1.6rem; }
+  .rc-top-bar { padding: 0 12px; }
+  .rc-nav-bar { padding: 0 12px; overflow-x: auto; }
+  .rc-nav-menu li a { padding: 8px 10px; font-size: 0.75rem; }
+}
