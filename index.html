@@ -24,336 +24,151 @@
             --success: #27ae60;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.75;
+            line-height: 1.8;
             font-size: 16px;
         }
 
-        /* Print / PDF styles */
         @media print {
-            body { background: white; font-size: 11pt; line-height: 1.5; }
+            body { background: white; font-size: 10.5pt; line-height: 1.5; }
             .no-print { display: none !important; }
-            .container { max-width: 100%; padding: 0; box-shadow: none; }
-            .week-section { break-inside: avoid-page; page-break-inside: auto; }
-            h1 { font-size: 20pt; }
-            h2 { font-size: 16pt; page-break-after: avoid; }
-            h3 { font-size: 13pt; page-break-after: avoid; }
-            table { font-size: 9pt; page-break-inside: avoid; }
+            .container { max-width: 100%; padding: 0; }
+            .week-section { page-break-inside: auto; }
+            h2 { page-break-after: avoid; }
+            h3, h4 { page-break-after: avoid; }
+            table { page-break-inside: avoid; font-size: 9pt; }
             .toc { page-break-after: always; }
+            blockquote { page-break-inside: avoid; }
         }
 
-        /* Top bar */
         .top-bar {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: white;
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            color: white; padding: 16px 0;
+            position: sticky; top: 0; z-index: 1000;
         }
         .top-bar-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
+            max-width: 960px; margin: 0 auto; padding: 0 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
-        .top-bar h1 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
+        .top-bar h1 { font-family: 'Merriweather', serif; font-size: 1.2rem; }
         .btn-pdf {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            background: var(--accent); color: white; border: none;
+            padding: 10px 24px; border-radius: 6px; font-size: 1rem;
+            font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
         }
         .btn-pdf:hover { background: var(--accent-light); }
         .btn-pdf svg { width: 18px; height: 18px; fill: currentColor; }
 
-        /* Container */
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 30px 80px;
-        }
+        .container { max-width: 960px; margin: 0 auto; padding: 40px 30px 80px; }
 
-        /* Title section */
         .title-section {
-            text-align: center;
-            margin-bottom: 40px;
-            padding-bottom: 30px;
+            text-align: center; margin-bottom: 40px; padding-bottom: 30px;
             border-bottom: 3px solid var(--primary);
         }
-        .title-section h1 {
-            font-family: 'Merriweather', serif;
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 12px;
-        }
-        .title-section .subtitle {
-            color: var(--text-light);
-            font-size: 1.05rem;
-        }
+        .title-section h1 { font-family: 'Merriweather', serif; font-size: 2rem; color: var(--primary); margin-bottom: 12px; }
+        .title-section .subtitle { color: var(--text-light); font-size: 1.05rem; }
 
-        /* TOC */
         .toc {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 28px 32px;
-            margin-bottom: 40px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+            padding: 28px 32px; margin-bottom: 40px;
         }
-        .toc h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.3rem;
-            color: var(--primary);
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--border);
-        }
-        .toc ul {
-            list-style: none;
-            padding: 0;
-        }
-        .toc > ul > li {
-            margin-bottom: 8px;
-        }
-        .toc a {
-            color: var(--primary-light);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.02rem;
-            transition: color 0.2s;
-        }
+        .toc h2 { font-family: 'Merriweather', serif; font-size: 1.3rem; color: var(--primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+        .toc ul { list-style: none; padding: 0; }
+        .toc > ul > li { margin-bottom: 8px; }
+        .toc a { color: var(--primary-light); text-decoration: none; font-weight: 600; font-size: 1.02rem; }
         .toc a:hover { color: var(--accent); text-decoration: underline; }
-        .toc .toc-sub {
-            padding-left: 24px;
-            margin-top: 4px;
-        }
+        .toc .toc-sub { padding-left: 24px; margin-top: 4px; }
         .toc .toc-sub li { margin-bottom: 3px; }
         .toc .toc-sub a { font-weight: 400; font-size: 0.95rem; color: var(--text-light); }
 
-        /* Week sections */
         .week-section {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 32px 36px;
-            margin-bottom: 32px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+            padding: 32px 36px; margin-bottom: 32px;
         }
         .week-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 3px solid var(--primary);
+            display: flex; align-items: center; gap: 14px;
+            margin-bottom: 24px; padding-bottom: 16px; border-bottom: 3px solid var(--primary);
         }
         .week-badge {
-            background: var(--primary);
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            white-space: nowrap;
+            background: var(--primary); color: white; padding: 6px 16px;
+            border-radius: 20px; font-size: 0.85rem; font-weight: 700; white-space: nowrap;
         }
-        .week-header h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.4rem;
-            color: var(--primary);
-            line-height: 1.3;
-        }
+        .week-header h2 { font-family: 'Merriweather', serif; font-size: 1.35rem; color: var(--primary); line-height: 1.3; }
 
-        h3 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.15rem;
-            color: var(--primary);
-            margin: 28px 0 12px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--border);
-        }
-        h4 {
-            font-size: 1.05rem;
-            color: var(--primary-light);
-            margin: 20px 0 8px;
-            font-weight: 700;
-        }
-        h5 {
-            font-size: 0.95rem;
-            color: var(--text);
-            margin: 14px 0 6px;
-            font-weight: 700;
-        }
+        h3 { font-family: 'Merriweather', serif; font-size: 1.15rem; color: var(--primary); margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+        h4 { font-size: 1.05rem; color: var(--primary-light); margin: 20px 0 8px; font-weight: 700; }
+        h5 { font-size: 0.98rem; color: var(--text); margin: 14px 0 6px; font-weight: 700; }
 
         p { margin-bottom: 12px; }
-
         strong { color: var(--primary); }
 
-        /* Highlight / critical boxes */
         .highlight {
-            background: var(--highlight-bg);
-            border-left: 4px solid var(--highlight-border);
-            padding: 14px 18px;
-            margin: 16px 0;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.97rem;
+            background: var(--highlight-bg); border-left: 4px solid var(--highlight-border);
+            padding: 14px 18px; margin: 16px 0; border-radius: 0 8px 8px 0; font-size: 0.97rem;
         }
         .highlight strong { color: #e65100; }
 
         .critical {
-            background: #fce4ec;
-            border-left: 4px solid var(--accent);
-            padding: 14px 18px;
-            margin: 16px 0;
-            border-radius: 0 8px 8px 0;
+            background: #fce4ec; border-left: 4px solid var(--accent);
+            padding: 14px 18px; margin: 16px 0; border-radius: 0 8px 8px 0;
         }
 
         .info {
-            background: #e8f5e9;
-            border-left: 4px solid var(--success);
-            padding: 14px 18px;
-            margin: 16px 0;
-            border-radius: 0 8px 8px 0;
+            background: #e8f5e9; border-left: 4px solid var(--success);
+            padding: 14px 18px; margin: 16px 0; border-radius: 0 8px 8px 0;
+        }
+
+        .example-box {
+            background: #f3f0ff; border-left: 4px solid #7c4dff;
+            padding: 14px 18px; margin: 16px 0; border-radius: 0 8px 8px 0;
         }
 
         blockquote {
-            background: #f3f0ff;
-            border-left: 4px solid #7c4dff;
-            padding: 14px 18px;
-            margin: 16px 0;
-            border-radius: 0 8px 8px 0;
-            font-style: italic;
-            color: #4a148c;
+            background: #f3f0ff; border-left: 4px solid #7c4dff;
+            padding: 14px 18px; margin: 16px 0; border-radius: 0 8px 8px 0;
+            font-style: italic; color: #4a148c;
         }
 
-        /* Tables */
         table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 16px 0 20px;
-            font-size: 0.93rem;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            width: 100%; border-collapse: collapse; margin: 16px 0 20px;
+            font-size: 0.93rem; border-radius: 8px; overflow: hidden;
         }
-        thead th {
-            background: var(--table-header);
-            color: white;
-            padding: 12px 14px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        tbody td {
-            padding: 10px 14px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: top;
-        }
+        thead th { background: var(--table-header); color: white; padding: 12px 14px; text-align: left; font-weight: 600; font-size: 0.9rem; }
+        tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
         tbody tr:nth-child(even) { background: var(--table-stripe); }
         tbody tr:hover { background: #eef3f9; }
 
-        /* Lists */
-        ul, ol {
-            margin: 8px 0 14px 24px;
-        }
-        li { margin-bottom: 5px; }
+        ul, ol { margin: 8px 0 14px 24px; }
+        li { margin-bottom: 6px; }
         li > ul, li > ol { margin-top: 4px; margin-bottom: 4px; }
 
-        /* Questions section */
         .questions-section {
             background: linear-gradient(135deg, #f3e5f5, #ede7f6);
-            border: 2px solid #9c27b0;
-            border-radius: 10px;
-            padding: 32px 36px;
-            margin-bottom: 32px;
+            border: 2px solid #9c27b0; border-radius: 10px; padding: 32px 36px; margin-bottom: 32px;
         }
-        .questions-section h2 {
-            color: #6a1b9a;
-            font-family: 'Merriweather', serif;
-            margin-bottom: 20px;
-        }
+        .questions-section h2 { color: #6a1b9a; font-family: 'Merriweather', serif; margin-bottom: 20px; }
         .question-card {
-            background: white;
-            border-radius: 8px;
-            padding: 20px 24px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            background: white; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;
         }
-        .question-card h4 {
-            color: #6a1b9a;
-            margin-top: 0;
-        }
-        .question-card .scenario {
-            background: #fafafa;
-            padding: 12px 16px;
-            border-radius: 6px;
-            margin: 10px 0;
-            border: 1px solid #e0e0e0;
-        }
+        .question-card h4 { color: #6a1b9a; margin-top: 0; }
+        .question-card .scenario { background: #fafafa; padding: 12px 16px; border-radius: 6px; margin: 10px 0; border: 1px solid #e0e0e0; }
 
-        /* Summary tables section */
         .summary-section {
-            background: var(--card-bg);
-            border: 2px solid var(--primary);
-            border-radius: 10px;
-            padding: 32px 36px;
-            margin-bottom: 32px;
+            background: var(--card-bg); border: 2px solid var(--primary);
+            border-radius: 10px; padding: 32px 36px; margin-bottom: 32px;
         }
-        .summary-section h2 {
-            font-family: 'Merriweather', serif;
-            color: var(--primary);
-            margin-bottom: 20px;
-            text-align: center;
-        }
+        .summary-section h2 { font-family: 'Merriweather', serif; color: var(--primary); margin-bottom: 20px; text-align: center; }
 
-        /* Footer note */
-        .footer-note {
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            padding: 20px;
-            border-top: 1px solid var(--border);
-            margin-top: 20px;
-        }
-
-        /* Responsive */
-        @media (max-width: 700px) {
-            .container { padding: 16px; }
-            .week-section, .toc, .questions-section, .summary-section { padding: 18px; }
-            table { font-size: 0.82rem; }
-            thead th, tbody td { padding: 8px 10px; }
-        }
+        .footer-note { text-align: center; color: var(--text-light); font-size: 0.9rem; padding: 20px; border-top: 1px solid var(--border); margin-top: 20px; }
     </style>
 </head>
 <body>
 
-<!-- Top bar with PDF button -->
 <div class="top-bar no-print">
     <div class="top-bar-inner">
         <h1>Anayasa Hukuku Ders Notları</h1>
@@ -366,694 +181,825 @@
 
 <div class="container">
 
-    <!-- Title -->
     <div class="title-section no-print">
-        <h1>ANAYASA HUKUKU<br>Kapsamlı Ders Notları</h1>
+        <h1>ANAYASA HUKUKU<br>Kapsamlı ve Detaylı Ders Notları</h1>
         <p class="subtitle">Hafta 10–15 | Özgürlükler Anayasa Hukuku, Temel Haklar, Anayasa Yargısı, Hukuk Devleti</p>
     </div>
 
-    <!-- Table of Contents -->
+    <!-- İÇİNDEKİLER -->
     <div class="toc">
         <h2>İÇİNDEKİLER</h2>
         <ul>
-            <li><a href="#hafta10">Hafta 10 – Özgürlükler Anayasa Hukuku: Hak ve Özgürlüklerin Kaynakları</a>
-                <ul class="toc-sub">
-                    <li><a href="#h10-1">Özgürlükler Anayasa Hukuku Nedir?</a></li>
-                    <li><a href="#h10-2">İç Hukuk Kaynakları</a></li>
-                    <li><a href="#h10-3">Uluslararası Hukuk Kaynakları</a></li>
-                    <li><a href="#h10-4">Doğal Hukuk ve Pozitif Hukuk Tartışması</a></li>
-                </ul>
-            </li>
-            <li><a href="#hafta11">Hafta 11 – Hak ve Özgürlüklerin Genel İlkeleri</a>
-                <ul class="toc-sub">
-                    <li><a href="#h11-1">Temel Hakların Sınırlandırılması Rejimi</a></li>
-                    <li><a href="#h11-2">Sınırlamanın Koşulları (m. 13 Analizi)</a></li>
-                    <li><a href="#h11-3">Kötüye Kullanma Yasağı ve Olağanüstü Hal</a></li>
-                    <li><a href="#h11-4">Yatay Etki Doktrini</a></li>
-                </ul>
-            </li>
-            <li><a href="#hafta12">Hafta 12 – Başlıca Hak ve Özgürlükler</a>
-                <ul class="toc-sub">
-                    <li><a href="#h12-1">Jellinek'in Statü Teorisi</a></li>
-                    <li><a href="#h12-2">Kişi Hakları</a></li>
-                    <li><a href="#h12-3">Sosyal ve Ekonomik Haklar</a></li>
-                    <li><a href="#h12-4">Siyasi Haklar</a></li>
-                </ul>
-            </li>
-            <li><a href="#hafta13">Hafta 13 – İçtihadi Anayasa Hukuku</a>
-                <ul class="toc-sub">
-                    <li><a href="#h13-1">Kavram ve Gereklilik</a></li>
-                    <li><a href="#h13-2">AYM'nin Hukuk Yaratma İşlevi</a></li>
-                    <li><a href="#h13-3">Denetim Yetkileri</a></li>
-                    <li><a href="#h13-4">Kararların Bağlayıcılığı</a></li>
-                </ul>
-            </li>
-            <li><a href="#hafta14">Hafta 14 – Anayasa Yargısının İşlevi: Hakemlik ve Bekçilik</a>
-                <ul class="toc-sub">
-                    <li><a href="#h14-1">Tarihsel ve Felsefi Temeller</a></li>
-                    <li><a href="#h14-2">Hakemlik İşlevi</a></li>
-                    <li><a href="#h14-3">Bekçilik İşlevi</a></li>
-                    <li><a href="#h14-4">Yargısal Aktivizm vs. Kendini Sınırlama</a></li>
-                </ul>
-            </li>
-            <li><a href="#hafta15">Hafta 15 – Hukuk Devleti, Uluslararasılaşma ve Hukukun Üstünlüğü</a>
-                <ul class="toc-sub">
-                    <li><a href="#h15-1">Hukuk Devleti Kavramı</a></li>
-                    <li><a href="#h15-2">Hukukun Üstünlüğü</a></li>
-                    <li><a href="#h15-3">Anayasa Hukukunun Uluslararasılaşması</a></li>
-                    <li><a href="#h15-4">Güncel Zorluklar</a></li>
-                </ul>
-            </li>
+            <li><a href="#hafta10">Hafta 10 – Özgürlükler Anayasa Hukuku: Hak ve Özgürlüklerin Kaynakları</a></li>
+            <li><a href="#hafta11">Hafta 11 – Hak ve Özgürlüklerin Genel İlkeleri</a></li>
+            <li><a href="#hafta12">Hafta 12 – Başlıca Hak ve Özgürlükler</a></li>
+            <li><a href="#hafta13">Hafta 13 – İçtihadi Anayasa Hukuku</a></li>
+            <li><a href="#hafta14">Hafta 14 – Anayasa Yargısının İşlevi: Hakemlik ve Bekçilik</a></li>
+            <li><a href="#hafta15">Hafta 15 – Hukuk Devleti, Uluslararasılaşma ve Hukukun Üstünlüğü</a></li>
             <li><a href="#tablolar">Karşılaştırmalı Özet Tabloları</a></li>
             <li><a href="#sorular">Analitik Düşünme Soruları</a></li>
         </ul>
     </div>
 
-    <!-- ==================== HAFTA 10 ==================== -->
+    <!-- ===================== HAFTA 10 ===================== -->
     <div class="week-section" id="hafta10">
         <div class="week-header">
             <span class="week-badge">HAFTA 10</span>
             <h2>Özgürlükler Anayasa Hukuku: Hak ve Özgürlüklerin Kaynakları</h2>
         </div>
 
-        <h3 id="h10-1">1. Özgürlükler Anayasa Hukuku Nedir?</h3>
-        <p>Anayasa hukuku iki büyük eksenden oluşur:</p>
-        <ol>
-            <li><strong>İktidar Anayasa Hukuku:</strong> Devletin organlarını, yetki dağılımını ve karar alma mekanizmalarını düzenler. <em>"Kim yönetir, nasıl yönetir?"</em></li>
-            <li><strong>Özgürlükler Anayasa Hukuku:</strong> Bireyin devlet iktidarı karşısındaki korunmasını düzenler. <em>"Birey devlete karşı nasıl korunur?"</em></li>
-        </ol>
+        <h3>1. Özgürlükler Anayasa Hukuku Kavramı ve Sistematiği</h3>
 
-        <h4>Bu Ayrımın Arkasındaki Mantık</h4>
-        <p>Temel bir hukuki gerilim vardır: <strong>İktidar ile özgürlük arasındaki denge.</strong> İktidar anayasa hukuku, devleti örgütlerken gücün yoğunlaşmasını engellemeye çalışır (kuvvetler ayrılığı, denge-denetim mekanizmaları). Özgürlükler anayasa hukuku ise bu gücün bireysel alana müdahalesine sınır çizer.</p>
+        <p>Anayasa hukuku, devlet iktidarının örgütlenmesi ve sınırlandırılmasını inceleyen bir hukuk dalıdır. Ancak bu genel tanımın altında <strong>birbirini tamamlayan iki temel eksen</strong> bulunur:</p>
+
+        <h4>a) İktidar Anayasa Hukuku (Droit constitutionnel du pouvoir)</h4>
+        <p>Bu alan, devlet iktidarının <strong>nasıl örgütlendiğini, yetkilerin hangi organlar arasında nasıl dağıtıldığını ve karar alma süreçlerinin nasıl işlediğini</strong> inceler. Temel sorusu şudur: <em>"Kim yönetir ve nasıl yönetir?"</em> Kuvvetler ayrılığı, hükümet sistemleri (parlamenter, başkanlık, yarı-başkanlık), yasama-yürütme-yargı ilişkileri bu alanın konularıdır.</p>
+
+        <h4>b) Özgürlükler Anayasa Hukuku (Droit constitutionnel des libertés)</h4>
+        <p>Bu alan ise devlet iktidarının <strong>bireye karşı sınırlarını</strong> belirler. Temel sorusu: <em>"Birey, devlet iktidarına karşı nasıl korunur?"</em> Temel hak ve özgürlüklerin tanınması, güvence altına alınması, sınırlandırılması koşulları ve korunma mekanizmaları bu alanın konularıdır.</p>
 
         <div class="critical">
-            <strong>Kritik Nokta:</strong> Bir devlet demokratik olabilir ama liberal olmayabilir. Çoğunluk oyuyla seçilmiş bir iktidar, bireylerin temel haklarını sistematik olarak ihlal edebilir. İşte özgürlükler anayasa hukuku tam da bu senaryoyu önlemek için tasarlanmıştır.<br>
-            <strong>Anayasal demokrasi = demokrasi + temel hakların güvencesi</strong>
+            <strong>Bu ayrımın arkasındaki temel gerilim: İktidar ile Özgürlük arasındaki denge</strong><br><br>
+            İktidar anayasa hukuku, devletin <strong>etkili biçimde çalışmasını</strong> sağlamaya çalışırken; özgürlükler anayasa hukuku, bu gücün <strong>bireysel alana müdahalesini sınırlamaya</strong> çalışır. İkisi arasındaki denge, anayasal demokrasinin temel meselesidir.<br><br>
+            <strong>Bir devlet demokratik olabilir ama liberal olmayabilir.</strong> Yani halkın çoğunluğu tarafından seçilmiş bir iktidar, bireylerin temel haklarını sistematik olarak ihlal edebilir. Tarihte bunun pek çok örneği mevcuttur: Nazi Almanyası'nda Hitler, demokratik seçimlerle iktidara gelmiş ancak en temel insan haklarını ayaklar altına almıştır. İşte özgürlükler anayasa hukuku, tam da bu senaryoyu önlemek için tasarlanmıştır.
         </div>
-
-        <h3 id="h10-2">2. İç Hukuk Kaynakları</h3>
-
-        <h4>a) Anayasa (Birincil ve En Üst Kaynak)</h4>
-        <ul>
-            <li><strong>1982 Anayasası'nın İkinci Kısmı</strong> ("Temel Haklar ve Ödevler") doğrudan hak ve özgürlükleri düzenler (m. 12–74).</li>
-            <li>Anayasa, normlar hiyerarşisinin tepesinde yer aldığı için burada tanınan haklar <strong>en güçlü korumaya</strong> sahiptir.</li>
-            <li>Bir yasa anayasada güvence altına alınmış bir hakkı ihlal ederse <strong>Anayasa Mahkemesi</strong> tarafından iptal edilebilir.</li>
-        </ul>
 
         <div class="highlight">
-            <strong>1982 Anayasası'nda Hakların Üçlü Kategorisi:</strong><br>
-            <strong>1. Kişi hakları (Negatif statü):</strong> Devletin müdahale etmemesi gereken alan (m. 17–40). Örn: yaşam hakkı, kişi özgürlüğü, düşünce özgürlüğü.<br>
-            <strong>2. Sosyal ve ekonomik haklar (Pozitif statü):</strong> Devletin aktif olarak sağlaması gereken haklar (m. 41–65). Örn: eğitim hakkı, sağlık hakkı.<br>
-            <strong>3. Siyasi haklar (Aktif statü):</strong> Bireyin siyasi sürece katılım hakları (m. 66–74). Örn: seçme-seçilme hakkı.
+            <strong>Formül: Anayasal Demokrasi = Demokrasi + Temel Hakların Güvencesi</strong><br><br>
+            Salt demokrasi (çoğunluk yönetimi) yetmez. Gerçek bir anayasal demokraside, çoğunluğun iradesine dayanan yönetim ile azınlığın temel haklarının korunması bir arada var olmalıdır. Bunu sağlayan mekanizmaların başında <strong>anayasa yargısı</strong> gelir.
         </div>
 
-        <h4>b) Kanunlar</h4>
-        <p>Kanunlar, anayasadaki hakların somutlaştırılması ve uygulanabilir hale getirilmesi işlevini görür. Örneğin: Toplantı ve Gösteri Yürüyüşleri Kanunu (2911 sayılı), anayasadaki toplantı ve gösteri yürüyüşü hakkının (m. 34) kullanım koşullarını belirler.</p>
-        <div class="critical">
-            <strong>Dikkat:</strong> Kanunlar hakkı genişletebilir ama anayasanın çizdiği çerçevenin dışına çıkarak <strong>özünü zedeleyemez</strong> (m. 13 – öze dokunma yasağı).
-        </div>
+        <h3>2. Hak ve Özgürlüklerin İç Hukuk Kaynakları</h3>
 
-        <h4>c) İçtihat (Yargı Kararları)</h4>
-        <p>Özellikle <strong>Anayasa Mahkemesi kararları</strong> ve <strong>bireysel başvuru kararları</strong>, hakların kapsamını ve sınırlarını somutlaştırır. AYM, soyut norm denetimi ve bireysel başvuru yoluyla hakların "yaşayan" içeriğini belirler.</p>
+        <h4>a) Anayasa – Birincil ve En Üst Kaynak</h4>
+        <p><strong>1982 Anayasası'nın İkinci Kısmı</strong> (m. 12–74), "Temel Haklar ve Ödevler" başlığı altında hak ve özgürlükleri doğrudan düzenler. Normlar hiyerarşisinin en tepesinde yer alan anayasada tanınan haklar, <strong>en güçlü hukuki korumaya</strong> sahiptir.</p>
 
-        <h4>d) Anayasa Başlangıç Bölümü ve Genel Esaslar</h4>
-        <p>1982 Anayasası'nın Başlangıç kısmı, anayasanın bir parçasıdır (m. 176) ve <strong>bağlayıcı hüküm</strong> niteliğindedir. Genel Esaslar kısmındaki ilkeler (insan hakları, hukuk devleti, laiklik vb.) hakların yorumlanmasında yol gösterici işlev görür.</p>
+        <p><strong>Anayasanın en üst kaynak olmasının mantığı:</strong> Anayasa, <strong>kurucu iktidarın (pouvoir constituant)</strong> eseridir. Kurucu iktidar, devleti kuran veya anayasayı yapan/değiştiren asli iktidardır. Yasama organı dahil tüm devlet organları, kurucu iktidarın ürünü olan anayasayla bağlıdır. Bu nedenle bir kanun, anayasada güvence altına alınmış bir hakkı ihlal ederse <strong>Anayasa Mahkemesi</strong> tarafından iptal edilebilir.</p>
 
-        <h3 id="h10-3">3. Uluslararası Hukuk Kaynakları</h3>
+        <p><strong>1982 Anayasası, temel hakları Georg Jellinek'in statü teorisine paralel üç kategoride düzenlemiştir:</strong></p>
 
-        <h4>a) Uluslararası İnsan Hakları Sözleşmeleri</h4>
         <table>
             <thead>
-                <tr><th>Sözleşme</th><th>Yıl</th><th>Temel Katkı</th></tr>
+                <tr><th>Kategori</th><th>Anayasa Maddeleri</th><th>Devletin Konumu</th><th>Niteliği</th><th>Örnekler</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Avrupa İnsan Hakları Sözleşmesi (AİHS)</strong></td><td>1950 (TR: 1954)</td><td>Bireysel başvuru hakkı, yargısal denetim (AİHM)</td></tr>
-                <tr><td><strong>BM Medeni ve Siyasi Haklar Sözleşmesi (ICCPR)</strong></td><td>1966</td><td>Evrensel düzeyde sivil-siyasi haklar</td></tr>
-                <tr><td><strong>BM Ekonomik, Sosyal ve Kültürel Haklar Sözleşmesi (ICESCR)</strong></td><td>1966</td><td>Sosyal hakların uluslararası güvencesi</td></tr>
-                <tr><td><strong>Avrupa Sosyal Şartı</strong></td><td>1961/1996</td><td>Sosyal hakların Avrupa düzeyinde korunması</td></tr>
-                <tr><td><strong>İnsan Hakları Evrensel Beyannamesi</strong></td><td>1948</td><td>Bağlayıcı değil ama teamül hukuku olarak etkili</td></tr>
+                <tr>
+                    <td><strong>Kişi Hakları (Negatif Statü Hakları)</strong></td>
+                    <td>m. 17–40</td>
+                    <td>Devlet müdahale etmez, geri durur</td>
+                    <td>Klasik liberal haklar; devlete "yapma" yükümlülüğü yükler</td>
+                    <td>Yaşam hakkı, kişi özgürlüğü, düşünce ve ifade özgürlüğü, din ve vicdan özgürlüğü, özel hayatın gizliliği, konut dokunulmazlığı, mülkiyet hakkı</td>
+                </tr>
+                <tr>
+                    <td><strong>Sosyal ve Ekonomik Haklar (Pozitif Statü Hakları)</strong></td>
+                    <td>m. 41–65</td>
+                    <td>Devlet aktif olarak hizmet sunar</td>
+                    <td>Sosyal devlet ilkesinin gereği; devlete "yap" yükümlülüğü yükler</td>
+                    <td>Eğitim hakkı, sağlık hakkı, çalışma hakkı, sosyal güvenlik hakkı, konut hakkı, sendika hakkı</td>
+                </tr>
+                <tr>
+                    <td><strong>Siyasi Haklar (Aktif Statü Hakları)</strong></td>
+                    <td>m. 66–74</td>
+                    <td>Birey siyasi sürece katılır</td>
+                    <td>Demokratik katılım hakları</td>
+                    <td>Vatandaşlık, seçme ve seçilme hakkı, siyasi parti kurma, kamu hizmetine girme, dilekçe hakkı</td>
+                </tr>
             </tbody>
         </table>
 
-        <h4>b) Anayasa m. 90/5'in Kritik Önemi</h4>
+        <div class="example-box">
+            <strong>Bu sınıflandırma neden önemlidir?</strong><br><br>
+            <strong>1. Yargısal koruma düzeyi farklıdır:</strong> Kişi hakları, doğrudan mahkemeye başvurularak korunabilir. Ancak sosyal haklar çoğunlukla "program hüküm" niteliğindedir; yani devlete yön gösterir ama birey "devlet bana konut vermedi" diye doğrudan dava açamaz.<br><br>
+            <strong>2. Sınırlama rejimleri farklıdır:</strong> Kişi hakları daha sıkı koruma altındadır; sınırlamaları daha zordur.<br><br>
+            <strong>3. Mali boyut:</strong> Sosyal hakların gerçekleştirilmesi devletin mali kaynaklarına bağlıdır (Anayasa m. 65: <em>"Devlet, sosyal ve ekonomik alanlarda Anayasa ile belirlenen görevlerini, bu görevlerin amaçlarına uygun öncelikleri gözeterek malî kaynaklarının yeterliliği ölçüsünde yerine getirir."</em>).
+        </div>
+
+        <h4>b) Kanunlar – Hakların Somutlaştırılması</h4>
+        <p>Anayasa, hak ve özgürlükleri genel ve soyut biçimde tanımlar. Kanunlar ise bu hakların <strong>kullanım koşullarını, usulünü ve sınırlarını</strong> somutlaştırır. Ancak kanunlar, anayasanın çizdiği çerçevenin dışına çıkarak bir hakkın <strong>özünü zedeleyemez</strong> (m. 13).</p>
+
+        <div class="example-box">
+            <strong>Somut Örnek:</strong> Anayasa m. 34, toplantı ve gösteri yürüyüşü hakkını güvence altına alır. 2911 sayılı Toplantı ve Gösteri Yürüyüşleri Kanunu ise bu hakkın kullanılması için bildirim yükümlülüğü, zaman ve yer kısıtlamaları gibi usul kuralları getirir. Ancak bu kanun, toplantı ve gösteri yürüyüşü hakkını fiilen kullanılamaz hale getirirse (örneğin aşırı kısıtlayıcı koşullar koyarsa), anayasanın öngördüğü hakkın özüne dokunmuş olur ve Anayasa Mahkemesi tarafından iptal edilebilir.
+        </div>
+
+        <h4>c) Yargı İçtihatları – Hakların "Yaşayan" İçeriği</h4>
+        <p><strong>Anayasa Mahkemesi kararları</strong>, hakların kapsamını ve sınırlarını somut olaylara uygulanarak netleştirir. Özellikle 2012'den itibaren işleyen <strong>bireysel başvuru mekanizması</strong>, AYM'nin hak ve özgürlüklerin içeriğini zengin bir içtihat külliyatıyla doldurmaya başlamasını sağlamıştır. AYM, soyut norm denetimi ve bireysel başvuru yoluyla hakların "yaşayan" içeriğini belirler.</p>
+
+        <h4>d) Anayasa Başlangıç Bölümü ve Genel Esaslar</h4>
+        <p>1982 Anayasası'nın Başlangıç kısmı, m. 176 gereği <strong>anayasa metninin ayrılmaz bir parçasıdır ve bağlayıcı hüküm niteliğindedir.</strong> Bu bölümde yer alan "insan haklarına saygılı", "Atatürk milliyetçiliğine bağlı", "demokratik", "laik" ve "sosyal bir hukuk devleti" gibi ilkeler, hakların yorumlanmasında yol gösterici işlev görür. Genel Esaslar kısmı (m. 1–11) ise Cumhuriyetin temel niteliklerini belirleyerek hak ve özgürlüklerin genel çerçevesini oluşturur.</p>
+
+        <h3>3. Hak ve Özgürlüklerin Uluslararası Hukuk Kaynakları</h3>
+
+        <h4>a) Uluslararası İnsan Hakları Sözleşmeleri</h4>
+        <p>İkinci Dünya Savaşı'nın ardından yaşanan büyük insanlık trajedileri, insan haklarının yalnızca ulusal anayasalara bırakılmasının yeterli olmadığını göstermiştir. Bu nedenle <strong>uluslararası insan hakları hukuku</strong> gelişmiş ve devletlerin insan hakları yükümlülükleri uluslararası sözleşmelerle teminat altına alınmıştır.</p>
+
+        <table>
+            <thead>
+                <tr><th>Sözleşme</th><th>Kabul Tarihi</th><th>Türkiye İçin Yürürlük</th><th>Temel Katkı ve Önemi</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>İnsan Hakları Evrensel Beyannamesi (İHEB)</strong></td>
+                    <td>1948</td>
+                    <td>Hukuki bağlayıcılığı yok, ancak uluslararası teamül hukuku olarak fiili etkiye sahip</td>
+                    <td>İnsan haklarının evrenselliği fikrini ilan eden ilk uluslararası belge. 30 maddede sivil, siyasi, ekonomik, sosyal ve kültürel hakları kapsar. Sonraki tüm insan hakları sözleşmelerinin esin kaynağıdır.</td>
+                </tr>
+                <tr>
+                    <td><strong>Avrupa İnsan Hakları Sözleşmesi (AİHS)</strong></td>
+                    <td>1950</td>
+                    <td>1954 (onay), 1987 (bireysel başvuru hakkı tanınması)</td>
+                    <td>Türkiye açısından en önemli uluslararası kaynak. <strong>Bireysel başvuru hakkı</strong> ve <strong>yargısal denetim mekanizması (AİHM)</strong> ile donatılmış olması onu diğer sözleşmelerden ayırır. Devletlerin sözleşmeden kaynaklanan yükümlülüklerini yerine getirip getirmediğini denetleyen bir mahkeme (AİHM) mevcuttur.</td>
+                </tr>
+                <tr>
+                    <td><strong>BM Medeni ve Siyasi Haklar Uluslararası Sözleşmesi (ICCPR)</strong></td>
+                    <td>1966</td>
+                    <td>2003</td>
+                    <td>Evrensel düzeyde sivil ve siyasi hakları korur. Yaşam hakkı, işkence yasağı, kölelik yasağı, kişi özgürlüğü, adil yargılanma hakkı, düşünce-din-ifade özgürlüğü gibi temel hakları güvence altına alır.</td>
+                </tr>
+                <tr>
+                    <td><strong>BM Ekonomik, Sosyal ve Kültürel Haklar Uluslararası Sözleşmesi (ICESCR)</strong></td>
+                    <td>1966</td>
+                    <td>2003</td>
+                    <td>Çalışma hakkı, sendika hakkı, sosyal güvenlik, yeterli yaşam standardı, eğitim hakkı, sağlık hakkı gibi sosyal hakların uluslararası güvencesini oluşturur. Hakların "tedricen" (aşamalı olarak) gerçekleştirilmesi yükümlülüğünü öngörür.</td>
+                </tr>
+                <tr>
+                    <td><strong>Avrupa Sosyal Şartı (Gözden Geçirilmiş)</strong></td>
+                    <td>1961 / 1996</td>
+                    <td>2007</td>
+                    <td>AİHS'nin sosyal haklar alanındaki tamamlayıcısıdır. Çalışma koşulları, sosyal koruma, eğitim, sağlık gibi alanlarda standartlar belirler.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>b) Anayasa m. 90/5 – Uluslararası Sözleşmelerin İç Hukuktaki Yeri</h4>
         <blockquote>
             "Usulüne göre yürürlüğe konulmuş temel hak ve özgürlüklere ilişkin milletlerarası andlaşmalarla kanunların aynı konuda farklı hükümler içermesi nedeniyle çıkabilecek uyuşmazlıklarda milletlerarası andlaşma hükümleri esas alınır."
         </blockquote>
-        <div class="highlight">
-            <strong>Bu hükmün mantığı:</strong> 2004 yılında eklenen bu cümle, özellikle <strong>AİHS'nin kanunların üzerinde</strong> bir normatif güce sahip olduğu anlamına gelir. Bu üstünlük <strong>sadece temel hak ve özgürlüklere ilişkin</strong> andlaşmalar için geçerlidir.
+
+        <p>Bu hüküm, 2004 yılında yapılan anayasa değişikliğiyle eklenmiştir. Amacı, Türkiye'nin uluslararası insan hakları taahhütlerinin iç hukuktaki etkinliğini artırmaktır.</p>
+
+        <div class="critical">
+            <strong>Bu hükmün pratikte anlamı:</strong><br><br>
+            <strong>1.</strong> Özellikle AİHS, iç hukuktaki <strong>kanunların üzerinde</strong> bir normatif güce sahiptir. Yani bir kanun AİHS ile çatışırsa, yargıç AİHS hükmünü uygular.<br><br>
+            <strong>2.</strong> Bu üstünlük <strong>sadece temel hak ve özgürlüklere ilişkin</strong> uluslararası andlaşmalar için geçerlidir. Örneğin bir ticaret anlaşması bu kapsamda değildir.<br><br>
+            <strong>3.</strong> Uluslararası andlaşma ile <strong>anayasa</strong> arasındaki çatışma ise farklı bir meseledir. Hâkim görüş, anayasanın uluslararası andlaşmaların üzerinde olduğu yönündedir. Ancak uygulamada, AİHM kararları dolaylı yoldan anayasa değişikliklerine bile yol açabilmektedir (örneğin ölüm cezasının kaldırılması).
         </div>
 
-        <h4>c) Avrupa İnsan Hakları Mahkemesi (AİHM) Kararları</h4>
+        <h4>c) Avrupa İnsan Hakları Mahkemesi (AİHM) ve Türkiye</h4>
+        <p>AİHM, Avrupa Konseyi bünyesinde kurulmuş ve AİHS'in uygulanmasını denetleyen <strong>ulusüstü yargı organıdır.</strong></p>
         <ul>
-            <li>AİHM kararları, <strong>Türkiye için bağlayıcıdır</strong> (AİHS m. 46).</li>
-            <li>AİHM, AİHS'deki hakları "yaşayan belge" (living instrument) doktrini çerçevesinde güncel yorumlar.</li>
-            <li>Türkiye, AİHM'de en çok dava açılan ülkelerden biridir.</li>
+            <li>AİHM kararları, AİHS m. 46 gereği <strong>Türkiye için hukuken bağlayıcıdır.</strong> Türkiye, ihlal tespit edilen kararları uygulamakla yükümlüdür.</li>
+            <li>AİHM, AİHS'i bir <strong>"yaşayan belge" (living instrument)</strong> olarak yorumlar. Bu demektir ki, Sözleşme'nin 1950'de yazılan metni, günümüz koşullarına göre dinamik biçimde yorumlanır. Örneğin, cinsel yönelim ayrımcılığı 1950'de AİHS'in kapsamında açıkça yer almıyordu, ancak AİHM içtihatlarıyla bu konu AİHS m. 8 (özel hayat) ve m. 14 (ayrımcılık yasağı) kapsamına alınmıştır.</li>
+            <li>Türkiye, AİHM'de <strong>en çok dava açılan ülkelerden biridir.</strong> Bu, iç hukuk sisteminin uluslararası insan hakları standartlarıyla uyumu açısından önemli bir gösterge niteliğindedir. En sık ihlal tespit edilen alanlar: adil yargılanma hakkı (m. 6), kişi özgürlüğü (m. 5), ifade özgürlüğü (m. 10) ve mülkiyet hakkı (Ek Protokol m. 1).</li>
         </ul>
 
-        <h3 id="h10-4">4. Doğal Hukuk ve Pozitif Hukuk Tartışması</h3>
+        <h3>4. Hak ve Özgürlüklerin Felsefi Temelleri: Doğal Hukuk ve Pozitif Hukuk</h3>
+
+        <p>Hak ve özgürlüklerin <strong>nereden geldiği</strong> sorusu, anayasa hukukunun en temel felsefi tartışmalarından biridir. İki büyük gelenek bu soruya farklı yanıtlar verir:</p>
+
         <table>
             <thead>
-                <tr><th>Özellik</th><th>Doğal Hukuk</th><th>Pozitif Hukuk</th></tr>
+                <tr><th>Kriter</th><th>Doğal Hukuk Yaklaşımı</th><th>Pozitif Hukuk Yaklaşımı</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Hakların kaynağı</strong></td><td>İnsan doğası, akıl</td><td>Devletin pozitif hukuk düzeni</td></tr>
-                <tr><td><strong>Haklar ne zaman doğar?</strong></td><td>Doğuştan, devletten önce</td><td>Devlet tanıdığında</td></tr>
-                <tr><td><strong>Devletin rolü</strong></td><td>Tanımak ve korumak</td><td>Yaratmak</td></tr>
-                <tr><td><strong>Temel düşünürler</strong></td><td>Locke, Rousseau, Grotius</td><td>Kelsen, Austin, Bentham</td></tr>
-                <tr><td><strong>Güncel yansıma</strong></td><td>İnsan hakları evrenseldir</td><td>Haklar kültürel bağlama göre değişebilir</td></tr>
+                <tr><td><strong>Hakların kaynağı</strong></td><td>İnsan doğası, akıl, evrensel ahlak düzeni; bazı versiyonlarında ilahi irade</td><td>Devletin koyduğu pozitif hukuk kuralları</td></tr>
+                <tr><td><strong>Haklar ne zaman doğar?</strong></td><td>İnsan olarak doğduğu anda, devletten ve toplumdan <strong>önce</strong></td><td>Devlet tanıdığı, hukuk düzeninde yer verdiği anda</td></tr>
+                <tr><td><strong>Devletin rolü</strong></td><td>Devlet hakları <strong>yaratmaz</strong>, onları <strong>tanır ve korur.</strong> Zaten var olan hakları güvence altına alır</td><td>Devlet hakları <strong>yaratır.</strong> Devletin tanımadığı "hak" hukuken yoktur</td></tr>
+                <tr><td><strong>Evrensellik</strong></td><td>İnsan hakları evrenseldir; zaman ve mekândan bağımsız olarak tüm insanlar için geçerlidir</td><td>Haklar kültürel, toplumsal ve tarihsel bağlama göre değişebilir</td></tr>
+                <tr><td><strong>Temel düşünürler</strong></td><td>John Locke (doğal haklar), Jean-Jacques Rousseau (toplum sözleşmesi), Hugo Grotius (seküler doğal hukuk), Thomas Aquinas (teolojik doğal hukuk)</td><td>Hans Kelsen (saf hukuk kuramı), John Austin (emir kuramı), Jeremy Bentham ("doğal haklar saçmalıktır, zamanaşımına uğramaz doğal haklar ise ayaklı saçmalıktır")</td></tr>
+                <tr><td><strong>Güçlü yönü</strong></td><td>Devlet iktidarını sınırlamada güçlü bir ahlaki temel sağlar. "Devlet de adaletsiz olabilir" der</td><td>Hukuki kesinlik ve öngörülebilirlik sağlar. "Hukuk, siyasi tercihlerden bağımsız olarak uygulanmalıdır" der</td></tr>
+                <tr><td><strong>Zayıf yönü</strong></td><td>"Doğal" olanı kim belirler? Farklı kültürlerde farklı doğal hukuk anlayışları mümkündür</td><td>Adaletsiz ama kanuni uygulamaları meşrulaştırabilir (Nazi dönemi deneyimi)</td></tr>
             </tbody>
         </table>
-        <div class="info">
-            <strong>Sentezci Yaklaşım:</strong> Modern anayasa hukuku, doğal hukuk geleneğinden gelen "doğuştan ve vazgeçilmez haklar" fikrini, pozitif hukuk sistemi içinde kodifiye eder. 1982 Anayasası m. 12 bu sentezin örneğidir.
-        </div>
-    </div>
 
-    <!-- ==================== HAFTA 11 ==================== -->
-    <div class="week-section" id="hafta11">
+        <div class="info">
+            <strong>Modern Sentez:</strong> Günümüz anayasa hukuku, bu iki yaklaşımı bir sentez içinde birleştirir. Anayasalar, doğal hukuk geleneğinden gelen "doğuştan, devredilmez ve vazgeçilmez haklar" fikrini, pozitif hukuk sistemi içinde kodifiye eder. 1982 Anayasası m. 12 bu sentezin tipik örneğidir: <em>"Herkes, kişiliğine bağlı, dokunulmaz, devredilmez, vazgeçilmez temel hak ve hürriyetlere sahiptir."</em> Bu ifade, doğal hukuk felsefesinin (doğuştan, vazgeçilmez) pozitif hukuka (anayasa maddesi) yansımasıdır.
+        </div>
+
+        <!-- ===================== HAFTA 11 ===================== -->
+        </div>
+        <div class="week-section" id="hafta11">
         <div class="week-header">
             <span class="week-badge">HAFTA 11</span>
             <h2>Hak ve Özgürlüklerin Genel İlkeleri</h2>
         </div>
 
-        <h3 id="h11-1">1. Temel Hakların Sınırlandırılması Rejimi</h3>
-        <p>Temel hak ve özgürlükler sınırsız değildir. Ancak bu sınırlamanın kendisi de sınırsız değildir. İşte bu paradoks, <strong>"sınırlamanın sınırı"</strong> doktrinini doğurmuştur.</p>
+        <h3>1. Sınırlamanın Sınırı Doktrini</h3>
+        <p>Temel hak ve özgürlükler <strong>sınırsız değildir.</strong> Hiçbir hak, başkalarının haklarına veya kamu düzenine zarar verecek şekilde sınırsız kullanılamaz. Ancak burada kritik olan şudur: <strong>Bu sınırlamanın kendisi de sınırsız değildir.</strong> İşte bu paradoks, anayasa hukukunun en temel doktrinlerinden birini doğurmuştur: <strong>"Sınırlamanın sınırı" (Schranken-Schranken) doktrini.</strong></p>
 
-        <h4>2001 Anayasa Değişikliği Öncesi ve Sonrası</h4>
-        <p><strong>2001 öncesi:</strong> Her hak maddesi kendi sınırlama nedenlerini ayrı ayrı sayıyordu + genel sınırlama sebepleri de uygulanıyordu → "çifte sınırlama" sorunu.</p>
-        <p><strong>2001 sonrası (Mevcut m. 13):</strong></p>
+        <p>Bu doktrin şunu söyler: Devlet, temel hakları sınırlandırabilir; ancak bu sınırlandırma, belirli anayasal güvencelere uygun olmak zorundadır. Aksi halde sınırlama keyfi olur ve bizzat anayasaya aykırı hale gelir.</p>
+
+        <h4>2001 Anayasa Değişikliğinin Dönüm Noktası</h4>
+        <p><strong>2001 öncesi sistem:</strong> Her hak maddesinde ayrı ayrı sınırlama nedenleri sayılıyordu ve bunlara ek olarak genel sınırlama sebepleri de (eski m. 13) tüm haklara uygulanıyordu. Bu "çifte sınırlama" sorunu, temel hakların <strong>aşırı daraltılmasına</strong> yol açıyordu. Örneğin bir hak hem kendi maddesindeki gerekçelerle hem de "kamu düzeni, genel ahlak, milli güvenlik" gibi genel gerekçelerle sınırlanabiliyordu.</p>
+
+        <p><strong>2001 sonrası (Mevcut m. 13):</strong> Genel sınırlama sebepleri kaldırılmış, bunun yerine <strong>sınırlamanın meşruiyetini denetleyen genel bir güvence çerçevesi</strong> kurulmuştur:</p>
+
         <blockquote>
             "Temel hak ve hürriyetler, özlerine dokunulmaksızın yalnızca Anayasanın ilgili maddelerinde belirtilen sebeplere bağlı olarak ve ancak kanunla sınırlanabilir. Bu sınırlamalar, Anayasanın sözüne ve ruhuna, demokratik toplum düzeninin ve lâik Cumhuriyetin gereklerine ve ölçülülük ilkesine aykırı olamaz."
         </blockquote>
 
-        <h3 id="h11-2">2. Sınırlamanın Koşulları (m. 13 Analizi)</h3>
+        <h3>2. Sınırlamanın Koşulları – m. 13'ün Detaylı Analizi</h3>
+
         <div class="critical">
-            Bir temel hak sınırlamasının meşru olabilmesi için <strong>tüm koşulların aynı anda</strong> sağlanması gerekir.
+            <strong>Altın Kural:</strong> Bir temel hak sınırlamasının anayasaya uygun olabilmesi için aşağıdaki <strong>tüm koşulların aynı anda</strong> sağlanması gerekir. Tek bir koşulun bile eksik olması, sınırlamayı anayasaya aykırı kılar.
         </div>
 
-        <h4>a) Kanunla Sınırlama (Şekli Koşul)</h4>
+        <h4>a) Kanunla Sınırlama İlkesi (Şekli/Biçimsel Koşul)</h4>
+        <p>Temel haklar <strong>yalnızca TBMM tarafından çıkarılan kanunla</strong> sınırlanabilir. Yürütmenin düzenleyici işlemleri (tüzük, yönetmelik, genelge) ile doğrudan hak sınırlaması yapılamaz.</p>
+
+        <p><strong>Bunun iki temel gerekçesi vardır:</strong></p>
         <ul>
-            <li>Sınırlama ancak <strong>TBMM tarafından çıkarılan kanunla</strong> yapılabilir.</li>
-            <li>Yürütmenin düzenleyici işlemleri ile doğrudan sınırlama yapılamaz.</li>
-            <li><strong>Neden?</strong> Demokratik meşruiyet ilkesi ve öngörülebilirlik ilkesi.</li>
+            <li><strong>Demokratik meşruiyet:</strong> Temel hakların sınırlandırılması gibi kritik bir karar, halkın temsilcilerinin katılımıyla, aleni bir yasama sürecinde, çoğulcu tartışma ortamında alınmalıdır. Yürütmenin tek taraflı işlemiyle bu gerçekleştirilemez.</li>
+            <li><strong>Öngörülebilirlik (hukuki güvenlik):</strong> Bireylerin, hangi davranışlarının sınırlandırıldığını önceden bilmesi gerekir. Kanun, yönetmeliğe göre çok daha erişilebilir ve öngörülebilir bir normdur.</li>
         </ul>
+
         <div class="highlight">
-            <strong>CBK Yasağı:</strong> Anayasa m. 104/17'ye göre, Anayasa'nın İkinci Kısmı'ndaki temel haklar Cumhurbaşkanlığı Kararnamesi ile düzenlenemez. Bu <strong>mutlak bir yasaktır.</strong>
+            <strong>Cumhurbaşkanlığı Kararnamesi (CBK) ile Hak Sınırlaması Yasağı:</strong> Anayasa m. 104/17'ye göre, Anayasa'nın İkinci Kısmı'nın birinci ve ikinci bölümlerinde yer alan temel haklar (kişi hakları + sosyal ve ekonomik haklar) CBK ile düzenlenemez. Bu, <strong>mutlak bir yasaktır</strong> ve 2017 anayasa değişikliğiyle getirilen Cumhurbaşkanlığı hükümet sistemi bakımından son derece kritik bir güvencedir.
         </div>
 
-        <h4>b) Anayasanın İlgili Maddesinde Belirtilen Sebeplere Bağlılık</h4>
-        <ul>
-            <li>Her hak maddesindeki <strong>özel sınırlama nedenleri</strong> geçerlidir.</li>
-            <li>Anayasada hiçbir sınırlama nedeni öngörülmemiş haklar <strong>mutlak haklar</strong>dır (örn: işkence yasağı – m. 17/3).</li>
-        </ul>
+        <h4>b) Anayasanın İlgili Maddesinde Belirtilen Sebeplere Bağlılık (Maddi Koşul)</h4>
+        <p>Bir hakkın sınırlandırılabilmesi için, <strong>o hakkı düzenleyen anayasa maddesinde özel olarak sayılmış sınırlama nedenlerinden biri</strong> bulunmalıdır. Yasama organı, anayasada o hak için öngörülmemiş bir gerekçeyle sınırlama yapamaz.</p>
+
+        <div class="example-box">
+            <strong>Örnekler:</strong><br>
+            - <strong>Basın özgürlüğü (m. 28):</strong> Ulusal güvenlik, kamu düzeni, genel ahlak, başkalarının hak ve özgürlüklerinin korunması gibi nedenlerle sınırlanabilir.<br>
+            - <strong>Yerleşme ve seyahat özgürlüğü (m. 23):</strong> Suç işlenmesini önleme, sosyal ve ekonomik gelişmeyi sağlama, sağlıklı düzenli kentleşme vb. nedenlerle sınırlanabilir.<br>
+            - <strong>İşkence ve insanlık dışı muamele yasağı (m. 17/3):</strong> Anayasada <strong>hiçbir sınırlama nedeni öngörülmemiştir.</strong> Bu, <strong>mutlak bir haktır.</strong> Savaş, olağanüstü hal, terörle mücadele... Hiçbir gerekçeyle işkence meşru kılınamaz.
+        </div>
 
         <h4>c) Öze Dokunma Yasağı (Wesensgehaltgarantie)</h4>
-        <ul>
-            <li><strong>Hakkın özü:</strong> O hakkı o hak yapan, vazgeçildiğinde hakkın anlamını yitirdiği çekirdek alan.</li>
-            <li>Sınırlama ne kadar ağır olursa olsun, hakkın <strong>çekirdek alanına</strong> dokunulamaz.</li>
-            <li><strong>Örnek:</strong> İfade özgürlüğü sınırlanabilir (nefret söylemi), ama hiçbir görüşün açıklanamaması hakkın özüne dokunur.</li>
-        </ul>
+        <p>Bir hakkın <strong>"özü"</strong>, o hakkı o hak yapan, ortadan kalktığında hakkın anlamını yitirdiği <strong>çekirdek alan</strong>dır. Sınırlama ne kadar meşru gerekçelere dayansa da, ne kadar ölçülü olsa da, <strong>hakkın bu çekirdek alanına asla dokunamaz.</strong></p>
+
+        <div class="example-box">
+            <strong>Somut Örnekler:</strong><br><br>
+            <strong>İfade özgürlüğü:</strong> Nefret söylemi veya terör propagandası gerekçesiyle ifade özgürlüğü sınırlanabilir. Ancak bir kişinin hiçbir koşulda hiçbir görüşünü açıklayamaması, ifade özgürlüğünün özüne dokunur.<br><br>
+            <strong>Mülkiyet hakkı:</strong> Kamulaştırma mülkiyet hakkının sınırlandırılmasıdır ve meşru olabilir. Ancak bedelsiz, karşılıksız, sistematik el koyma, mülkiyet hakkının özünü yok eder.<br><br>
+            <strong>Seçme ve seçilme hakkı:</strong> Seçim barajı, bu hakkın sınırlandırılmasıdır. Ancak baraj o kadar yüksek tutulursa ki seçmenin oyunun temsile dönüşme imkânı fiilen ortadan kalkarsa, hakkın özüne dokunulmuş olur.
+        </div>
+
+        <p><strong>Tarihsel köken:</strong> Bu kavram, Alman Anayasası'nın (Grundgesetz) m. 19/2'den (<em>"In keinem Falle darf ein Grundrecht in seinem Wesensgehalt angetastet werden"</em>) esinlenilerek Türk anayasa hukukuna aktarılmıştır.</p>
 
         <h4>d) Demokratik Toplum Düzeninin Gerekleri</h4>
-        <p>AİHM içtihatlarından alınan bu ölçüt, "demokratik bir toplumda gerekli" olma testini ifade eder. Sınırlama, çoğulculuk, hoşgörü ve açık fikirlilik değerleriyle bağdaşmalıdır.</p>
+        <p>AİHM içtihatlarından alınan bu ölçüt, sınırlamanın <strong>"demokratik bir toplumda gerekli"</strong> (necessary in a democratic society) olup olmadığının testidir. Bu test, üç temel değere dayanır: <strong>çoğulculuk, hoşgörü ve açık fikirlilik.</strong></p>
 
-        <h4>e) Ölçülülük İlkesi (Verhältnismäßigkeitsprinzip)</h4>
+        <p>Pratik uygulama: Sınırlama, <strong>"zorlayıcı bir toplumsal ihtiyaca" (pressing social need)</strong> cevap veriyor mu? Kullanılan araç, güdülen amaçla <strong>orantılı</strong> mı? Bu sorulara olumsuz yanıt veriliyorsa, sınırlama demokratik toplum düzeninin gerekleriyle bağdaşmaz.</p>
+
+        <h4>e) Ölçülülük İlkesi (Verhältnismäßigkeitsprinzip) – Detaylı Analiz</h4>
+        <p>Ölçülülük ilkesi, temel hakların sınırlandırılmasında en sık başvurulan ve en teknik denetim aracıdır. <strong>Üç alt ilkeden</strong> oluşur ve <strong>sıralı (kademeli)</strong> olarak uygulanır:</p>
+
         <table>
             <thead>
-                <tr><th>Alt İlke</th><th>Soru</th><th>Açıklama</th></tr>
+                <tr><th>Alt İlke</th><th>Sorulan Soru</th><th>Detaylı Açıklama</th><th>Somut Örnek</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Elverişlilik</strong></td><td>Araç amaca ulaşmaya elverişli mi?</td><td>Sınırlama, güdülen meşru amacı gerçekleştirmeye uygun olmalı</td></tr>
-                <tr><td><strong>Gereklilik</strong></td><td>Daha az sınırlayıcı araç var mı?</td><td>Aynı amaca daha hafif müdahale ile ulaşılabiliyorsa, ağır olan tercih edilemez</td></tr>
-                <tr><td><strong>Orantılılık</strong></td><td>Fayda ile zarar orantılı mı?</td><td>Sınırlamanın olumsuz etkisi, korunan kamu yararıyla orantılı olmalı</td></tr>
+                <tr>
+                    <td><strong>1. Elverişlilik (Geeignetheit)</strong></td>
+                    <td>Seçilen araç, güdülen amaca ulaşmaya elverişli mi?</td>
+                    <td>Sınırlandırma tedbiri ile meşru amaç arasında <strong>mantıksal bir nedensellik bağı</strong> olmalıdır. Araç, amaca hiç hizmet etmiyorsa sınırlama en baştan meşru değildir.</td>
+                    <td>Terörle mücadele amacıyla tüm kitapçıların kapatılması → elverişli değil, çünkü kitapçıların kapatılması terörle mücadeleye anlamlı bir katkı sağlamaz.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Gereklilik (Erforderlichkeit)</strong></td>
+                    <td>Aynı amaca ulaşmak için daha az sınırlayıcı bir araç var mı?</td>
+                    <td>Birden fazla elverişli araç varsa, bunlar arasından <strong>temel hakka en az müdahale eden</strong> tercih edilmelidir. "Sivrisinekle mücadele için balyoz kullanılmaz."</td>
+                    <td>Terör propagandası içeren belirli yayınların toplatılması yerine tüm basın kuruluşlarının kapatılması → gerekli değil, daha hafif bir araç (toplatma) mevcutken ağır araca (kapatma) başvurulamaz.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Orantılılık (Verhältnismäßigkeit i.e.S.)</strong></td>
+                    <td>Elde edilen kamu yararı ile bireye verilen zarar orantılı mı?</td>
+                    <td>Sınırlamanın bireysel hakka verdiği zarar ile korunan kamu yararı arasında <strong>makul bir denge</strong> bulunmalıdır. Elde edilen fayda, verilen zarara değmiyorsa sınırlama orantısızdır.</td>
+                    <td>Küçük bir düzeni bozma suçu (ör. izinsiz gösteri) için 15 yıl hapis cezası → orantısız, suçun ağırlığı ile cezanın ağırlığı arasında makul denge yok.</td>
+                </tr>
             </tbody>
         </table>
+
         <div class="highlight">
-            <strong>Sıralı uygulama:</strong> Ölçülülük testi sıralı uygulanır. Elverişlilik testini geçemeyen bir sınırlamanın gereklilik ve orantılılık testine tabi tutulmasına gerek yoktur.
+            <strong>Sıralı uygulama kuralı:</strong> Ölçülülük testi kademeli uygulanır. Elverişlilik testini geçemeyen bir sınırlamanın gereklilik ve orantılılık testine tabi tutulmasına gerek yoktur. Eğer araç amaca hiç hizmet etmiyorsa, zaten meşru değildir; daha ilerisine bakmaya gerek kalmaz.
         </div>
 
         <h4>f) Anayasanın Sözüne ve Ruhuna Uygunluk</h4>
-        <p>Sınırlama, anayasanın yalnızca lafzi yorumuyla değil, <strong>sistematik ve amaçsal (teleolojik)</strong> yorumuyla da uyumlu olmalıdır.</p>
+        <p>Sınırlama, anayasanın yalnızca lafzi (literal) yorumuyla değil, <strong>sistematik ve amaçsal (teleolojik)</strong> yorumuyla da uyumlu olmalıdır. Anayasanın bütünlüğü ilkesi gereği, bir hakkın sınırlandırılması diğer anayasal değerlerle çatışmamalıdır. Anayasanın bir maddesini yorumlarken, anayasanın genel yapısı, tarihsel amacı ve diğer maddeleriyle uyumu gözetilmelidir.</p>
 
         <h4>g) Laik Cumhuriyetin Gerekleri</h4>
-        <p>Türk anayasa hukukuna özgü bir sınırlama ölçütüdür. Bu ölçütün geniş yorumlanması, din ve vicdan özgürlüğü ile laiklik arasında gerilim yaratabilir.</p>
+        <p>Bu, Türk anayasa hukukuna özgü bir sınırlama ölçütüdür ve uluslararası metinlerde karşılığı yoktur. Temel hakların kullanımı, laik devlet düzenini tehdit edecek biçimde olamaz. Ancak bu ölçütün <strong>geniş yorumlanması</strong>, din ve vicdan özgürlüğü ile laiklik arasında ciddi gerilim yaratabilir. AYM ve AİHM bu dengeyi somut olaylarda farklı biçimlerde çözmektedir.</p>
 
-        <h3 id="h11-3">3. Kötüye Kullanma Yasağı (m. 14) ve Olağanüstü Hal (m. 15)</h3>
+        <h3>3. Temel Hakların Kötüye Kullanılması Yasağı (m. 14)</h3>
+        <p>Anayasa m. 14, temel hak ve özgürlüklerin <strong>demokratik düzeni yıkmak amacıyla</strong> kullanılmasını yasaklar. Bu hükmün arkasında Karl Popper'ın <strong>"hoşgörü paradoksu"</strong> vardır: Eğer bir toplum sınırsız hoşgörü gösterirse, sonunda hoşgörüsüz olanlar iktidara gelerek hoşgörüyü yok edebilir.</p>
 
-        <h4>Kötüye Kullanma Yasağı</h4>
-        <p>Demokrasinin kendi araçlarıyla yıkılmasını önleme fikri. Karl Popper'ın <strong>"hoşgörü paradoksu"</strong> ile ilişkili: Sınırsız hoşgörü, hoşgörüsüzlerin iktidara gelmesiyle hoşgörünün yok olmasına yol açabilir → <strong>militan demokrasi</strong> anlayışı.</p>
+        <p>Bu anlayış, Alman anayasa hukukundaki <strong>"militan (mücadeleci) demokrasi" (streitbare Demokratie / wehrhafte Demokratie)</strong> kavramıyla örtüşür: Demokrasi, kendi yıkılışına seyirci kalmak zorunda değildir; demokratik haklar, demokrasiyi yıkmak amacıyla kullanılamaz.</p>
 
-        <h4>Olağanüstü Hal'de Dokunulmaz Haklar (Çekirdek Haklar)</h4>
+        <h3>4. Olağanüstü Hal'de Temel Hakların Durumu (m. 15)</h3>
+        <p>Olağanüstü dönemlerde (savaş, seferberlik, OHAL) temel hakların kullanılması <strong>kısmen veya tamamen durdurulabilir.</strong> Ancak bazı haklar, <strong>hiçbir koşulda askıya alınamaz:</strong></p>
+
         <div class="critical">
-            Olağanüstü dönemlerde bile <strong>hiçbir koşulda dokunulamayan</strong> haklar:
+            <strong>Dokunulmaz / Derogasyona Tabi Tutulamaz Haklar (Çekirdek Haklar):</strong>
             <ul style="margin-top: 8px;">
-                <li>Yaşam hakkı (savaş hukukuna uygun ölümler hariç)</li>
-                <li><strong>İşkence ve insanlık dışı muamele yasağı (mutlak – hiçbir istisna yok)</strong></li>
-                <li>Suç ve cezaların geriye yürümezliği</li>
-                <li>Masumiyet karinesi</li>
-                <li>Din ve vicdan özgürlüğünün iç boyutu</li>
+                <li><strong>Yaşam hakkı</strong> (savaş hukukuna uygun fiiller hariç)</li>
+                <li><strong>İşkence ve insanlık dışı muamele yasağı</strong> – MUTLAK YASAK. Terörle mücadele, savaş, ulusal güvenlik... HİÇBİR gerekçe işkenceyi meşru kılamaz.</li>
+                <li><strong>Suç ve cezaların geriye yürümezliği ilkesi</strong></li>
+                <li><strong>Masumiyet karinesi</strong></li>
+                <li><strong>Din ve vicdan özgürlüğünün iç boyutu</strong> (inanma veya inanmama)</li>
             </ul>
+            <br>
+            <strong>Bu hakların dokunulmaz olmasının mantığı:</strong> Bu haklar, <strong>insan onurunun mutlak çekirdeğini</strong> oluşturur. İnsan onuru, tüm hak ve özgürlüklerin temelindeki üst değerdir ve hiçbir koşulda göreli hale getirilemez. AİHS m. 15/2 de benzer bir çekirdek koruma öngörmektedir.
         </div>
 
-        <h3 id="h11-4">4. Yatay Etki Doktrini (Drittwirkung)</h3>
-        <p>Klasik anlayışta temel haklar yalnızca devlete karşı ileri sürülebilir (dikey etki). Ancak modern anayasa hukuku, temel hakların <strong>özel kişiler arası ilişkilerde</strong> de dolaylı etkisi olduğunu kabul eder.</p>
+        <h3>5. Yatay Etki Doktrini (Drittwirkung der Grundrechte)</h3>
+        <p>Klasik anlayışa göre temel haklar yalnızca <strong>devlete karşı</strong> ileri sürülebilir (dikey etki). Birey-devlet ilişkisini düzenler. Ancak modern toplumda büyük şirketler, medya kuruluşları, işverenler gibi özel güç odakları da bireyin haklarını ihlal edebilir. İşte <strong>yatay etki (Drittwirkung)</strong> doktrini, temel hakların özel kişiler arası ilişkilerde de etkili olup olmadığı sorusuna yanıt arar.</p>
+
         <ul>
-            <li><strong>Doğrudan yatay etki:</strong> Temel hak normu, özel hukuk ilişkisine doğrudan uygulanır (nadir).</li>
-            <li><strong>Dolaylı yatay etki:</strong> Özel hukuk normları temel haklar ışığında yorumlanır (yaygın).</li>
+            <li><strong>Doğrudan yatay etki:</strong> Temel hak normu, özel hukuk ilişkisine doğrudan uygulanır (nadir kabul edilir).</li>
+            <li><strong>Dolaylı yatay etki:</strong> Özel hukuk normlarındaki genel kavramlar (dürüstlük kuralı, ahlaka aykırılık, hakkın kötüye kullanılması) temel haklar ışığında yorumlanır (yaygın kabul görür).</li>
         </ul>
+
+        <div class="example-box">
+            <strong>Somut Örnek:</strong> Bir özel işveren, çalışanına "işyerinde hiçbir siyasi, dini veya felsefi görüşünü açıklayamazsın" şeklinde bir sözleşme maddesi koyarsa, bu ifade özgürlüğünü tamamen ortadan kaldıran bir düzenlemedir. Mahkeme, bu hükmü Medeni Kanun'daki "dürüstlük kuralı" veya Borçlar Kanunu'ndaki "kişilik haklarının korunması" hükümleri aracılığıyla, ifade özgürlüğü ışığında geçersiz sayabilir.
+        </div>
+
     </div>
 
-    <!-- ==================== HAFTA 12 ==================== -->
+    <!-- ===================== HAFTA 12 ===================== -->
     <div class="week-section" id="hafta12">
         <div class="week-header">
             <span class="week-badge">HAFTA 12</span>
             <h2>Başlıca Hak ve Özgürlükler</h2>
         </div>
 
-        <h3 id="h12-1">1. Jellinek'in Statü Teorisi</h3>
+        <h3>1. Jellinek'in Statü Teorisi – Hakların Sistematiği</h3>
+        <p>Georg Jellinek (1851-1911), bireyin devlet karşısındaki hukuki konumunu dört statüde incelemiş, bu sınıflandırma modern anayasa hukukunun temel taşlarından biri haline gelmiştir:</p>
+
         <table>
             <thead>
-                <tr><th>Statü</th><th>Türkçe Karşılık</th><th>İlişki Biçimi</th><th>Örnekler</th></tr>
+                <tr><th>Statü</th><th>Latince</th><th>Devlet-Birey İlişkisi</th><th>Devletin Yükümlülüğü</th><th>1982 Anayasası</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Status negativus</strong></td><td>Negatif statü (Kişi hakları)</td><td>Devletin müdahale etmemesi</td><td>Yaşam hakkı, kişi özgürlüğü, özel hayat, ifade özgürlüğü</td></tr>
-                <tr><td><strong>Status positivus</strong></td><td>Pozitif statü (Sosyal haklar)</td><td>Devletin aktif edim sağlaması</td><td>Eğitim hakkı, sağlık hakkı, sosyal güvenlik</td></tr>
-                <tr><td><strong>Status activus</strong></td><td>Aktif statü (Siyasi haklar)</td><td>Bireyin siyasi katılımı</td><td>Seçme-seçilme, parti kurma</td></tr>
+                <tr><td><strong>Pasif Statü</strong></td><td>Status subiectionis</td><td>Birey devlete tâbidir</td><td>Vergi, askerlik gibi ödevler</td><td>Temel ödevler</td></tr>
+                <tr><td><strong>Negatif Statü</strong></td><td>Status negativus / libertatis</td><td>Devlet bireyin özgürlük alanına müdahale etmez</td><td>"Yapma!" yükümlülüğü (karışmama)</td><td>Kişi hakları (m. 17-40)</td></tr>
+                <tr><td><strong>Pozitif Statü</strong></td><td>Status positivus / civitatis</td><td>Birey devletten hizmet talep eder</td><td>"Yap!" yükümlülüğü (edim sağlama)</td><td>Sosyal-ekonomik haklar (m. 41-65)</td></tr>
+                <tr><td><strong>Aktif Statü</strong></td><td>Status activus</td><td>Birey siyasi sürece katılır</td><td>Katılım imkânı sağlama</td><td>Siyasi haklar (m. 66-74)</td></tr>
             </tbody>
         </table>
-        <div class="highlight">
-            <strong>Neden önemli?</strong> Yargısal koruma düzeyi farklıdır. Kişi hakları doğrudan yargısal yaptırımla korunurken, sosyal haklar çoğunlukla "devlet hedefi" niteliğinde olup devletin mali imkânlarına bağlıdır (m. 65).
+
+        <h3>2. Kişi Hakları ve Özgürlükleri – Detaylı İnceleme</h3>
+
+        <h4>a) Yaşam Hakkı (m. 17)</h4>
+        <p>Yaşam hakkı, <strong>tüm hakların ön koşuludur.</strong> Bir kişinin yaşam hakkı yoksa, diğer hiçbir hakkın anlamı kalmaz. Bu nedenle yaşam hakkı, haklar hiyerarşisinde en tepede yer alır.</p>
+
+        <p><strong>Devletin çifte yükümlülüğü:</strong></p>
+        <ul>
+            <li><strong>Negatif yükümlülük:</strong> Devlet, bireyi öldürmeyecektir. Devlet ajanları (polis, asker) orantısız güç kullanarak yaşam hakkını ihlal etmeyecektir.</li>
+            <li><strong>Pozitif yükümlülük:</strong> Devlet, bireylerin yaşamını koruyacaktır. Bu, (a) yaşamı tehlikeye atan durumları önleyecek yasal düzenlemeler yapma, (b) bu düzenlemeleri etkin biçimde uygulama, (c) yaşam hakkı ihlallerini etkin biçimde soruşturma (usuli yükümlülük) anlamına gelir.</li>
+        </ul>
+
+        <div class="example-box">
+            <strong>AİHM – Osman v. Birleşik Krallık (1998):</strong> Bu karar, devletin pozitif yükümlülüğünün kapsamını belirleyen dönüm noktası niteliğindedir. AİHM şu testi ortaya koymuştur: Devlet yetkilileri, <strong>belirli bir bireyin yaşamına yönelik gerçek ve yakın bir tehdidin</strong> varlığını biliyorsa veya bilmesi gerekiyorsa ve <strong>makul önlemlerle</strong> bu tehdidi bertaraf edebilecekken hareketsiz kalırsa, yaşam hakkına ilişkin pozitif yükümlülüğünü ihlal etmiş olur.<br><br>
+            <strong>2004 değişikliği:</strong> Ölüm cezası Türkiye'de tamamen kaldırılmıştır (m. 38 son fıkra). Bu değişiklik, AİHS Ek Protokol No. 13 (ölüm cezasının her koşulda kaldırılması) ile de uyumludur.
         </div>
 
-        <h3 id="h12-2">2. Kişi Hakları ve Özgürlükleri (Birinci Kuşak)</h3>
+        <h4>b) Kişi Özgürlüğü ve Güvenliği (m. 19)</h4>
+        <p>Bu hak, <strong>habeas corpus</strong> geleneğinin anayasal güvencesidir. 1215 tarihli Magna Carta'ya kadar uzanan bu gelenek, devletin keyfi olarak bireyleri özgürlüklerinden yoksun bırakmasını engeller.</p>
 
-        <h4>Yaşam Hakkı (m. 17)</h4>
+        <p><strong>Temel ilkeler:</strong></p>
         <ul>
-            <li><strong>Tüm hakların ön koşuludur.</strong></li>
-            <li>Devletin hem negatif yükümlülüğü (öldürmemek) hem pozitif yükümlülüğü (yaşamı korumak) vardır.</li>
-            <li><strong>AİHM – Osman v. Birleşik Krallık:</strong> Devlet, yaşama yönelik gerçek ve yakın tehditten haberdarse ve makul önlem almazsa, pozitif yükümlülüğünü ihlal eder.</li>
-            <li>2004 değişikliği ile <strong>ölüm cezası tamamen kaldırılmıştır.</strong></li>
+            <li>Özgürlükten yoksun bırakma <strong>ancak kanunda öngörülen hallerde ve usulde</strong> mümkündür.</li>
+            <li><strong>Tutuklama kural değil, istisnadır.</strong> Tutuklama ancak delillerin karartılmasını veya sanığın kaçmasını önlemek gibi zorunlu hallerde başvurulacak bir tedbirdir. Kamu vicdanının tatmini veya sanığın suçlu olduğuna ilişkin ön yargı, meşru tutuklama nedeni <strong>değildir.</strong></li>
+            <li><strong>Süre güvenceleri:</strong> Yakalanan kişiye yakalama nedenleri ve suçlama derhal yazılı olarak bildirilmeli; kişi 48 saat içinde (toplu suçlarda en geç 4 gün içinde) hâkim önüne çıkarılmalıdır.</li>
+            <li><strong>Tutuklulukta makul süre:</strong> Tutukluluğun makul süreyi aşması, kişi özgürlüğünün ihlalini oluşturur (AİHM ve AYM bireysel başvuru kararları bu konuda zengin içtihat geliştirmiştir).</li>
         </ul>
 
-        <h4>Kişi Özgürlüğü ve Güvenliği (m. 19)</h4>
-        <ul>
-            <li><strong>Habeas corpus</strong> geleneğinin anayasal güvencesi.</li>
-            <li>Tutuklama: Kural değil, <strong>istisnadır.</strong></li>
-            <li>48 saat (toplu suçlarda 4 gün) içinde hâkim önüne çıkarılma güvencesi.</li>
-        </ul>
+        <h4>c) Özel Hayatın Gizliliği ve Kişisel Verilerin Korunması (m. 20)</h4>
+        <p>AİHM, özel hayat kavramını son derece geniş yorumlar. Bu kavram şunları kapsar: fiziksel ve psikolojik bütünlük, cinsel yaşam ve cinsel kimlik, kişisel gelişim, diğer insanlarla ilişki kurma ve geliştirme hakkı, isim ve kimlik, kişisel veriler, itibar ve şeref.</p>
 
-        <h4>Özel Hayatın Gizliliği (m. 20) ve Kişisel Verilerin Korunması (m. 20/3)</h4>
-        <ul>
-            <li>Özel hayat kavramı geniş yorumlanır: fiziksel-psikolojik bütünlük, cinsel yaşam, kişisel gelişim, kişisel veriler.</li>
-            <li>2010 yılında eklenen m. 20/3 ile kişisel verilerin korunması anayasal güvenceye kavuşturulmuştur.</li>
-        </ul>
+        <p><strong>2010 yılında eklenen m. 20/3</strong> ile kişisel verilerin korunması ayrıca anayasal güvenceye kavuşturulmuştur. Bu, dijital çağda kişisel verilerin devlet ve özel sektör tarafından toplanması, işlenmesi ve kullanılmasına karşı bireyi korumayı amaçlar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) bu anayasal güvencenin yasal düzeydeki somutlaştırılmasıdır.</p>
 
-        <h4>Düşünce ve İfade Özgürlüğü (m. 25–26)</h4>
+        <h4>d) Düşünce ve İfade Özgürlüğü (m. 25–26)</h4>
+        <p>AİHM, ifade özgürlüğünü <strong>"demokratik toplumun temel temellerinden biri"</strong> olarak nitelendirir. Bu hak olmadan demokratik tartışma, siyasi muhalefet, bilimsel ilerleme ve sanatsal yaratıcılık mümkün olmaz.</p>
+
         <div class="critical">
-            <strong>Kritik Ayrım – İç Boyut / Dış Boyut:</strong><br>
-            <strong>m. 25 – Düşünce ve kanaat özgürlüğü → MUTLAK HAK, sınırlanamaz (forum internum).</strong><br>
-            <strong>m. 26 – Düşünceyi açıklama ve yayma → sınırlanabilir (forum externum).</strong>
+            <strong>İç Boyut / Dış Boyut Ayrımı (Kritik!):</strong><br><br>
+            <strong>m. 25 – Düşünce ve kanaat özgürlüğü (forum internum) → MUTLAK HAK, SINIRLANAMAZ.</strong> Bir kişinin ne düşündüğü, neye inandığı, hangi kanaatlere sahip olduğu asla sorgulanamaz. Devlet, bireyi herhangi bir görüşü benimsemeye veya terk etmeye zorlayamaz. Kişinin düşünceleri nedeniyle cezalandırılması, ayrımcılığa uğratılması yasaktır.<br><br>
+            <strong>m. 26 – Düşünceyi açıklama ve yayma özgürlüğü (forum externum) → SINIRLANABİLİR.</strong> Düşüncenin dışa vurumu (konuşma, yazma, yayımlama, sanatsal ifade, protesto) sınırlandırılabilir, ancak bu sınırlama m. 13'teki tüm koşullara uygun olmak zorundadır.
         </div>
-        <p><strong>AİHM – Handyside v. Birleşik Krallık:</strong> İfade özgürlüğü yalnızca hoşa giden ifadeleri değil, <em>"devleti veya toplumun bir kesimini rahatsız eden, şok eden veya tedirgin eden"</em> ifadeleri de korur.</p>
 
-        <h4>Din ve Vicdan Özgürlüğü (m. 24)</h4>
+        <div class="example-box">
+            <strong>AİHM – Handyside v. Birleşik Krallık (1976):</strong> İfade özgürlüğü tarihinin en önemli kararlarından biridir. AİHM şu ilkeyi ortaya koymuştur: İfade özgürlüğü, yalnızca olumlu karşılanan veya zararsız görülen bilgi ve fikirleri değil, <strong>"devleti veya toplumun herhangi bir kesimini rahatsız eden, şok eden veya tedirgin eden (offend, shock or disturb)"</strong> bilgi ve fikirleri de korur. Çoğulculuk, hoşgörü ve açık fikirlilik bunu gerektirir; bunlar olmadan "demokratik toplum" olmaz.
+        </div>
+
+        <h4>e) Din ve Vicdan Özgürlüğü (m. 24)</h4>
         <ul>
-            <li><strong>İç boyut (inanma/inanmama) → mutlak, sınırlanamaz.</strong></li>
-            <li>Dış boyut (ibadet, dini ayin) → sınırlanabilir.</li>
-            <li>Türk sisteminde laiklik, din ve vicdan özgürlüğünün hem güvencesi hem sınırıdır.</li>
+            <li><strong>İç boyut (forum internum):</strong> İnanma, inanmama veya inancını değiştirme özgürlüğü → <strong>mutlak, hiçbir koşulda sınırlanamaz.</strong></li>
+            <li><strong>Dış boyut (forum externum):</strong> İbadet, dini ayin, dini eğitim, dini sembollerin taşınması → sınırlanabilir.</li>
+            <li><strong>Laiklik ile ilişkisi:</strong> Türk sisteminde laiklik, din ve vicdan özgürlüğünün hem <strong>güvencesi</strong> (devletin tüm dinlere eşit mesafede durması) hem de <strong>sınırı</strong>dır (dini referanslarla siyaset yapılmasının sınırlandırılması). Bu çift yönlü ilişki, Türk anayasa hukukunun en tartışmalı alanlarından birini oluşturur.</li>
         </ul>
 
-        <h3 id="h12-3">3. Sosyal ve Ekonomik Haklar (İkinci Kuşak)</h3>
+        <h3>3. Sosyal ve Ekonomik Haklar – Detaylı Analiz</h3>
+
+        <p>Sosyal haklar, bireyin devletten <strong>aktif bir edim, hizmet veya koruma</strong> talep ettiği haklardır. Kişi haklarından farklı olarak, devlete "müdahale etme" (karışmama) değil, "harekete geçme" yükümlülüğü yükler.</p>
+
+        <h4>Hukuki Nitelikleri ve Sorunları:</h4>
         <ul>
-            <li><strong>Program hüküm niteliği:</strong> Devlete yön gösteren, ancak bireysel dava hakkı doğurması tartışmalı.</li>
-            <li><strong>Kaynak bağımlılığı:</strong> Devletin mali imkânlarıyla sınırlı (m. 65).</li>
-            <li>Eğitim hakkı (m. 42): İlköğretim zorunlu ve parasızdır.</li>
-            <li>Çalışma hakkı (m. 49), sendika hakkı (m. 51), toplu sözleşme (m. 53), grev hakkı (m. 54).</li>
+            <li><strong>Program hüküm niteliği:</strong> Sosyal hakların çoğu, devlete belirli hedefler koyan "program hükümler"dir. Birey, bu haklardan doğrudan sübjektif bir talep hakkı çıkaramayabilir. Örneğin "herkesin sağlıklı bir çevrede yaşama hakkı vardır" (m. 56) hükmü, bireye "benim çevrem kirli, tazminat ödeyin" deme hakkını doğrudan vermez.</li>
+            <li><strong>Mali kaynak bağımlılığı (m. 65):</strong> Devlet, bu hakları mali kaynaklarının yeterliliği ölçüsünde yerine getirir. Bu, sosyal hakların gerçekleştirilmesinin devletin ekonomik durumuna bağlı olduğu anlamına gelir.</li>
+            <li><strong>Geriye gitmezlik (non-regression) ilkesi:</strong> Devlet, bir kez sağladığı sosyal hak düzeyini gerekçesiz olarak düşürememelidir. Bu ilke tartışmalı olmakla birlikte, AYM kararlarında zaman zaman karşımıza çıkar.</li>
         </ul>
 
-        <h3 id="h12-4">4. Siyasi Haklar ve Ödevler</h3>
+        <h4>Önemli Sosyal Haklar:</h4>
         <ul>
-            <li><strong>Seçim ilkeleri:</strong> Serbest, eşit, gizli oy, açık sayım-döküm, tek dereceli, genel oy.</li>
-            <li>Siyasi partiler <strong>demokratik siyasi hayatın vazgeçilmez unsurlarıdır.</strong></li>
-            <li><strong>AİHM – Refah Partisi kararı:</strong> Parti kapatma, demokratik düzene yönelik <strong>somut ve yakın tehlike</strong> durumunda meşru.</li>
+            <li><strong>Eğitim hakkı (m. 42):</strong> İlköğretim <strong>zorunlu ve devlet okullarında parasızdır.</strong> Devlet, maddi imkânlardan yoksun öğrencilere burs sağlar.</li>
+            <li><strong>Çalışma hakkı ve ödevi (m. 49):</strong> Devlet, çalışanların yaşam düzeyini yükseltmek, çalışma hayatını geliştirmek, işsizliği önlemek için gerekli tedbirleri alır.</li>
+            <li><strong>Sendika hakkı (m. 51):</strong> Çalışanlar ve işverenler, önceden izin almadan sendika kurabilir ve sendikaya üye olabilir.</li>
+            <li><strong>Toplu iş sözleşmesi hakkı (m. 53) ve grev hakkı (m. 54):</strong> Çalışanların ekonomik ve sosyal durumlarını korumak amacıyla toplu sözleşme yapma ve grev yapma hakları güvence altındadır.</li>
         </ul>
+
+        <h3>4. Siyasi Haklar ve Ödevler</h3>
+        <ul>
+            <li><strong>Seçim ilkeleri (m. 67):</strong> Serbest, eşit, gizli oy, açık sayım ve döküm, tek dereceli, genel oy ilkeleri anayasal güvence altındadır. Seçimler yargı organlarının (YSK) genel yönetim ve denetimi altında yapılır.</li>
+            <li><strong>Siyasi partiler (m. 68-69):</strong> Anayasa, siyasi partileri <strong>"demokratik siyasi hayatın vazgeçilmez unsurları"</strong> olarak tanımlar. Parti kapatma, demokratik toplumda en son başvurulacak çare (ultima ratio) olmalıdır.</li>
+        </ul>
+
+        <div class="example-box">
+            <strong>AİHM – Refah Partisi ve Diğerleri v. Türkiye (2003):</strong> AİHM Büyük Dairesi, bir siyasi partinin kapatılmasının ancak şu koşullarda AİHS'e uygun olacağına hükmetmiştir: (1) Parti, demokratik düzene yönelik <strong>somut ve yakın bir tehlike</strong> oluşturmalıdır; (2) Bu tehdidin salt teorik veya varsayımsal olmaması, <strong>gerçek eylemlerle</strong> desteklenmesi gerekir; (3) Kapatma, güdülen meşru amaçla <strong>orantılı</strong> olmalıdır.
+        </div>
     </div>
 
-    <!-- ==================== HAFTA 13 ==================== -->
+    <!-- ===================== HAFTA 13 ===================== -->
     <div class="week-section" id="hafta13">
         <div class="week-header">
             <span class="week-badge">HAFTA 13</span>
             <h2>İçtihadi Anayasa Hukuku</h2>
         </div>
 
-        <h3 id="h13-1">1. Kavram ve Gereklilik</h3>
-        <p><strong>İçtihadi Anayasa Hukuku:</strong> Yazılı anayasa metinlerinin ötesinde, yargı organlarının (özellikle anayasa mahkemelerinin) kararlarıyla şekillenen anayasa hukukudur.</p>
+        <h3>1. Kavramsal Çerçeve</h3>
+        <p><strong>İçtihadi Anayasa Hukuku</strong>, yazılı anayasa metinlerinin ötesinde, <strong>yargı organlarının (özellikle anayasa mahkemelerinin) kararlarıyla şekillenen, gelişen ve zenginleşen anayasa hukuku</strong>dur. Anayasa metni iskelet ise, içtihat bu iskeleti dolduran kas ve dokudur.</p>
 
-        <h4>Neden Gereklidir?</h4>
+        <h4>Neden İçtihadi Anayasa Hukuku Kaçınılmazdır?</h4>
         <ol>
-            <li><strong>Anayasalar soyut normlar içerir.</strong> "İfade özgürlüğü güvence altındadır" denmesi, somut olayda neyin kapsama girdiğini söylemez.</li>
-            <li><strong>Toplumsal değişim:</strong> 1982'de yazılan metin, dijital çağ sorunlarına doğrudan yanıt veremez. İçtihat anayasayı güncel tutar.</li>
-            <li><strong>Normlar arası çatışma:</strong> Anayasadaki ilkeler bazen birbiriyle çatışır; çözüm içtihada bırakılır.</li>
+            <li><strong>Anayasaların soyutluğu:</strong> Anayasalar, geniş ve genel normlar içerir. "İfade özgürlüğü güvence altındadır" denmesi, somut olayda internet paylaşımlarının, karikatürlerin, akademik makalelerin veya reklam kampanyalarının bu kapsamda olup olmadığını söylemez. Bu somutlaştırmayı <strong>yargı içtihadı</strong> yapar.</li>
+            <li><strong>Toplumsal dinamizm:</strong> Anayasalar onlarca yıl yürürlükte kalan metinlerdir. 1982'de yazılan bir metin, dijital çağın sorunlarına (sosyal medya, yapay zekâ, biyoteknoloji, büyük veri) doğrudan yanıt veremez. İçtihat, anayasayı <strong>günün koşullarına uyarlayarak yaşatır.</strong></li>
+            <li><strong>Normlar arası çatışma:</strong> Anayasadaki ilkeler bazen birbiriyle çatışır: ifade özgürlüğü vs. kişilik hakları; basın özgürlüğü vs. adil yargılanma hakkı; din özgürlüğü vs. laiklik. Bu çatışmaların somut olayda çözümü, yazılı kurallara değil yargısal dengelemeye bırakılır.</li>
         </ol>
 
         <table>
             <thead>
-                <tr><th>Özellik</th><th>Yazılı Anayasa Hukuku</th><th>İçtihadi Anayasa Hukuku</th></tr>
+                <tr><th>Kriter</th><th>Yazılı (Kodifiye) Anayasa Hukuku</th><th>İçtihadi Anayasa Hukuku</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Kaynak</strong></td><td>Anayasa metni, kanunlar</td><td>Mahkeme kararları</td></tr>
-                <tr><td><strong>Oluşturucusu</strong></td><td>Kurucu iktidar, yasama</td><td>Yargı organı (AYM)</td></tr>
-                <tr><td><strong>Nitelik</strong></td><td>Statik, değişmesi zor</td><td>Dinamik, gelişen</td></tr>
-                <tr><td><strong>İşlev</strong></td><td>Çerçeveyi çizer</td><td>Çerçeveyi doldurur</td></tr>
-                <tr><td><strong>Meşruiyet tartışması</strong></td><td>Halk iradesine dayanır</td><td>"Yargısal aktivizm" eleştirisi</td></tr>
+                <tr><td><strong>Kaynak</strong></td><td>Anayasa metni, kanunlar</td><td>Mahkeme kararları, özellikle AYM kararları</td></tr>
+                <tr><td><strong>Oluşturucusu</strong></td><td>Kurucu iktidar, yasama organı</td><td>Yargı organı</td></tr>
+                <tr><td><strong>Nitelik</strong></td><td>Statik; değiştirilmesi zorlu prosedürler gerektirir</td><td>Dinamik; her yeni kararla gelişir</td></tr>
+                <tr><td><strong>İşlev</strong></td><td>Genel çerçeveyi çizer</td><td>Bu çerçeveyi somut olaylara uygulayarak doldurur</td></tr>
+                <tr><td><strong>Meşruiyet kaynağı</strong></td><td>Doğrudan halk iradesi (kurucu iktidar)</td><td>Anayasanın yargıya verdiği yetki (dolaylı meşruiyet)</td></tr>
+                <tr><td><strong>Eleştiri</strong></td><td>Katı, değişen koşullara uyum sağlayamayabilir</td><td>"Yargısal aktivizm" riski; yargının yasama alanına müdahalesi</td></tr>
             </tbody>
         </table>
 
-        <h3 id="h13-2">2. AYM'nin Hukuk Yaratma İşlevi</h3>
+        <h3>2. Anayasa Mahkemesi'nin Yorum Teknikleri</h3>
 
-        <h4>Yorum Teknikleri</h4>
-        <ul>
-            <li><strong>Genişletici yorum:</strong> Anayasanın açıkça düzenlemediği bir hakkı mevcut normlardan çıkarma.</li>
-            <li><strong>Daraltıcı yorum:</strong> Bir normun uygulama alanını sınırlama.</li>
-            <li><strong>Anayasaya uygun yorum:</strong> Kanunun birden fazla yorumu mümkünse, anayasaya uygun olanı tercih etme. Kanunu <strong>iptal etmeden</strong> uygun hale getirir.</li>
-        </ul>
+        <h4>a) Genişletici Yorum</h4>
+        <p>AYM, anayasanın açıkça düzenlemediği bir hakkı, mevcut anayasal normlardan <strong>çıkarım yoluyla</strong> tanır. Örneğin: Kişisel verilerin korunması hakkı, 2010 anayasa değişikliğinden önce anayasada açıkça yer almıyordu. Ancak AYM, bu hakkı m. 20 (özel hayatın gizliliği) kapsamında içtihat yoluyla tanımıştı.</p>
 
-        <h4>İhmal Yoluyla Anayasaya Aykırılık</h4>
-        <p>Yasama organının düzenleme yapması gerekirken hareketsiz kalması da anayasaya aykırılık oluşturabilir. AYM, yasama organına süre vererek düzenleme yapmasını isteyebilir.</p>
+        <h4>b) Daraltıcı Yorum</h4>
+        <p>AYM, bir normun uygulama alanını daraltır. Geniş ve muğlak bir sınırlama nedenini dar yorumlayarak, temel hakkın korunma alanını genişletir.</p>
 
-        <h4>Pilot Karar Usulü</h4>
-        <p>Aynı yapısal sorundan kaynaklanan çok sayıda başvuruda AYM: ihlali tespit eder, yapısal sorunu tanımlar, çözüm için süre verir, benzer başvuruları bekletir.</p>
+        <h4>c) Anayasaya Uygun Yorum (Verfassungskonforme Auslegung)</h4>
+        <p>Bir kanunun birden fazla yorumu mümkünse, AYM anayasaya uygun olan yorumu tercih eder. Bu teknik son derece önemlidir çünkü AYM, kanunu <strong>iptal etmeden</strong> anayasal düzene uygun hale getirir. Yasama organının iradesine saygı gösterilirken, anayasal güvenceler de korunmuş olur.</p>
 
-        <h3 id="h13-3">3. AYM'nin Denetim Yetkileri</h3>
+        <h4>d) İhmal Yoluyla Anayasaya Aykırılık (Yasama İhmali)</h4>
+        <p>Yasama organının anayasal bir yükümlülüğe rağmen düzenleme yapmaması da anayasaya aykırılık oluşturabilir. AYM bu durumda genellikle yasama organına süre vererek düzenleme yapmasını ister. Ancak bu, kuvvetler ayrılığı ile gerilim yaratır: AYM, yasama organına "kanun çıkar" diye emir verebilir mi?</p>
+
+        <h4>e) Pilot Karar Usulü</h4>
+        <p>Aynı yapısal sorundan kaynaklanan çok sayıda bireysel başvuru olduğunda, AYM bir "pilot karar" verir: (1) İhlali tespit eder, (2) İhlalin altındaki yapısal/sistemik sorunu tanımlar, (3) Yasama organına veya idareye bu sorunu çözmesi için makul süre verir, (4) Benzer başvuruları pilot kararın sonuçlanmasına kadar bekletir.</p>
+
+        <h3>3. AYM'nin Denetim Yetkileri – Detaylı Analiz</h3>
 
         <table>
             <thead>
-                <tr><th>Denetim Yolu</th><th>Başvurucu</th><th>Süre</th><th>Konu</th><th>Karar Etkisi</th></tr>
+                <tr><th>Denetim Yolu</th><th>Başvurabilecekler</th><th>Süre</th><th>Konu</th><th>Kararın Etkisi</th><th>Özel Notlar</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Soyut Norm Denetimi</strong></td><td>CB, 2 parti grubu, 1/5 üye</td><td>60 gün</td><td>Kanun, CBK</td><td>Erga omnes, iptal</td></tr>
-                <tr><td><strong>Somut Norm Denetimi</strong></td><td>Davaya bakan mahkeme</td><td>Süresiz</td><td>Uygulanacak kural</td><td>Erga omnes, iptal</td></tr>
-                <tr><td><strong>Bireysel Başvuru</strong></td><td>Herkes (gerçek/tüzel kişi)</td><td>30 gün</td><td>Kamu gücü işlemi</td><td>Yeniden yargılama / tazminat</td></tr>
+                <tr>
+                    <td><strong>Soyut Norm Denetimi (İptal Davası)</strong></td>
+                    <td>Cumhurbaşkanı, TBMM'de en fazla üyeye sahip 2 siyasi parti grubu, TBMM üye tamsayısının 1/5'i (120 milletvekili)</td>
+                    <td>Kanunun Resmî Gazete'de yayımından itibaren <strong>60 gün</strong></td>
+                    <td>Kanunların ve CBK'ların şekil ve esas bakımından anayasaya uygunluğu</td>
+                    <td>Erga omnes (herkes için geçerli); kanun iptal edilir</td>
+                    <td>Şekil bakımından denetimde sadece son oylamanın öngörülen çoğunlukla yapılıp yapılmadığı incelenir</td>
+                </tr>
+                <tr>
+                    <td><strong>Somut Norm Denetimi (İtiraz Yolu)</strong></td>
+                    <td>Bir davaya bakan mahkeme (herhangi bir derece)</td>
+                    <td>Süresiz (dava devam ettiği sürece)</td>
+                    <td>Davada uygulanacak kuralın anayasaya aykırılığı</td>
+                    <td>Erga omnes; kural iptal edilir</td>
+                    <td>AYM 5 ay içinde karar vermezse, mahkeme mevcut kanunu uygular (m. 152/3). Aynı kural hakkında 10 yıl geçmeden yeniden başvuru yapılamaz.</td>
+                </tr>
+                <tr>
+                    <td><strong>Bireysel Başvuru</strong></td>
+                    <td>Herkes (gerçek ve tüzel kişiler)</td>
+                    <td>İç hukuk yolları tükendikten sonra <strong>30 gün</strong></td>
+                    <td>Kamu gücü işlemleriyle (yargı kararları dahil) anayasal hakların ihlali</td>
+                    <td>İhlal tespiti, yeniden yargılama veya tazminat</td>
+                    <td>Hakkın hem anayasada hem AİHS'te güvence altında olması gerekir. Yasama işlemleri ve AYM kararları başvuruya konu olamaz.</td>
+                </tr>
             </tbody>
         </table>
 
-        <h4>Bireysel Başvuru (m. 148/3) – Detay</h4>
         <div class="highlight">
-            <strong>Koşulları:</strong>
-            <ol style="margin-top: 6px;">
-                <li>Anayasada güvence altına alınmış bir hakkın ihlali</li>
-                <li>Aynı hakkın AİHS ve ek protokollerinde de yer alması</li>
-                <li>Olağan hukuk yollarının tüketilmiş olması</li>
-                <li>İhlalin öğrenilmesinden itibaren 30 gün içinde başvuru</li>
-            </ol>
-            <strong>Mantığı:</strong> AİHM'ye giden başvuruların azaltılması (ikincillik/subsidiarite ilkesi).
+            <strong>Bireysel Başvurunun Sistematik Önemi:</strong> 2010 anayasa değişikliğiyle getirilen ve 2012'den itibaren uygulanan bireysel başvuru, Türk anayasa yargısını köklü biçimde dönüştürmüştür. Bu mekanizmanın temel amacı <strong>ikincillik (subsidiarite) ilkesidir:</strong> Hak ihlallerinin AİHM'ye taşınmadan önce iç hukukta çözülmesini sağlamak. Böylece hem AİHM'nin yükü hafifler hem de hak ihlalleri "kaynağında" giderilir.
         </div>
 
-        <h3 id="h13-4">4. Kararların Bağlayıcılığı</h3>
+        <h3>4. AYM Kararlarının Bağlayıcılığı ve Etkileri</h3>
         <ul>
-            <li>AYM kararları <strong>kesindir</strong> ve <strong>herkesi bağlar</strong> (m. 153/1).</li>
-            <li>İptal kararları <strong>geriye yürümez</strong> (kural). AYM, iptalin yürürlüğünü erteleyebilir (en fazla 1 yıl).</li>
-            <li><strong>Negatif yasa koyucu:</strong> AYM kanunu iptal edebilir ama yerine yeni kural koyamaz.</li>
+            <li>AYM kararları <strong>kesindir</strong> ve <strong>yasama, yürütme ve yargı organlarını, idare makamlarını, gerçek ve tüzelkişileri bağlar</strong> (m. 153/1).</li>
+            <li>İptal kararları <strong>geriye yürümez</strong> (kural olarak). AYM, iptal kararının yürürlük tarihini en fazla 1 yıl erteleyebilir. Bu, yasama organına yeni düzenleme yapması için süre tanır.</li>
+            <li><strong>Negatif yasa koyucu (negativer Gesetzgeber) ilkesi:</strong> Kelsen'in kavramsallaştırdığı bu ilkeye göre, AYM bir kanunu iptal edebilir (negatif) ama yerine yeni bir kural <strong>koyamaz</strong> (pozitif yasa koyuculuk yapamaz). Yeni kuralı koymak, yasama organının münhasır yetkisindedir. Ancak pratikte AYM, "anayasaya uygun yorum" tekniğiyle norma yeni bir anlam yükleyerek, fiilen pozitif yasa koyuculuğa yaklaşabilir.</li>
         </ul>
     </div>
 
-    <!-- ==================== HAFTA 14 ==================== -->
+    <!-- ===================== HAFTA 14 ===================== -->
     <div class="week-section" id="hafta14">
         <div class="week-header">
             <span class="week-badge">HAFTA 14</span>
             <h2>Anayasa Yargısının İşlevi: Hakemlik ve Bekçilik</h2>
         </div>
 
-        <h3 id="h14-1">1. Tarihsel ve Felsefi Temeller</h3>
+        <h3>1. Anayasa Yargısının Tarihsel ve Felsefi Temelleri</h3>
 
-        <h4>Neden Anayasa Yargısı?</h4>
-        <p>Temel soru: <strong>Yasama organının çıkardığı kanunları kim denetleyecek?</strong></p>
+        <h4>Temel Soru: Kanunları Kim Denetleyecek?</h4>
+        <p>Demokratik bir sistemde kanunlar, halkın seçtiği temsilciler tarafından çıkarılır. O halde seçilmemiş bir mahkeme, bu kanunları nasıl iptal edebilir? Bu soru, anayasa yargısının meşruiyet tartışmasının özünü oluşturur ve üç farklı yaklaşımla yanıtlanmıştır:</p>
+
         <ol>
-            <li><strong>Kimse denetlemez</strong> → Parlamento egemenliği (İngiliz modeli)</li>
-            <li><strong>Siyasi organ denetler</strong> → Senato, Cumhurbaşkanı (zayıf denetim)</li>
-            <li><strong>Yargısal organ denetler</strong> → Anayasa yargısı (güçlü denetim)</li>
+            <li><strong>Kimse denetlemez → Parlamento egemenliği (İngiliz modeli):</strong> Geleneksel İngiliz anayasa hukukunda parlamento egemendir; parlamentonun çıkardığı yasayı hiçbir mahkeme iptal edemez. (Not: 1998 İnsan Hakları Kanunu ve AB üyeliği/Brexit süreci bu ilkeyi yumuşatmıştır.)</li>
+            <li><strong>Siyasi bir organ denetler:</strong> Senato veya Cumhurbaşkanı gibi siyasi organlar tarafından denetim. Fransa'nın eski Anayasa Konseyi (Conseil constitutionnel) modeli buna yakındır. Ancak siyasi organların denetimi, bağımsızlık sorunu nedeniyle zayıf kalır.</li>
+            <li><strong>Yargısal bir organ denetler → Anayasa yargısı:</strong> Bağımsız bir yargı organının kanunları anayasaya uygunluk açısından denetlemesi. Modern demokrasilerde en yaygın kabul gören model budur.</li>
         </ol>
 
+        <h4>İki Büyük Model</h4>
         <table>
             <thead>
-                <tr><th>Özellik</th><th>Amerikan Modeli (1803)</th><th>Kelsen/Avrupa Modeli (1920)</th></tr>
+                <tr><th>Kriter</th><th>Amerikan Modeli (1803 – Marbury v. Madison)</th><th>Avrupa/Kelsen Modeli (1920 – Avusturya AYM)</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Denetim organı</strong></td><td>Her mahkeme (yaygın denetim)</td><td>Özel AYM (yoğun denetim)</td></tr>
-                <tr><td><strong>Denetim biçimi</strong></td><td>Somut olayda</td><td>Soyut veya somut</td></tr>
-                <tr><td><strong>Kararın etkisi</strong></td><td>Inter partes</td><td>Erga omnes</td></tr>
-                <tr><td><strong>İptal yetkisi</strong></td><td>Yok, sadece uygulamama</td><td>Var, kanunu iptal eder</td></tr>
-                <tr><td><strong>Felsefi temel</strong></td><td>Yargısal üstünlük</td><td>Normlar hiyerarşisi (Stufenbau)</td></tr>
+                <tr><td><strong>Denetim organı</strong></td><td>Her mahkeme yetkilidir (yaygın/diffuse denetim)</td><td>Yalnızca özel bir Anayasa Mahkemesi (yoğun/concentrated denetim)</td></tr>
+                <tr><td><strong>Denetim biçimi</strong></td><td>Somut bir dava vesilesiyle; anayasaya aykırı bulunan kanun o davada uygulanmaz</td><td>Soyut veya somut norm denetimi; kanun genel olarak iptal edilir</td></tr>
+                <tr><td><strong>Kararın etkisi</strong></td><td>Inter partes (yalnızca taraflar arasında); ancak stare decisis ile fiilen genel etki kazanır</td><td>Erga omnes (herkes için geçerli)</td></tr>
+                <tr><td><strong>İptal yetkisi</strong></td><td>Yok; mahkeme kanunu "uygulamaz" ama resmi olarak iptal etmez</td><td>Var; AYM kanunu iptal eder ve normlar düzeninden çıkarır</td></tr>
+                <tr><td><strong>Felsefi temel</strong></td><td>Yargısal üstünlük (judicial supremacy); anayasanın yorumlanmasında son söz yargıya aittir</td><td>Normlar hiyerarşisi (Kelsen'in Stufenbau teorisi); üst norm alt normu denetler</td></tr>
+                <tr><td><strong>Tarihsel dönüm noktası</strong></td><td>Marbury v. Madison (1803): Yargıç John Marshall, anayasaya aykırı kanunun geçersiz olduğunu ilan etti</td><td>1920 Avusturya Anayasası: Hans Kelsen'in tasarımıyla dünyanın ilk özel Anayasa Mahkemesi kuruldu</td></tr>
             </tbody>
         </table>
 
-        <h4>Karşı-Çoğunlukçu Zorluk (Counter-Majoritarian Difficulty)</h4>
-        <div class="highlight">
-            <strong>Soru:</strong> Seçilmemiş yargıçlar, seçilmiş çoğunluğun iradesini nasıl geçersiz kılabilir?<br><br>
-            <strong>Yanıtlar:</strong>
-            <ul>
-                <li><strong>Anayasal demokrasi argümanı:</strong> Demokrasi sadece çoğunluk yönetimi değildir; çoğunluğun bile ihlal edemeyeceği hakların güvencesidir.</li>
-                <li><strong>Kurucu iktidar argümanı:</strong> AYM, kurucu iktidarın iradesini (anayasayı) uygular. Kurucu iktidar, kurulmuş iktidardan üstündür.</li>
-                <li><strong>Hukuk devleti argümanı:</strong> Yasama organı da hukuka (anayasaya) bağlıdır.</li>
-            </ul>
+        <div class="info">
+            <strong>Türk Sistemi:</strong> 1961 Anayasası ile kurulan Türk AYM, <strong>Kelsen modeli</strong> (yoğun/merkezî denetim) temelindedir. Ancak 2010'da eklenen bireysel başvuru mekanizmasıyla karma bir yapıya evrilmektedir; çünkü bireysel başvuru, somut hak ihlallerinin incelenmesini (Amerikan modeline yakın bir işlev) AYM'ye taşımaktadır.
         </div>
 
-        <h3 id="h14-2">2. Hakemlik İşlevi</h3>
-        <p>Devletin farklı organları arasındaki <strong>yetki uyuşmazlıklarını</strong> çözmesidir.</p>
+        <h4>Karşı-Çoğunlukçu Zorluk (Counter-Majoritarian Difficulty)</h4>
+        <p>Alexander Bickel'in 1962'de formüle ettiği bu kavram, anayasa yargısının en derin meşruiyet sorusunu ifade eder: <strong>"Seçilmemiş yargıçlar, seçilmiş çoğunluğun iradesini (kanunları) nasıl geçersiz kılabilir?"</strong></p>
+
+        <p><strong>Bu soruya verilen üç temel yanıt:</strong></p>
         <ul>
-            <li><strong>Yasama-Yürütme:</strong> CBK'nın kanun alanına müdahalesi</li>
-            <li><strong>Merkez-Yerel:</strong> Yerel yönetimlerin özerklik sınırları</li>
-            <li><strong>Devlet Organları Arası:</strong> Anayasal düzeydeki yetki uyuşmazlıkları</li>
+            <li><strong>Anayasal demokrasi argümanı:</strong> Demokrasi sadece çoğunluk yönetimi değildir; aynı zamanda çoğunluğun bile ihlal edemeyeceği temel hakların güvencesidir. AYM, bu güvenceyi sağlayan organdır.</li>
+            <li><strong>Kurucu iktidar argümanı:</strong> AYM, kanun koyucuyu değil, kurucu iktidarın iradesini (anayasayı) uygular. Kurucu iktidar, kurulmuş iktidardan (yasama) normlar hiyerarşisi içinde üstündür.</li>
+            <li><strong>Hukuk devleti argümanı:</strong> Hukuk devleti, devlet iktidarının hukukla sınırlandırılmasını gerektirir. Yasama organı da hukuka (anayasaya) bağlıdır; bu bağlılığı denetleyecek bir mekanizma olmazsa, anayasa kâğıt üzerinde kalır.</li>
         </ul>
-        <p><strong>Mantığı:</strong> Kuvvetler ayrılığı ilkesinin işlerliği, organlar arası yetki sınırlarının net olmasına bağlıdır. AYM, "gri alanları" somutlaştırır.</p>
 
-        <h3 id="h14-3">3. Bekçilik İşlevi</h3>
-        <p>Anayasada güvence altına alınan <strong>temel hak ve özgürlüklerin korunması</strong>dır.</p>
+        <h3>2. Hakemlik İşlevi – Detaylı Analiz</h3>
+        <p>Anayasa yargısının <strong>hakemlik işlevi</strong>, devletin farklı organları arasındaki <strong>yetki uyuşmazlıklarını</strong> çözmesidir. Bu işlev, kuvvetler ayrılığı ilkesinin fiilen işlemesini sağlar.</p>
 
-        <h4>Bekçilik Nasıl İşler?</h4>
-        <ol>
-            <li>Soyut norm denetimi yoluyla</li>
-            <li>Somut norm denetimi yoluyla</li>
-            <li>Bireysel başvuru yoluyla</li>
-            <li>Parti kapatma davaları yoluyla</li>
-        </ol>
-
-        <h4>Bekçiliğin Sınırları</h4>
+        <h4>Uygulama Alanları:</h4>
         <ul>
-            <li><strong>Yasama takdir yetkisi:</strong> AYM, yerindelik değerlendirmesine giremez.</li>
-            <li><strong>Yargısal aktivizm tehlikesi:</strong> AYM, yargı alanının ötesine geçebilir.</li>
-            <li><strong>Yargısal kendini sınırlama:</strong> Ancak açık anayasal ihlallerde müdahale.</li>
+            <li><strong>Yasama-Yürütme arası:</strong> CBK'nın "münhasıran kanunla düzenlenmesi gereken" bir konuyu düzenleyip düzenlemediği; yasama organının yürütmenin takdir alanına girip girmediği.</li>
+            <li><strong>Merkez-yerel yönetim:</strong> Yerel yönetimlerin özerklik sınırları ile merkezi idarenin vesayet yetkisinin kapsamı.</li>
+            <li><strong>Yargı kolları arası:</strong> Adli yargı ile idari yargı arasındaki görev uyuşmazlıkları (Uyuşmazlık Mahkemesi m. 158); ancak anayasal düzeydeki yetki çatışmalarında AYM devreye girer.</li>
+        </ul>
+
+        <h3>3. Bekçilik İşlevi – Detaylı Analiz</h3>
+        <p>Anayasa yargısının <strong>bekçilik işlevi</strong>, anayasada güvence altına alınan <strong>temel hak ve özgürlüklerin korunması</strong>dır. AYM, bireylerin temel haklarını yasama organı dahil tüm devlet organlarına karşı korur.</p>
+
+        <h4>Bekçilik İşlevinin Sınırları:</h4>
+        <ul>
+            <li><strong>Yasama takdir yetkisine saygı:</strong> AYM, kanunların <strong>"yerindeliğini" (opportunité/Zweckmäßigkeit)</strong> değerlendiremez. "Bu kanun iyi mi kötü mü, faydalı mı zararlı mı?" sorusu AYM'nin değil, yasama organının işidir. AYM yalnızca "Anayasaya uygun mu?" sorusunu yanıtlar.</li>
+            <li><strong>Yargısal aktivizm tehlikesi:</strong> AYM, bekçilik işlevini aşarak siyasi tercihlere müdahale ederse, yargısal aktivizm sorunu ortaya çıkar.</li>
         </ul>
 
         <table>
             <thead>
-                <tr><th>Özellik</th><th>Hakemlik</th><th>Bekçilik</th></tr>
+                <tr><th>Kriter</th><th>Hakemlik İşlevi</th><th>Bekçilik İşlevi</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Koruma alanı</strong></td><td>Devlet organlarının yetki sınırları</td><td>Bireylerin temel hakları</td></tr>
-                <tr><td><strong>Taraflar</strong></td><td>Devlet organları arası</td><td>Birey – devlet arası</td></tr>
-                <tr><td><strong>Amaç</strong></td><td>Kuvvetler ayrılığının korunması</td><td>İnsan haklarının korunması</td></tr>
-                <tr><td><strong>Araç</strong></td><td>Soyut norm denetimi, yetki uyuşmazlığı</td><td>Bireysel başvuru, norm denetimi</td></tr>
+                <tr><td><strong>Korunan değer</strong></td><td>Devlet organlarının yetki sınırları; kuvvetler ayrılığı</td><td>Bireylerin temel hak ve özgürlükleri</td></tr>
+                <tr><td><strong>Taraflar</strong></td><td>Devlet organları arası (yatay ilişki)</td><td>Birey – devlet arası (dikey ilişki)</td></tr>
+                <tr><td><strong>Amaç</strong></td><td>Anayasal yetki dağılımının korunması</td><td>İnsan haklarının korunması</td></tr>
+                <tr><td><strong>Tipik araç</strong></td><td>Soyut norm denetimi, yetki uyuşmazlığının çözümü</td><td>Bireysel başvuru, somut ve soyut norm denetimi</td></tr>
+                <tr><td><strong>Denetim odağı</strong></td><td>"Bu organ bu yetkiyi kullanabilir mi?"</td><td>"Bu düzenleme bireyin hakkını ihlal ediyor mu?"</td></tr>
             </tbody>
         </table>
 
-        <h3 id="h14-4">4. Yargısal Aktivizm vs. Yargısal Kendini Sınırlama</h3>
+        <h3>4. Yargısal Aktivizm vs. Yargısal Kendini Sınırlama</h3>
+
         <table>
             <thead>
-                <tr><th>Kavram</th><th>Yargısal Aktivizm</th><th>Yargısal Kendini Sınırlama</th></tr>
+                <tr><th>Kriter</th><th>Yargısal Aktivizm (Judicial Activism)</th><th>Yargısal Kendini Sınırlama (Judicial Self-Restraint)</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Tanım</strong></td><td>AYM'nin geniş yorumla yeni haklar türetmesi</td><td>Yasama takdirine saygı</td></tr>
-                <tr><td><strong>Olumlu yönü</strong></td><td>Güncel koruma, boşluk doldurma</td><td>Demokratik meşruiyet, kuvvetler ayrılığı</td></tr>
-                <tr><td><strong>Risk</strong></td><td>Yargı diktatörlüğü</td><td>Hak ihlallerinin görmezden gelinmesi</td></tr>
+                <tr><td><strong>Tanım</strong></td><td>AYM'nin anayasayı geniş ve yaratıcı biçimde yorumlayarak yeni haklar, ilkeler veya kurallar türetmesi; siyasi meselelere aktif müdahale</td><td>AYM'nin yasama organının takdir alanına saygı göstermesi; ancak açık ve ciddi anayasa ihlallerinde müdahale etmesi</td></tr>
+                <tr><td><strong>Güçlü yönü</strong></td><td>Hakların güncel ve etkin korunması; anayasal boşlukların doldurulması; toplumsal değişime uyum</td><td>Demokratik meşruiyetin korunması; kuvvetler ayrılığına saygı; yargının siyasallaşmasının önlenmesi</td></tr>
+                <tr><td><strong>Riski</strong></td><td>"Yargıçlar hükümeti" (government of judges); demokratik iradeye aşırı müdahale; yargının siyasi aktör haline gelmesi</td><td>Hak ihlallerinin görmezden gelinmesi; anayasal güvencelerin kâğıt üzerinde kalması</td></tr>
             </tbody>
         </table>
+
         <div class="info">
-            <strong>İdeal denge – "Dialogik anayasa yargısı":</strong> AYM ile yasama organı arasında sürekli diyalog. AYM anayasaya aykırılığı tespit eder, çözümü yasama organına bırakır.
+            <strong>"Dialogik Anayasa Yargısı" Modeli:</strong> Çağdaş anayasa hukuku doktrini, ne aşırı aktivist ne de aşırı çekingen bir AYM önerir. Bunun yerine, AYM ile yasama organı arasında <strong>sürekli bir diyalog</strong> öngörülür: AYM, anayasaya aykırılığı tespit eder ve nedenlerini açıklar; ancak çözümü yasama organına bırakır. Yasama organı, AYM'nin çizdiği anayasal çerçeve içinde yeni düzenleme yapar. Bu "karşılıklı konuşma" (constitutional dialogue), hem demokratik meşruiyeti hem de hak korumasını sağlar.
         </div>
     </div>
 
-    <!-- ==================== HAFTA 15 ==================== -->
+    <!-- ===================== HAFTA 15 ===================== -->
     <div class="week-section" id="hafta15">
         <div class="week-header">
             <span class="week-badge">HAFTA 15</span>
             <h2>Hukuk Devleti, Anayasa Hukukunun Uluslararasılaşması ve Hukukun Üstünlüğü</h2>
         </div>
 
-        <h3 id="h15-1">1. Hukuk Devleti (Rechtsstaat)</h3>
-        <p><strong>Hukuk devleti:</strong> Devlet iktidarının hukukla sınırlandırıldığı, bireylerin hukuki güvenliğinin sağlandığı ve devletin tüm işlemlerinin hukuka uygunluk denetimine tabi olduğu devlet biçimidir.</p>
+        <h3>1. Hukuk Devleti (Rechtsstaat / État de droit)</h3>
+        <p><strong>Hukuk devleti</strong>, devlet iktidarının hukukla sınırlandırıldığı, bireylerin hukuki güvenliğinin sağlandığı ve devletin tüm eylem ve işlemlerinin bağımsız yargı denetimine tabi olduğu devlet biçimidir. Hukuk devleti, modern anayasal demokrasinin <strong>olmazsa olmaz</strong> koşuludur.</p>
 
-        <h4>a) Şekli (Formal) Hukuk Devleti</h4>
+        <h4>a) Şekli (Formal) Hukuk Devleti – Unsurları</h4>
+        <p>Devletin işlemlerinin <strong>usul ve biçim kurallarına uygunluğuna</strong> odaklanır:</p>
         <ol>
-            <li><strong>Yasallık ilkesi:</strong> Devlet faaliyetleri kanunlara dayanmalıdır.</li>
-            <li><strong>Normlar hiyerarşisi:</strong> Anayasa > Kanun > CBK > Yönetmelik</li>
-            <li><strong>İdarenin kanuniliği:</strong> İdare kanun olmadan hareket edemez, kanuna aykırı hareket edemez.</li>
-            <li><strong>Belirlilik ve öngörülebilirlik:</strong> Hukuk kuralları açık ve anlaşılır olmalıdır.</li>
-            <li><strong>Geriye yürümezlik:</strong> Kanunlar geçmişe yürümez. Ceza hukukunda mutlak ilke.</li>
-            <li><strong>Yargısal denetim:</strong> Devletin tüm işlemleri yargı denetimine açık olmalıdır.</li>
+            <li><strong>Yasallık ilkesi (Gesetzmäßigkeit / Legalité):</strong> Devletin tüm faaliyetleri kanunlara dayanmalıdır. Kanuni dayanak olmadan devlet ne bir hak tanıyabilir ne de bir yükümlülük getirebilir.</li>
+            <li><strong>Normlar hiyerarşisi (Stufenbau):</strong> Anayasa → Kanun → CBK → Yönetmelik. Her alt norm, üst norma uygun olmak zorundadır. Uygun olmayanlar yargı tarafından iptal edilir.</li>
+            <li><strong>İdarenin kanuniliği:</strong> İki alt ilkesi vardır: (a) <strong>Kanunun üstünlüğü:</strong> İdare, kanuna aykırı işlem yapamaz. (b) <strong>Kanunun ayrıcalığı:</strong> İdare, kanun olmadan (yetkisiz) işlem yapamaz.</li>
+            <li><strong>Belirlilik ve öngörülebilirlik:</strong> Hukuk kuralları yeterince açık, anlaşılır ve öngörülebilir olmalıdır. Birey, belirli bir davranışının hukuki sonuçlarını makul ölçüde önceden kestirebilmelidir. Muğlak, belirsiz veya çelişkili normlar, hukuk devleti ilkesiyle bağdaşmaz.</li>
+            <li><strong>Geriye yürümezlik (lex retro non agit):</strong> Kanunlar kural olarak geçmişe yürümez. Özellikle <strong>ceza hukukunda bu mutlak bir ilkedir:</strong> Bir fiil işlendiğinde suç değilse, sonradan çıkarılan kanunla suç haline getirilemez ve cezalandırılamaz (nullum crimen sine lege, nulla poena sine lege).</li>
+            <li><strong>Yargısal denetim:</strong> Devletin <strong>her türlü</strong> eylem ve işlemi yargı denetimine açık olmalıdır. Denetim dışı bırakılan devlet işlemi, hukuk devleti ilkesiyle çelişir.</li>
         </ol>
 
-        <h4>b) Maddi (Substantive) Hukuk Devleti</h4>
+        <h4>b) Maddi (Substantive) Hukuk Devleti – Unsurları</h4>
+        <p>Devletin işlemlerinin <strong>içerik olarak adalete ve insan haklarına uygunluğunu</strong> arar:</p>
         <ol>
-            <li><strong>Temel hakların güvencesi:</strong> Kanunların kendisi de adil olmalıdır.</li>
-            <li><strong>İnsan onuru:</strong> Tüm devlet faaliyeti insan onuruyla uyumlu olmalıdır.</li>
-            <li><strong>Ölçülülük ilkesi</strong></li>
-            <li><strong>Eşitlik ve ayrımcılık yasağı</strong></li>
-            <li><strong>Hukuki güvenlik ve kazanılmış haklara saygı</strong></li>
+            <li><strong>Temel hakların güvencesi:</strong> Kanunlara uygunluk tek başına yetmez; kanunların kendisi de adil olmalıdır. Adaletsiz bir kanun, "kanuni" olsa bile hukuk devleti ilkesini ihlal edebilir.</li>
+            <li><strong>İnsan onurunun dokunulmazlığı (Menschenwürde):</strong> Hukuk devletinin en üst değeri. Tüm devlet faaliyeti insan onuruyla uyumlu olmalıdır. İnsan onuru, hiçbir koşulda araçsallaştırılamaz veya ihlal edilemez.</li>
+            <li><strong>Ölçülülük ilkesi:</strong> Devletin müdahaleleri amaca uygun, gerekli ve orantılı olmalıdır.</li>
+            <li><strong>Eşitlik ve ayrımcılık yasağı:</strong> Kanun önünde herkes eşittir. Aynı durumdaki kişilere farklı, farklı durumdaki kişilere aynı muamele yapılamaz.</li>
+            <li><strong>Hukuki güvenlik ve kazanılmış haklara saygı:</strong> Bireylerin hukuk düzenine güvenerek elde ettikleri haklar, keyfi biçimde geri alınamaz.</li>
         </ol>
 
         <table>
             <thead>
-                <tr><th>Özellik</th><th>Şekli Hukuk Devleti</th><th>Maddi Hukuk Devleti</th></tr>
+                <tr><th>Kriter</th><th>Şekli Hukuk Devleti</th><th>Maddi Hukuk Devleti</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Odak</strong></td><td>Usul ve biçim</td><td>İçerik ve adalet</td></tr>
-                <tr><td><strong>Soru</strong></td><td>"Kanuna uygun mu?"</td><td>"Adil mi?"</td></tr>
-                <tr><td><strong>Risk</strong></td><td>Adaletsiz ama kanuni işlemler</td><td>Yargısal sübjektiflik</td></tr>
-                <tr><td><strong>Tarihsel örnek</strong></td><td>Nazi Almanyası: Nürnberg Kanunları "kanuni" ama adaletsiz</td><td>Modern anayasal demokrasiler</td></tr>
+                <tr><td><strong>Odak</strong></td><td>Usul ve biçim: "Doğru prosedür izlendi mi?"</td><td>İçerik ve adalet: "Sonuç adil mi?"</td></tr>
+                <tr><td><strong>Test sorusu</strong></td><td>"Bu işlem kanuna uygun mu?"</td><td>"Bu kanunun kendisi adil mi?"</td></tr>
+                <tr><td><strong>Risk</strong></td><td>Adaletsiz ama kanuni işlemler meşru görülebilir</td><td>Yargısal sübjektiflik; "adalet" kavramının göreceli olması</td></tr>
+                <tr><td><strong>Tarihsel ders</strong></td><td><strong>Nazi Almanyası:</strong> Nürnberg Irk Kanunları, Reichstag tarafından usulüne uygun olarak çıkarılmış, "kanuni" idi. Ancak bu kanunlar milyonlarca insanın temel haklarını yok etmiştir.</td><td>İkinci Dünya Savaşı sonrası anayasalar (özellikle 1949 Alman Grundgesetz), salt şekli hukuk devletinin yetersizliğini görerek maddi hukuk devleti anlayışını benimsemiştir.</td></tr>
             </tbody>
         </table>
 
         <div class="critical">
-            <strong>Kritik Ders:</strong> Nazi deneyimi, salt şekli hukuk devletinin yetersizliğini kanıtlamıştır. <strong>Bir kanunun varlığı, o kanunun meşru olduğu anlamına gelmez.</strong>
+            <strong>Kritik Ders:</strong> Nazi deneyimi, insanlık tarihinin en acı derslerinden birini vermiştir: <strong>Bir kanunun varlığı, o kanunun meşru ve adil olduğu anlamına gelmez.</strong> Bu nedenle modern hukuk devleti anlayışı, hem şekli hem de maddi unsurları birlikte içerir.
         </div>
 
-        <h3 id="h15-2">2. Hukukun Üstünlüğü (Rule of Law)</h3>
+        <h4>1982 Anayasası'nda Hukuk Devleti</h4>
+        <ul>
+            <li><strong>m. 2:</strong> "Türkiye Cumhuriyeti... insan haklarına saygılı... bir hukuk Devletidir." (değiştirilemez madde – m. 4)</li>
+            <li><strong>m. 125:</strong> "İdarenin her türlü eylem ve işlemlerine karşı yargı yolu açıktır."</li>
+            <li><strong>m. 138:</strong> Yargı bağımsızlığı</li>
+            <li><strong>m. 9:</strong> "Yargı yetkisi, Türk Milleti adına bağımsız ve tarafsız mahkemelerce kullanılır."</li>
+        </ul>
+
+        <h3>2. Hukukun Üstünlüğü (Rule of Law)</h3>
 
         <table>
             <thead>
-                <tr><th>Özellik</th><th>Hukuk Devleti (Rechtsstaat)</th><th>Hukukun Üstünlüğü (Rule of Law)</th></tr>
+                <tr><th>Kriter</th><th>Hukuk Devleti (Rechtsstaat)</th><th>Hukukun Üstünlüğü (Rule of Law)</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>Gelenek</strong></td><td>Kıta Avrupası (Alman-Fransız)</td><td>Anglo-Sakson (İngiliz)</td></tr>
-                <tr><td><strong>Odak</strong></td><td>Devletin hukukla sınırlandırılması</td><td>Hukukun herkes için eşit uygulanması</td></tr>
-                <tr><td><strong>Araç</strong></td><td>Yazılı anayasa, normlar hiyerarşisi</td><td>Yargı bağımsızlığı, common law</td></tr>
-                <tr><td><strong>Temel düşünür</strong></td><td>Robert von Mohl, Rudolf von Gneist</td><td>A.V. Dicey</td></tr>
+                <tr><td><strong>Hukuk geleneği</strong></td><td>Kıta Avrupası (Alman-Fransız)</td><td>Anglo-Sakson (İngiliz-Amerikan)</td></tr>
+                <tr><td><strong>Temel odak</strong></td><td>Devletin hukukla sınırlandırılması; normlar hiyerarşisi</td><td>Hukukun herkes için eşit uygulanması; keyfi iktidarın yokluğu</td></tr>
+                <tr><td><strong>Araçlar</strong></td><td>Yazılı anayasa, kanunlar, normlar hiyerarşisi, anayasa yargısı</td><td>Yargı bağımsızlığı, common law, yargısal emsal (precedent)</td></tr>
+                <tr><td><strong>Temel düşünür</strong></td><td>Robert von Mohl (kavramı ilk kullanan), Rudolf von Gneist</td><td>A.V. Dicey (The Law of the Constitution, 1885)</td></tr>
+                <tr><td><strong>Dicey'nin üç unsuru</strong></td><td>—</td><td>(1) Keyfi iktidarın yokluğu: kimse kanun dışı cezalandırılamaz; (2) Kanun önünde eşitlik: herkes aynı yargı organlarına tâbidir; (3) Anayasal hakların yargı kararlarından türemesi (common law geleneği)</td></tr>
             </tbody>
         </table>
+
         <div class="info">
-            <strong>Güncel yakınsama:</strong> Bu iki kavram büyük ölçüde örtüşmektedir. Uluslararası kuruluşlar (BM, AB, Avrupa Konseyi) ortak unsurları vurgular: yargı bağımsızlığı, temel hakların korunması, yasallık, hesap verebilirlik.
+            <strong>Güncel Yakınsama:</strong> Küreselleşme ve uluslararası kuruluşların (BM, AB, Avrupa Konseyi, OECD) çalışmaları sonucunda bu iki kavram büyük ölçüde <strong>örtüşmektedir.</strong> Venedik Komisyonu'nun 2011 tarihli raporunda hukukun üstünlüğünün temel unsurları şöyle sıralanmıştır: yasallık, hukuki güvenlik, keyfi iktidarın önlenmesi, yargıya erişim ve bağımsız yargı, insan haklarına saygı, ayrımcılık yasağı ve kanun önünde eşitlik.
         </div>
 
-        <h3 id="h15-3">3. Anayasa Hukukunun Uluslararasılaşması</h3>
+        <h3>3. Anayasa Hukukunun Uluslararasılaşması</h3>
+
+        <h4>Bu Süreç Nedir ve Neden Ortaya Çıktı?</h4>
+        <p>Anayasa hukuku, geleneksel olarak <strong>ulusal</strong> bir disiplindir: her devletin kendi anayasası, kendi hak kataloğu, kendi yargı sistemi. Ancak İkinci Dünya Savaşı'ndan sonra başlayan ve küreselleşmeyle hız kazanan bir süreçte, anayasa hukuku giderek <strong>uluslararası ve ulusüstü normlarla etkileşime</strong> girmiştir. Bunun temel nedeni, iki dünya savaşının ve özellikle Holokost'un gösterdiği acı gerçektir: <strong>İnsan haklarının korunması, yalnızca ulusal hukuka bırakılamayacak kadar önemlidir.</strong></p>
 
         <h4>a) Normatif Boyut</h4>
-        <p>Ulusal anayasalar, uluslararası insan hakları standartlarını referans alır veya iç hukuka aktarır. <strong>Türkiye:</strong> m. 90/5 ile uluslararası sözleşmelere kanunlar üstü güç tanınmıştır.</p>
+        <p>Ulusal anayasalar, uluslararası insan hakları standartlarını referans alır veya doğrudan iç hukuka aktarır. <strong>Türkiye'de m. 90/5</strong>, uluslararası insan hakları sözleşmelerine iç hukukta kanunların üzerinde yer vererek bu entegrasyonun en güçlü örneklerinden birini sunar.</p>
 
         <h4>b) Kurumsal Boyut: Uluslararası Yargı Organları</h4>
         <table>
             <thead>
-                <tr><th>Mahkeme</th><th>Kapsam</th><th>Türkiye Açısından</th></tr>
+                <tr><th>Mahkeme</th><th>Kuruluş</th><th>Kapsam</th><th>Türkiye Açısından</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>AİHM</strong></td><td>AİHS'e taraf 46 ülke</td><td>Bağlayıcı kararlar, bireysel başvuru</td></tr>
-                <tr><td><strong>AB Adalet Divanı (ABAD)</strong></td><td>AB üye devletleri</td><td>Doğrudan bağlayıcı değil, uyum sürecinde etkili</td></tr>
-                <tr><td><strong>Uluslararası Ceza Mahkemesi</strong></td><td>Soykırım, insanlığa karşı suçlar</td><td>Türkiye Roma Statüsü'nü onaylamamıştır</td></tr>
+                <tr><td><strong>AİHM</strong></td><td>1959 (daimi: 1998)</td><td>AİHS'e taraf 46 ülke</td><td>Bağlayıcı kararlar; bireysel başvuru; Türkiye en çok dava açılan ülkelerden biri</td></tr>
+                <tr><td><strong>AB Adalet Divanı (ABAD)</strong></td><td>1952</td><td>AB üye devletleri</td><td>Türkiye üye olmadığı için doğrudan bağlayıcı değil, ancak AB müktesebatı uyum sürecinde dolaylı etkili</td></tr>
+                <tr><td><strong>Uluslararası Ceza Mahkemesi (UCM)</strong></td><td>2002</td><td>Soykırım, insanlığa karşı suçlar, savaş suçları</td><td>Türkiye Roma Statüsü'nü onaylamamıştır; dolayısıyla UCM'nin yargı yetkisini tanımaz</td></tr>
             </tbody>
         </table>
 
-        <h4>c) Yargısal Diyalog</h4>
-        <p>Ulusal anayasa mahkemeleri, kararlarında birbirlerinin ve uluslararası mahkemelerin içtihatlarına atıf yapar. Bu, <strong>"anayasal çoğulculuk"</strong> ortamı yaratır.</p>
+        <h4>c) Yargısal Diyalog (Judicial Dialogue)</h4>
+        <p>Ulusal anayasa mahkemeleri, kararlarında <strong>birbirlerinin ve uluslararası mahkemelerin içtihatlarına</strong> giderek daha sık atıf yapar. Bu, tek bir otoritenin hâkim olduğu bir yapı yerine, <strong>birbirleriyle etkileşim halinde olan çoklu yargı organlarının</strong> anayasal standartları belirlemesine yol açar. Bu olgu, <strong>"anayasal çoğulculuk" (constitutional pluralism)</strong> olarak adlandırılır.</p>
 
-        <h4>Uluslararasılaşmanın Etkileri</h4>
-        <div class="highlight">
-            <strong>Olumlu:</strong> Minimum standartlar belirlenir, hukuki boşluklar doldurulur, yargısal diyalog gelişimi hızlandırır.<br><br>
-            <strong>Eleştiriler:</strong> Egemenlik kaygısı, demokratik meşruiyet tartışması, kültürel görecelilik.<br><br>
-            <strong>Takdir marjı (margin of appreciation):</strong> AİHM'nin ulusal makamlara takdir alanı bırakması — evrensellik ile ulusal farklılıklar arasında denge mekanizması.
+        <div class="example-box">
+            <strong>Örnek:</strong> Türk AYM, bireysel başvuru kararlarında sıklıkla AİHM içtihatlarına atıf yapar. Ayrıca Alman Federal Anayasa Mahkemesi, İspanya Anayasa Mahkemesi ve diğer ülkelerin yüksek mahkeme kararlarına da zaman zaman referans verir. Bu karşılıklı referanslar, ulusal düzeyde uluslararası standartların içselleştirilmesini sağlar.
         </div>
 
-        <h3 id="h15-4">4. Güncel Zorluklar</h3>
+        <h4>d) Takdir Marjı (Margin of Appreciation) Doktrini</h4>
+        <p>AİHM'nin geliştirdiği bu doktrin, uluslararasılaşma ile ulusal egemenlik arasındaki gerilimi yönetmenin temel aracıdır. AİHM, bazı konularda ulusal makamlara <strong>belirli bir takdir alanı</strong> bırakır. Bunun mantığı şudur: Ulusal makamlar, kendi toplumlarının ihtiyaçlarını ve hassasiyetlerini uluslararası yargıçlardan daha iyi bilir.</p>
 
-        <h4>Anayasal Kimlik (Constitutional Identity)</h4>
-        <p>Bazı ulusal AYM'ler, uluslararası normların anayasal kimlikle çatışması durumunda ulusal anayasanın üstün olduğunu savunur. <strong>Alman "Solange" kararları</strong> ve <strong>İtalyan "controlimiti" doktrini</strong> bu yaklaşımın örnekleridir.</p>
+        <p>Takdir marjı <strong>dar olan</strong> konular: işkence yasağı, kölelik yasağı (evrensel uzlaşı olan konular). Takdir marjı <strong>geniş olan</strong> konular: din-devlet ilişkileri, ahlak anlayışı (toplumdan topluma farklılık gösteren konular).</p>
 
-        <h4>Demokratik Gerileme (Democratic Backsliding)</h4>
-        <p>Seçilmiş iktidarlar anayasal güvenceleri zayıflatabilir. Uluslararası mekanizmalar (AİHM, Venedik Komisyonu, AB) erken uyarı ve denetim işlevi görür.</p>
+        <h3>4. Güncel Zorluklar ve Tartışmalar</h3>
+
+        <h4>a) Anayasal Kimlik (Constitutional Identity)</h4>
+        <p>Bazı ulusal anayasa mahkemeleri, uluslararası normların <strong>ulusal anayasanın değiştirilemez çekirdek değerleriyle</strong> (anayasal kimlik) çatışması durumunda, ulusal anayasanın üstün olduğunu savunur. Alman Federal Anayasa Mahkemesi'nin <strong>"Solange I ve II" kararları</strong> (AB hukuku ile ilişki bağlamında) ve İtalyan Anayasa Mahkemesi'nin <strong>"controlimiti" doktrini</strong> bu yaklaşımın örnekleridir.</p>
+
+        <h4>b) Demokratik Gerileme (Democratic Backsliding)</h4>
+        <p>21. yüzyılda bazı ülkelerde seçilmiş iktidarlar, anayasal güvenceleri (yargı bağımsızlığı, basın özgürlüğü, sivil toplum alanı) sistematik olarak zayıflatarak <strong>demokratik gerilemeye</strong> yol açmaktadır. Uluslararası mekanizmalar (AİHM, Venedik Komisyonu, AB'nin Madde 7 prosedürü) bu duruma karşı erken uyarı ve denetim işlevi görür. Ancak bu mekanizmaların etkinliği tartışmalıdır.</p>
     </div>
 
-    <!-- ==================== KARŞILAŞTIRMALI TABLOLAR ==================== -->
+    <!-- ===================== KARŞILAŞTIRMA TABLOLARI ===================== -->
     <div class="summary-section" id="tablolar">
         <h2>KARŞILAŞTIRMALI ÖZET TABLOLARI</h2>
 
         <h3>Hak Kuşakları</h3>
         <table>
             <thead>
-                <tr><th>Kuşak</th><th>Haklar</th><th>Devletin Yükümlülüğü</th><th>Tarihsel Köken</th></tr>
+                <tr><th>Kuşak</th><th>Haklar</th><th>Devletin Yükümlülüğü</th><th>Tarihsel Köken</th><th>Örnek Belgeler</th></tr>
             </thead>
             <tbody>
-                <tr><td><strong>1. Kuşak</strong></td><td>Sivil-siyasi haklar</td><td>Müdahale etmemek (negatif)</td><td>18. yy liberal devrimleri</td></tr>
-                <tr><td><strong>2. Kuşak</strong></td><td>Sosyal-ekonomik haklar</td><td>Aktif edim (pozitif)</td><td>19-20. yy sosyal devlet</td></tr>
-                <tr><td><strong>3. Kuşak</strong></td><td>Dayanışma hakları (çevre, barış)</td><td>İşbirliği (kolektif)</td><td>20. yy sonu, küreselleşme</td></tr>
+                <tr><td><strong>1. Kuşak</strong></td><td>Sivil ve siyasi haklar</td><td>Müdahale etmemek (negatif)</td><td>18. yy liberal devrimleri</td><td>1789 Fransız İnsan Hakları Bildirisi, ABD Haklar Bildirgesi</td></tr>
+                <tr><td><strong>2. Kuşak</strong></td><td>Sosyal, ekonomik ve kültürel haklar</td><td>Aktif edim sağlamak (pozitif)</td><td>19.-20. yy sosyal devlet hareketleri</td><td>1919 Weimar Anayasası, 1966 ICESCR</td></tr>
+                <tr><td><strong>3. Kuşak</strong></td><td>Dayanışma hakları</td><td>Uluslararası işbirliği (kolektif)</td><td>20. yy sonu, küreselleşme</td><td>Çevre hakkı, barış hakkı, kalkınma hakkı</td></tr>
             </tbody>
         </table>
 
         <h3>Norm Denetimi Modelleri</h3>
         <table>
             <thead>
-                <tr><th>Özellik</th><th>Amerikan Modeli</th><th>Kelsen/Avrupa Modeli</th><th>Fransız Modeli (Eski)</th></tr>
+                <tr><th>Kriter</th><th>Amerikan Modeli</th><th>Kelsen/Avrupa Modeli</th><th>Fransız Modeli (Geleneksel)</th></tr>
             </thead>
             <tbody>
                 <tr><td><strong>Denetim organı</strong></td><td>Tüm mahkemeler</td><td>Anayasa Mahkemesi</td><td>Anayasa Konseyi</td></tr>
-                <tr><td><strong>Denetim zamanı</strong></td><td>Sonradan (a posteriori)</td><td>Sonradan (a posteriori)</td><td>Önceden (a priori)</td></tr>
-                <tr><td><strong>Karar etkisi</strong></td><td>Inter partes</td><td>Erga omnes</td><td>Erga omnes</td></tr>
-                <tr><td><strong>Somut/Soyut</strong></td><td>Somut</td><td>Her ikisi</td><td>Soyut (geleneksel)</td></tr>
-            </tbody>
-        </table>
-
-        <h3>AYM Denetim Yolları Özeti</h3>
-        <table>
-            <thead>
-                <tr><th>Denetim Yolu</th><th>Başvurucu</th><th>Süre</th><th>Konu</th><th>Karar Etkisi</th></tr>
-            </thead>
-            <tbody>
-                <tr><td><strong>Soyut Norm</strong></td><td>CB, 2 parti grubu, 1/5 üye</td><td>60 gün</td><td>Kanun, CBK</td><td>Erga omnes, iptal</td></tr>
-                <tr><td><strong>Somut Norm</strong></td><td>Davaya bakan mahkeme</td><td>Süresiz</td><td>Uygulanacak kural</td><td>Erga omnes, iptal</td></tr>
-                <tr><td><strong>Bireysel Başvuru</strong></td><td>Herkes</td><td>30 gün</td><td>Kamu gücü işlemi</td><td>Yeniden yargılama / tazminat</td></tr>
+                <tr><td><strong>Denetim zamanı</strong></td><td>Sonradan (a posteriori)</td><td>Sonradan (a posteriori)</td><td>Önceden (a priori) – kanun yürürlüğe girmeden</td></tr>
+                <tr><td><strong>Karar etkisi</strong></td><td>Inter partes (fiilen genel stare decisis ile)</td><td>Erga omnes (herkes için)</td><td>Erga omnes</td></tr>
+                <tr><td><strong>Somut/Soyut</strong></td><td>Somut (concrete review)</td><td>Her ikisi de mümkün</td><td>Soyut (abstract review)</td></tr>
+                <tr><td><strong>Türkiye</strong></td><td colspan="3">Kelsen modeli temelinde, bireysel başvuru ile karma yapıya evrilen sistem</td></tr>
             </tbody>
         </table>
     </div>
 
-    <!-- ==================== SORULAR ==================== -->
+    <!-- ===================== SORULAR ===================== -->
     <div class="questions-section" id="sorular">
         <h2>ANALİTİK DÜŞÜNME SORULARI</h2>
-        <p style="margin-bottom: 20px; color: #4a148c;">Aşağıdaki sorular ezberinizi değil, <strong>kavramsal anlayışınızı ve hukuki muhakeme yeteneğinizi</strong> test etmek için tasarlanmıştır.</p>
+        <p style="margin-bottom: 20px; color: #4a148c;">Bu sorular ezberinizi değil, <strong>kavramsal anlayışınızı ve hukuki muhakeme yeteneğinizi</strong> test etmek için tasarlanmıştır. Tek doğru cevap yoktur; önemli olan argümanlarınızı hukuki kavramlarla temellendirmenizdir.</p>
 
         <div class="question-card">
             <h4>Soru 1: Ölçülülük İlkesi ve Temel Hak Çatışması</h4>
             <div class="scenario">
-                <strong>Senaryo:</strong> Bir ülkede terörle mücadele kapsamında çıkarılan kanun, internet servis sağlayıcılarına tüm kullanıcıların internet trafiğini 5 yıl boyunca kaydetme ve talep halinde güvenlik birimlerine iletme yükümlülüğü getiriyor. Hükümet ulusal güvenliği, muhalefet ise özel hayatın gizliliğini savunuyor.
+                <strong>Senaryo:</strong> Bir ülkede terörle mücadele kapsamında çıkarılan kanun, internet servis sağlayıcılarına <strong>tüm kullanıcıların internet trafiğini 5 yıl boyunca kaydetme</strong> ve talep halinde güvenlik birimlerine iletme yükümlülüğü getiriyor. Hükümet ulusal güvenliği, muhalefet ise özel hayatın gizliliğini ve kişisel verilerin korunmasını savunuyor.
             </div>
-            <p><strong>a)</strong> Bu kanunu ölçülülük ilkesinin üç alt ilkesi (elverişlilik, gereklilik, orantılılık) çerçevesinde değerlendirin.</p>
-            <p><strong>b)</strong> "Hakkın özüne dokunma yasağı" bu olayda uygulanabilir mi?</p>
-            <p><strong>c)</strong> AİHM bu davayı inceleseydi, takdir marjı doktrinini nasıl uygulardı?</p>
+            <p><strong>a)</strong> Bu kanunu ölçülülük ilkesinin üç alt ilkesi (elverişlilik, gereklilik, orantılılık) çerçevesinde ayrı ayrı değerlendirin.</p>
+            <p><strong>b)</strong> "Hakkın özüne dokunma yasağı" bu olayda uygulanabilir mi? Gerekçelendirin.</p>
+            <p><strong>c)</strong> AİHM bu davayı inceleseydi, "takdir marjı" doktrinini nasıl uygulardı? Geniş mi dar mı bir takdir marjı tanırdı?</p>
         </div>
 
         <div class="question-card">
             <h4>Soru 2: Anayasa Yargısının Sınırları</h4>
             <div class="scenario">
-                <strong>Senaryo:</strong> Anayasa Mahkemesi, yetersiz çevre düzenlemesi gerekçesiyle parlamentonun "yasama ihmali" içinde olduğuna karar vererek, 1 yıl içinde kapsamlı çevre koruma kanunu çıkarma yükümlülüğü getiriyor. Parlamento kuvvetler ayrılığı ihlali gerekçesiyle reddediyor.
+                <strong>Senaryo:</strong> Anayasa Mahkemesi, çevre kirliliğine ilişkin yetersiz düzenleme yapıldığı gerekçesiyle parlamentonun <strong>"yasama ihmali"</strong> içinde olduğuna karar vererek, parlamentoya 1 yıl içinde kapsamlı çevre koruma kanunu çıkarma yükümlülüğü getiren bir karar veriyor. Parlamento, bu kararı "kuvvetler ayrılığı ilkesinin ihlali" olarak nitelendirerek uymayı reddediyor.
             </div>
-            <p><strong>a)</strong> Bu olayı "hakemlik" ve "bekçilik" işlevleri çerçevesinde değerlendirin.</p>
-            <p><strong>b)</strong> "Negatif yasa koyucu" kavramı ışığında, AYM'nin düzenleme yapma emri vermesi meşru mudur?</p>
-            <p><strong>c)</strong> Kararın uygulanmaması durumundaki "anayasal kriz" nasıl çözülmelidir?</p>
+            <p><strong>a)</strong> Bu olayı AYM'nin "hakemlik" ve "bekçilik" işlevleri çerçevesinde değerlendirin. AYM burada hangi işlevi kullanmaktadır?</p>
+            <p><strong>b)</strong> "Negatif yasa koyucu" kavramı ışığında, AYM'nin parlamentoya kanun çıkarma emri vermesi meşru mudur? AYM'nin yetkisinin sınırı nerede çizilmelidir?</p>
+            <p><strong>c)</strong> Bu kararın uygulanmaması durumunda ortaya çıkan "anayasal kriz" nasıl çözülmelidir? Hangi mekanizmalar devreye girebilir?</p>
         </div>
 
         <div class="question-card">
             <h4>Soru 3: Uluslararasılaşma ve Ulusal Egemenlik Gerilimi</h4>
             <div class="scenario">
-                <strong>Senaryo:</strong> AİHM, bir üye ülkenin anayasasındaki bir hükmün AİHS'e aykırı olduğunu tespit ediyor ve anayasa değişikliği gerektiren tedbirler istiyor. Ülkenin AYM'si ise "anayasal kimlik" gerekçesiyle AİHM kararının uygulanamayacağını ilan ediyor.
+                <strong>Senaryo:</strong> AİHM, bir Avrupa Konseyi üyesi ülke aleyhine verdiği kararda, o ülkenin <strong>anayasasında yer alan bir hükmün AİHS'e aykırı olduğunu</strong> tespit ediyor ve ülkenin bu anayasa hükmünü değiştirmesini gerektirecek tedbirler almasını istiyor. Ülkenin anayasa mahkemesi ise "anayasanın uluslararası sözleşmelerin üzerinde olduğunu" ve "anayasal kimliğin korunması gerektiğini" savunarak AİHM kararının uygulanamayacağını ilan ediyor.
             </div>
-            <p><strong>a)</strong> "Anayasa hukukunun uluslararasılaşması" ile "ulusal egemenlik" arasındaki gerilimi analiz edin.</p>
-            <p><strong>b)</strong> AİHS m. 46 ile ulusal anayasal kimlik doktrini arasındaki çatışma nasıl uzlaştırılabilir?</p>
-            <p><strong>c)</strong> Bu senaryoyu Türkiye'nin hukuk sistemi (m. 90/5) açısından değerlendirin.</p>
+            <p><strong>a)</strong> "Anayasa hukukunun uluslararasılaşması" ile "ulusal egemenlik" arasındaki gerilimi analiz edin. Her iki tarafın argümanlarını hukuki temelleriyle birlikte açıklayın.</p>
+            <p><strong>b)</strong> AİHS m. 46 (kararların bağlayıcılığı) ile ulusal "anayasal kimlik" doktrini arasındaki çatışma nasıl uzlaştırılabilir?</p>
+            <p><strong>c)</strong> Bu senaryoyu Türkiye'nin hukuk sistemi açısından değerlendirin: Anayasa m. 90/5 ve AYM'nin tutumu göz önüne alındığında, benzer bir durum Türkiye'de nasıl sonuçlanırdı?</p>
         </div>
 
         <div class="info" style="margin-top: 20px;">
-            <strong>Not:</strong> Tek bir doğru cevap aramayın. Argümanlarınızı hukuki kavramlarla temellendirin, karşıt görüşleri dikkate alın ve mantıksal bir çerçeve içinde tutarlı sonuca ulaşın. Siyah-beyaz değil, gri tonları analiz edin.
+            <strong>Yanıtlama Kılavuzu:</strong> Tek bir doğru cevap aramayın. Argümanlarınızı hukuki kavramlarla temellendirin, karşıt görüşleri de dikkate alın ve mantıksal bir çerçeve içinde tutarlı bir sonuca ulaşın. Bir anayasa hukukçusu gibi düşünün: siyah-beyaz değil, <strong>gri tonları</strong> analiz edin. Her iki tarafın güçlü ve zayıf argümanlarını ortaya koyun, sonra kendi pozisyonunuzu belirleyin.
         </div>
     </div>
 
     <div class="footer-note">
-        Anayasa Hukuku Ders Notları (Hafta 10–15) | Kavramsal Analiz ve Sistematik Yapılandırma
+        Anayasa Hukuku Kapsamlı Ders Notları (Hafta 10–15) | Kavramsal Analiz, Sistematik Yapılandırma ve Karşılaştırmalı Tablolar
     </div>
 
 </div>
