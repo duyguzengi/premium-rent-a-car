@@ -41,10 +41,10 @@ public static class PremiumRentSeed
                 FuelType = "Benzin",
                 Drivetrain = "Arkadan itis (RWD)",
                 Acceleration0To100 = "3.5 sn",
-                FrontImageUrl = "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=85",
-                RearImageUrl = "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1600&q=85",
-                SideImageUrl = "https://images.unsplash.com/photo-1552519507-26140fea7608?auto=format&fit=crop&w=1600&q=85",
-                InteriorImageUrl = "https://images.unsplash.com/photo-1549399542-7e98f912aa28?auto=format&fit=crop&w=1600&q=85",
+                FrontImageUrl = "https://images.unsplash.com/photo-1747868328800-ccc6c7ed268f?auto=format&fit=crop&w=1600&q=85",
+                RearImageUrl = "https://images.unsplash.com/photo-1747868329766-3f63cb760bb0?auto=format&fit=crop&w=1600&q=85",
+                SideImageUrl = "https://images.unsplash.com/photo-1747868328800-ccc6c7ed268f?auto=format&fit=crop&w=1600&q=85",
+                InteriorImageUrl = "https://images.unsplash.com/photo-1747868329766-3f63cb760bb0?auto=format&fit=crop&w=1600&q=85",
             },
             new Car
             {
@@ -61,10 +61,10 @@ public static class PremiumRentSeed
                 FuelType = "Benzin",
                 Drivetrain = "Arkadan itis (RWD)",
                 Acceleration0To100 = "3.6 sn",
-                FrontImageUrl = "https://images.unsplash.com/photo-1614162692292-b26552e36b76?auto=format&fit=crop&w=1600&q=85",
-                RearImageUrl = "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1600&q=85",
-                SideImageUrl = "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1600&q=85",
-                InteriorImageUrl = "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1600&q=85",
+                FrontImageUrl = "https://images.unsplash.com/photo-1774066811800-448b846647a2?auto=format&fit=crop&w=1600&q=85",
+                RearImageUrl = "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=85",
+                SideImageUrl = "https://images.unsplash.com/photo-1774066811800-448b846647a2?auto=format&fit=crop&w=1600&q=85",
+                InteriorImageUrl = "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=85",
             },
             new Car
             {
@@ -82,9 +82,9 @@ public static class PremiumRentSeed
                 Drivetrain = "Quattro (4x4)",
                 Acceleration0To100 = "3.4 sn",
                 FrontImageUrl = "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1600&q=85",
-                RearImageUrl = "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=85",
-                SideImageUrl = "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1600&q=85",
-                InteriorImageUrl = "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1600&q=85",
+                RearImageUrl = "https://images.unsplash.com/photo-1744303865268-6be3c374f27a?auto=format&fit=crop&w=1600&q=85",
+                SideImageUrl = "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1600&q=85",
+                InteriorImageUrl = "https://images.unsplash.com/photo-1744303865268-6be3c374f27a?auto=format&fit=crop&w=1600&q=85",
             });
 
         await db.SaveChangesAsync();

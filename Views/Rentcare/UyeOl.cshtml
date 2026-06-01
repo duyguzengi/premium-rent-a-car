@@ -1,0 +1,141 @@
+@model MvcMimarisi.Models.Member
+@{
+    ViewData["Title"] = "Üye Ol";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Rentcare'e Üye Ol</h1>
+    <p>Hemen üye olun, ayrıcalıklı fırsatlardan yararlanın!</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-form-card">
+        <form asp-action="UyeOl" asp-controller="Rentcare" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="rc-alert-error"></div>
+
+            <!-- Profil Fotoğrafı -->
+            <div class="rc-profile-photo-section">
+                <div class="rc-photo-preview" id="photoPreview">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="rc-photo-controls">
+                    <h3>Profil Fotoğrafı</h3>
+                    <p>Profil fotoğrafınızı yükleyin veya URL girin</p>
+                    <div class="rc-form-group">
+                        <label asp-for="ProfilePhotoUrl" class="rc-form-label"></label>
+                        <input asp-for="ProfilePhotoUrl" class="rc-form-input" placeholder="https://ornek.com/foto.jpg" id="photoUrlInput" />
+                        <span asp-validation-for="ProfilePhotoUrl" class="rc-field-error"></span>
+                    </div>
+                    <button type="button" class="rc-btn-outline" onclick="previewPhoto()">
+                        <i class="fas fa-eye"></i> Önizle
+                    </button>
+                </div>
+            </div>
+
+            <hr class="rc-divider" />
+
+            <!-- Kişisel Bilgiler -->
+            <h2 class="rc-section-title"><i class="fas fa-user-circle"></i> Kişisel Bilgiler</h2>
+            <div class="rc-form-row">
+                <div class="rc-form-group">
+                    <label asp-for="FirstName" class="rc-form-label"></label>
+                    <input asp-for="FirstName" class="rc-form-input" placeholder="Adınız" />
+                    <span asp-validation-for="FirstName" class="rc-field-error"></span>
+                </div>
+                <div class="rc-form-group">
+                    <label asp-for="LastName" class="rc-form-label"></label>
+                    <input asp-for="LastName" class="rc-form-input" placeholder="Soyadınız" />
+                    <span asp-validation-for="LastName" class="rc-field-error"></span>
+                </div>
+            </div>
+
+            <div class="rc-form-row">
+                <div class="rc-form-group">
+                    <label asp-for="TcKimlikNo" class="rc-form-label"></label>
+                    <input asp-for="TcKimlikNo" class="rc-form-input" placeholder="11 haneli TC No" />
+                    <span asp-validation-for="TcKimlikNo" class="rc-field-error"></span>
+                </div>
+                <div class="rc-form-group">
+                    <label asp-for="BirthDate" class="rc-form-label"></label>
+                    <input asp-for="BirthDate" class="rc-form-input" type="date" />
+                    <span asp-validation-for="BirthDate" class="rc-field-error"></span>
+                </div>
+            </div>
+
+            <!-- İletişim Bilgileri -->
+            <h2 class="rc-section-title"><i class="fas fa-envelope"></i> İletişim Bilgileri</h2>
+            <div class="rc-form-row">
+                <div class="rc-form-group">
+                    <label asp-for="Email" class="rc-form-label"></label>
+                    <input asp-for="Email" class="rc-form-input" type="email" placeholder="ornek@email.com" />
+                    <span asp-validation-for="Email" class="rc-field-error"></span>
+                </div>
+                <div class="rc-form-group">
+                    <label asp-for="Phone" class="rc-form-label"></label>
+                    <input asp-for="Phone" class="rc-form-input" placeholder="0555 123 4567" />
+                    <span asp-validation-for="Phone" class="rc-field-error"></span>
+                </div>
+            </div>
+
+            <div class="rc-form-group">
+                <label asp-for="Address" class="rc-form-label"></label>
+                <textarea asp-for="Address" class="rc-form-input" rows="2" placeholder="Adresiniz"></textarea>
+                <span asp-validation-for="Address" class="rc-field-error"></span>
+            </div>
+
+            <!-- Ehliyet & Üyelik -->
+            <h2 class="rc-section-title"><i class="fas fa-id-card"></i> Ehliyet & Üyelik</h2>
+            <div class="rc-form-row">
+                <div class="rc-form-group">
+                    <label asp-for="LicenseNumber" class="rc-form-label"></label>
+                    <input asp-for="LicenseNumber" class="rc-form-input" placeholder="Ehliyet numaranız" />
+                    <span asp-validation-for="LicenseNumber" class="rc-field-error"></span>
+                </div>
+                <div class="rc-form-group">
+                    <label asp-for="MembershipType" class="rc-form-label"></label>
+                    <select asp-for="MembershipType" class="rc-form-input">
+                        <option value="Bireysel">Bireysel</option>
+                        <option value="Kurumsal">Kurumsal</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Şifre -->
+            <h2 class="rc-section-title"><i class="fas fa-lock"></i> Şifre</h2>
+            <div class="rc-form-row">
+                <div class="rc-form-group">
+                    <label asp-for="Password" class="rc-form-label"></label>
+                    <input asp-for="Password" class="rc-form-input" type="password" placeholder="En az 6 karakter" />
+                    <span asp-validation-for="Password" class="rc-field-error"></span>
+                </div>
+                <div class="rc-form-group">
+                    <label asp-for="ConfirmPassword" class="rc-form-label"></label>
+                    <input asp-for="ConfirmPassword" class="rc-form-input" type="password" placeholder="Şifrenizi tekrar girin" />
+                    <span asp-validation-for="ConfirmPassword" class="rc-field-error"></span>
+                </div>
+            </div>
+
+            <div class="rc-form-actions">
+                <button type="submit" class="rc-btn-primary"><i class="fas fa-user-plus"></i> ÜYE OL</button>
+                <a asp-action="Index" asp-controller="Rentcare" class="rc-btn-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewPhoto() {
+            var url = document.getElementById('photoUrlInput').value;
+            var preview = document.getElementById('photoPreview');
+            if (url) {
+                preview.innerHTML = '<img src="' + url + '" alt="Profil" />';
+            }
+        }
+        document.getElementById('photoUrlInput')?.addEventListener('input', function() {
+            if (this.value) previewPhoto();
+        });
+    </script>
+}

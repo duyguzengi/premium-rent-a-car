@@ -1,0 +1,119 @@
+@{
+    ViewData["Title"] = "İstanbul Araç Kiralama";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+@if (TempData["Toast"] is string toast)
+{
+    <div class="rc-toast">
+        <i class="fas fa-check-circle"></i> @toast
+    </div>
+}
+
+<!-- ===== BANNER ===== -->
+<div class="rc-banner">
+    <h1>İstanbul Araç Kiralama</h1>
+</div>
+
+<!-- ===== FLOATING SEARCH FORM ===== -->
+<div class="rc-search-wrapper">
+    <div class="rc-search-box">
+        <div class="rc-search-section location-section">
+            <span class="rc-search-label">TESLİMAT KONUMU</span>
+            <div class="rc-input-group">
+                <span class="input-icon"><i class="fas fa-search"></i></span>
+                <input type="text" placeholder="Konum Seçiniz" id="locationInput" />
+                <span class="input-icon input-icon-right"><i class="fas fa-map-marker-alt"></i></span>
+            </div>
+            <label class="rc-checkbox-row">
+                <input type="checkbox" />
+                Farklı bir noktaya teslim etmek istiyorum.
+            </label>
+        </div>
+        <div class="rc-search-section">
+            <span class="rc-search-label">Alış Tarihi</span>
+            <div class="rc-input-group">
+                <input type="date" id="startDate" />
+            </div>
+            <div class="rc-time-select">
+                <select id="startTime">
+                    @for (int h = 8; h <= 20; h++)
+                    {
+                        <option value="@h:00">@h.ToString("D2"):00</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="rc-date-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="rc-search-section">
+            <span class="rc-search-label">İade Tarihi</span>
+            <div class="rc-input-group">
+                <input type="date" id="endDate" />
+            </div>
+            <div class="rc-time-select">
+                <select id="endTime">
+                    @for (int h = 8; h <= 20; h++)
+                    {
+                        <option value="@h:00">@h.ToString("D2"):00</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="rc-search-section action-section">
+            <a href="@Url.Action("Araclar", "Rentcare")" class="rc-rent-btn" id="rentBtn">ARAÇLARI GÖR &rsaquo;</a>
+            <span class="rc-discount-link">RENTCARE İNDİRİM NUMARASI &rsaquo;</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MAP SECTION (Leaflet Interactive) ===== -->
+<div class="rc-map-section">
+    <div id="leafletMap" style="width:100%; height:460px; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.12);"></div>
+</div>
+
+@section Scripts {
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Date defaults
+        var today = new Date();
+        var end = new Date(today);
+        end.setDate(end.getDate() + 2);
+        document.getElementById('startDate').valueAsDate = today;
+        document.getElementById('endDate').valueAsDate = end;
+
+        // Leaflet Map
+        var map = L.map('leafletMap').setView([41.015, 29.00], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18,
+        }).addTo(map);
+
+        var offices = [
+            { lat: 40.976, lng: 28.820, name: 'Atatürk Havalimanı', num: 1 },
+            { lat: 41.005, lng: 28.872, name: 'Bakırköy', num: 2 },
+            { lat: 40.980, lng: 28.721, name: 'Avcılar', num: 3 },
+            { lat: 41.060, lng: 28.987, name: 'Şişli', num: 4 },
+            { lat: 40.990, lng: 29.025, name: 'Kadıköy', num: 5 },
+            { lat: 41.043, lng: 29.006, name: 'Beşiktaş', num: 6 },
+            { lat: 41.020, lng: 29.120, name: 'Ümraniye', num: 7 },
+            { lat: 40.878, lng: 29.233, name: 'Pendik', num: 8 },
+            { lat: 40.905, lng: 29.309, name: 'Sabiha Gökçen Havalimanı', num: 9 },
+            { lat: 40.845, lng: 29.300, name: 'Tuzla', num: 10 }
+        ];
+
+        offices.forEach(function(o) {
+            var icon = L.divIcon({
+                className: 'rc-leaflet-marker',
+                html: '<div class="rc-marker-num">' + o.num + '</div>',
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
+            });
+            L.marker([o.lat, o.lng], { icon: icon })
+                .addTo(map)
+                .bindPopup('<strong>RENTCARE Ofis #' + o.num + '</strong><br/>' + o.name);
+        });
+    });
+</script>
+}

@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Bireysel Üye Girişi";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Bireysel Üye Girişi</h1>
+    <p>Hesabınıza giriş yaparak araç kiralama işlemlerinizi yönetin.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-form-card rc-form-card-narrow">
+        <div class="rc-login-icon">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <h2 class="rc-section-title text-center">Bireysel Giriş</h2>
+
+        <form asp-action="BireyselGiris" asp-controller="Rentcare" method="post">
+            <div class="rc-form-group">
+                <label class="rc-form-label">E-posta</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" class="rc-form-input" placeholder="ornek@email.com" required />
+                </div>
+            </div>
+            <div class="rc-form-group">
+                <label class="rc-form-label">Şifre</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" class="rc-form-input" placeholder="Şifreniz" required />
+                </div>
+            </div>
+            <div class="rc-checkbox-row" style="margin-bottom:16px;">
+                <input type="checkbox" id="remember" />
+                <label for="remember">Beni hatırla</label>
+                <a asp-action="BireyselGiris" asp-controller="Rentcare" class="ms-auto" style="font-size:0.82rem;">Şifremi unuttum</a>
+            </div>
+            <button type="submit" class="rc-btn-primary w-100">
+                <i class="fas fa-sign-in-alt"></i> GİRİŞ YAP
+            </button>
+        </form>
+
+        <div class="rc-login-footer">
+            <p>Henüz üye değil misiniz?</p>
+            <a asp-action="UyeOl" asp-controller="Rentcare" class="rc-btn-outline w-100">
+                <i class="fas fa-user-plus"></i> Hemen Üye Ol
+            </a>
+        </div>
+    </div>
+</div>

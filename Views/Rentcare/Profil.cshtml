@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "Kullanıcı Profili";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+
+    var userName = TempData["LoggedInUser"] as string ?? "kullanici@rentcare.com";
+    var userType = TempData["LoggedInType"] as string ?? "Bireysel";
+}
+
+@if (TempData["Toast"] is string toast)
+{
+    <div class="rc-toast">
+        <i class="fas fa-check-circle"></i> @toast
+    </div>
+}
+
+<div class="rc-page-banner">
+    <h1>Kullanıcı Profili</h1>
+    <p>Hesap bilgilerinizi görüntüleyin ve yönetin.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-profile-page">
+        <!-- Profil Fotoğrafı Bölümü -->
+        <div class="rc-profile-header">
+            <div class="rc-profile-avatar" id="profileAvatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="rc-profile-header-info">
+                <h2 id="profileName">RENTCARE Üyesi</h2>
+                <span class="rc-profile-badge">@userType Üye</span>
+                <p class="rc-profile-email"><i class="fas fa-envelope"></i> @userName</p>
+            </div>
+        </div>
+
+        <div class="rc-profile-grid">
+            <!-- Sol Kolon: Profil Fotoğrafı Yükleme -->
+            <div class="rc-profile-photo-card">
+                <div class="rc-form-card">
+                    <h3 class="rc-section-title"><i class="fas fa-camera"></i> Profil Fotoğrafı</h3>
+                    <div class="rc-photo-upload-area" id="photoUploadArea">
+                        <div class="rc-photo-preview-large" id="photoPreviewLarge">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Fotoğraf yüklemek için tıklayın</p>
+                        </div>
+                        <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
+                    </div>
+                    <div class="rc-photo-url-section">
+                        <label class="rc-form-label">veya URL ile ekleyin</label>
+                        <div class="rc-input-group">
+                            <input type="url" id="profilePhotoUrl" class="rc-form-input" placeholder="https://ornek.com/foto.jpg" />
+                        </div>
+                        <button type="button" class="rc-btn-primary rc-btn-sm" style="margin-top:10px;" onclick="applyPhotoUrl()">
+                            <i class="fas fa-check"></i> Uygula
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Kolon: Kullanıcı Bilgileri -->
+            <div class="rc-profile-info-card">
+                <div class="rc-form-card">
+                    <h3 class="rc-section-title"><i class="fas fa-user-circle"></i> Kişisel Bilgiler</h3>
+                    <form id="profileForm">
+                        <div class="rc-form-row">
+                            <div class="rc-form-group">
+                                <label class="rc-form-label">Ad</label>
+                                <input type="text" class="rc-form-input" id="firstName" placeholder="Adınız" />
+                            </div>
+                            <div class="rc-form-group">
+                                <label class="rc-form-label">Soyad</label>
+                                <input type="text" class="rc-form-input" id="lastName" placeholder="Soyadınız" />
+                            </div>
+                        </div>
+                        <div class="rc-form-group">
+                            <label class="rc-form-label">E-posta</label>
+                            <input type="email" class="rc-form-input" value="@userName" readonly style="background:#e9ecef;" />
+                        </div>
+                        <div class="rc-form-row">
+                            <div class="rc-form-group">
+                                <label class="rc-form-label">Telefon</label>
+                                <input type="tel" class="rc-form-input" id="phone" placeholder="0555 123 4567" />
+                            </div>
+                            <div class="rc-form-group">
+                                <label class="rc-form-label">Doğum Tarihi</label>
+                                <input type="date" class="rc-form-input" id="birthDate" />
+                            </div>
+                        </div>
+                        <div class="rc-form-group">
+                            <label class="rc-form-label">TC Kimlik No</label>
+                            <input type="text" class="rc-form-input" id="tcNo" placeholder="11 haneli TC No" maxlength="11" />
+                        </div>
+                        <div class="rc-form-group">
+                            <label class="rc-form-label">Adres</label>
+                            <textarea class="rc-form-input" id="address" rows="2" placeholder="Adresiniz"></textarea>
+                        </div>
+
+                        <hr class="rc-divider" />
+
+                        <h3 class="rc-section-title"><i class="fas fa-id-card"></i> Ehliyet Bilgileri</h3>
+                        <div class="rc-form-row">
+                            <div class="rc-form-group">
+                                <label class="rc-form-label">Ehliyet No</label>
+                                <input type="text" class="rc-form-input" id="licenseNo" placeholder="Ehliyet numaranız" />
+                            </div>
+                            <div class="rc-form-group">
+                                <label class="rc-form-label">Üyelik Tipi</label>
+                                <input type="text" class="rc-form-input" value="@userType" readonly style="background:#e9ecef;" />
+                            </div>
+                        </div>
+
+                        <div class="rc-form-actions">
+                            <button type="button" class="rc-btn-primary" onclick="saveProfile()">
+                                <i class="fas fa-save"></i> Bilgileri Kaydet
+                            </button>
+                            <a asp-action="Index" asp-controller="Rentcare" class="rc-btn-secondary">
+                                <i class="fas fa-home"></i> Ana Sayfa
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kiralama Geçmişi -->
+        <div class="rc-form-card" style="margin-top:24px;">
+            <h3 class="rc-section-title"><i class="fas fa-history"></i> Son Kiralama İşlemleri</h3>
+            <div class="rc-rental-history">
+                <div class="rc-history-empty">
+                    <i class="fas fa-car"></i>
+                    <p>Henüz kiralama işleminiz bulunmamaktadır.</p>
+                    <a asp-action="Araclar" asp-controller="Rentcare" class="rc-btn-outline rc-btn-sm">
+                        <i class="fas fa-search"></i> Araçları İncele
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    var photoUploadArea = document.getElementById('photoUploadArea');
+    var photoFileInput = document.getElementById('photoFileInput');
+
+    photoUploadArea.addEventListener('click', function() {
+        photoFileInput.click();
+    });
+
+    photoFileInput.addEventListener('change', function(e) {
+        var file = e.target.files[0];
+        if (file) {
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                setProfilePhoto(ev.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function applyPhotoUrl() {
+        var url = document.getElementById('profilePhotoUrl').value;
+        if (url) {
+            setProfilePhoto(url);
+        }
+    }
+
+    function setProfilePhoto(src) {
+        var preview = document.getElementById('photoPreviewLarge');
+        preview.innerHTML = '<img src="' + src + '" alt="Profil" />';
+
+        var avatar = document.getElementById('profileAvatar');
+        avatar.innerHTML = '<img src="' + src + '" alt="Profil" />';
+    }
+
+    function saveProfile() {
+        var firstName = document.getElementById('firstName').value;
+        var lastName = document.getElementById('lastName').value;
+        if (firstName && lastName) {
+            document.getElementById('profileName').textContent = firstName + ' ' + lastName;
+        }
+        var toast = document.createElement('div');
+        toast.className = 'rc-toast';
+        toast.innerHTML = '<i class="fas fa-check-circle"></i> Profil bilgileriniz kaydedildi!';
+        document.querySelector('.rc-page-banner').insertAdjacentElement('afterend', toast);
+        setTimeout(function() { toast.remove(); }, 3000);
+    }
+</script>
+}

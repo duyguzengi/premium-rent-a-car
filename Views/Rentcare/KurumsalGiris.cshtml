@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Kurumsal Üye Girişi";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Kurumsal Üye Girişi</h1>
+    <p>Kurumsal hesabınızla giriş yaparak filo yönetiminizi gerçekleştirin.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-form-card rc-form-card-narrow">
+        <div class="rc-login-icon">
+            <i class="fas fa-building"></i>
+        </div>
+        <h2 class="rc-section-title text-center">Kurumsal Giriş</h2>
+
+        <form asp-action="KurumsalGiris" asp-controller="Rentcare" method="post">
+            <div class="rc-form-group">
+                <label class="rc-form-label">Firma E-posta</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-building"></i>
+                    <input type="email" name="email" class="rc-form-input" placeholder="firma@sirket.com" required />
+                </div>
+            </div>
+            <div class="rc-form-group">
+                <label class="rc-form-label">Şifre</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" class="rc-form-input" placeholder="Şifreniz" required />
+                </div>
+            </div>
+            <div class="rc-form-group">
+                <label class="rc-form-label">Müşteri Numarası</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-hashtag"></i>
+                    <input type="text" name="customerNumber" class="rc-form-input" placeholder="Kurumsal müşteri numaranız" />
+                </div>
+            </div>
+            <button type="submit" class="rc-btn-primary w-100">
+                <i class="fas fa-sign-in-alt"></i> GİRİŞ YAP
+            </button>
+        </form>
+
+        <div class="rc-login-footer">
+            <p>Kurumsal hesabınız yok mu?</p>
+            <a asp-action="UyeOl" asp-controller="Rentcare" class="rc-btn-outline w-100">
+                <i class="fas fa-handshake"></i> Kurumsal Başvuru
+            </a>
+        </div>
+    </div>
+</div>

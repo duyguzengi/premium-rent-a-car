@@ -1,0 +1,83 @@
+@{
+    ViewData["Title"] = "Ofisler";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Ofislerimiz</h1>
+    <p>İstanbul genelinde 10 noktada hizmetinizdeyiz.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-offices-grid">
+        @{
+            var offices = new[] {
+                new { No = "1", Name = "Atatürk Havalimanı", Address = "Yeşilköy, Bakırköy", Phone = "0212 465 00 00", Hours = "7/24" },
+                new { No = "2", Name = "Bakırköy Merkez", Address = "İstanbul Caddesi No:42, Bakırköy", Phone = "0212 543 00 00", Hours = "08:00 - 20:00" },
+                new { No = "3", Name = "Avcılar", Address = "E-5 Yanyol, Avcılar", Phone = "0212 509 00 00", Hours = "08:00 - 20:00" },
+                new { No = "4", Name = "Şişli Merkez", Address = "Halaskargazi Caddesi No:88, Şişli", Phone = "0212 234 00 00", Hours = "08:00 - 21:00" },
+                new { No = "5", Name = "Kadıköy", Address = "Bağdat Caddesi No:120, Kadıköy", Phone = "0216 345 00 00", Hours = "08:00 - 20:00" },
+                new { No = "6", Name = "Beşiktaş", Address = "Barbaros Bulvarı No:66, Beşiktaş", Phone = "0212 259 00 00", Hours = "08:00 - 20:00" },
+                new { No = "7", Name = "Ümraniye", Address = "Alemdağ Caddesi No:200, Ümraniye", Phone = "0216 461 00 00", Hours = "08:00 - 19:00" },
+                new { No = "8", Name = "Pendik", Address = "Ankara Caddesi No:55, Pendik", Phone = "0216 390 00 00", Hours = "08:00 - 19:00" },
+                new { No = "9", Name = "Sabiha Gökçen Havalimanı", Address = "Kurtköy, Pendik", Phone = "0216 588 00 00", Hours = "7/24" },
+                new { No = "10", Name = "Tuzla", Address = "Evliya Çelebi Mh., Tuzla", Phone = "0216 395 00 00", Hours = "09:00 - 18:00" }
+            };
+        }
+
+        @foreach (var office in offices)
+        {
+            <div class="rc-office-card">
+                <div class="rc-office-number">@office.No</div>
+                <div class="rc-office-info">
+                    <h3>@office.Name</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> @office.Address</p>
+                    <p><i class="fas fa-phone"></i> @office.Phone</p>
+                    <p><i class="fas fa-clock"></i> @office.Hours</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Interactive Leaflet Map -->
+    <div id="officesMap" style="width:100%; height:460px; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.12); margin-top:30px;"></div>
+</div>
+
+@section Scripts {
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var map = L.map('officesMap').setView([41.015, 29.00], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18,
+        }).addTo(map);
+
+        var offices = [
+            { lat: 40.976, lng: 28.820, name: 'Atatürk Havalimanı', num: 1 },
+            { lat: 41.005, lng: 28.872, name: 'Bakırköy Merkez', num: 2 },
+            { lat: 40.980, lng: 28.721, name: 'Avcılar', num: 3 },
+            { lat: 41.060, lng: 28.987, name: 'Şişli Merkez', num: 4 },
+            { lat: 40.990, lng: 29.025, name: 'Kadıköy', num: 5 },
+            { lat: 41.043, lng: 29.006, name: 'Beşiktaş', num: 6 },
+            { lat: 41.020, lng: 29.120, name: 'Ümraniye', num: 7 },
+            { lat: 40.878, lng: 29.233, name: 'Pendik', num: 8 },
+            { lat: 40.905, lng: 29.309, name: 'Sabiha Gökçen Havalimanı', num: 9 },
+            { lat: 40.845, lng: 29.300, name: 'Tuzla', num: 10 }
+        ];
+
+        offices.forEach(function(o) {
+            var icon = L.divIcon({
+                className: 'rc-leaflet-marker',
+                html: '<div class="rc-marker-num">' + o.num + '</div>',
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
+            });
+            L.marker([o.lat, o.lng], { icon: icon })
+                .addTo(map)
+                .bindPopup('<strong>RENTCARE Ofis #' + o.num + '</strong><br/>' + o.name);
+        });
+    });
+</script>
+}

@@ -1,0 +1,60 @@
+@model IEnumerable<MvcMimarisi.Models.Car>
+@{
+    ViewData["Title"] = "Araçlar";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Araç Filomuz</h1>
+    <p>Premium segment araçlarımız arasından size en uygun olanı seçin.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-car-grid">
+        @foreach (var car in Model)
+        {
+            <div class="rc-car-card">
+                <div class="rc-car-image">
+                    <img src="@car.FrontImageUrl" alt="@car.Brand?.Name @car.Model" />
+                    @if (car.IsAvailable)
+                    {
+                        <span class="rc-badge rc-badge-available">MÜSAİT</span>
+                    }
+                    else
+                    {
+                        <span class="rc-badge rc-badge-rented">KİRADA</span>
+                    }
+                </div>
+                <div class="rc-car-info">
+                    <div class="rc-car-brand">@car.Brand?.Name</div>
+                    <h3 class="rc-car-model">@car.Model</h3>
+                    <div class="rc-car-meta">@car.Year &middot; @car.PlateNumber</div>
+
+                    <div class="rc-car-specs">
+                        <span><i class="fas fa-horse-head"></i> @car.HorsePower HP</span>
+                        <span><i class="fas fa-cog"></i> @car.TransmissionType</span>
+                        <span><i class="fas fa-gas-pump"></i> @car.FuelType</span>
+                        <span><i class="fas fa-tachometer-alt"></i> @car.Acceleration0To100</span>
+                    </div>
+
+                    <div class="rc-car-price">
+                        <span class="rc-price-amount">@car.DailyPrice.ToString("N0") TL</span>
+                        <span class="rc-price-unit">/ gün</span>
+                    </div>
+
+                    <div class="rc-car-actions">
+                        <a asp-action="AracDetay" asp-route-id="@car.Id" class="rc-btn-primary rc-btn-sm">
+                            <i class="fas fa-eye"></i> Detay
+                        </a>
+                        @if (car.IsAvailable)
+                        {
+                            <a asp-action="Rezervasyon" class="rc-btn-outline rc-btn-sm">
+                                <i class="fas fa-calendar-check"></i> Kirala
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

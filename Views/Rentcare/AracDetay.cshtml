@@ -1,0 +1,98 @@
+@model MvcMimarisi.Models.Car
+@{
+    ViewData["Title"] = $"{Model.Brand?.Name} {Model.Model}";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>@Model.Brand?.Name @Model.Model</h1>
+    <p>@Model.Year &middot; @Model.PlateNumber</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-detail-card">
+        <!-- Image Gallery -->
+        <div class="rc-gallery">
+            <div class="rc-gallery-main">
+                <img src="@Model.FrontImageUrl" alt="Ön Görsel" id="mainImage" />
+            </div>
+            <div class="rc-gallery-thumbs">
+                <img src="@Model.FrontImageUrl" alt="Ön" onclick="document.getElementById('mainImage').src=this.src" class="active" />
+                <img src="@Model.RearImageUrl" alt="Arka" onclick="document.getElementById('mainImage').src=this.src" />
+                <img src="@Model.SideImageUrl" alt="Yan" onclick="document.getElementById('mainImage').src=this.src" />
+                <img src="@Model.InteriorImageUrl" alt="İç" onclick="document.getElementById('mainImage').src=this.src" />
+            </div>
+        </div>
+
+        <!-- Specs -->
+        <div class="rc-detail-specs">
+            <h2>Araç Özellikleri</h2>
+
+            <div class="rc-spec-grid">
+                <div class="rc-spec-item">
+                    <i class="fas fa-copyright"></i>
+                    <span class="rc-spec-label">Marka</span>
+                    <span class="rc-spec-value">@Model.Brand?.Name</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-car"></i>
+                    <span class="rc-spec-label">Model</span>
+                    <span class="rc-spec-value">@Model.Model</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-calendar"></i>
+                    <span class="rc-spec-label">Yıl</span>
+                    <span class="rc-spec-value">@Model.Year</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-horse-head"></i>
+                    <span class="rc-spec-label">Motor Gücü</span>
+                    <span class="rc-spec-value">@Model.HorsePower HP</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-cog"></i>
+                    <span class="rc-spec-label">Motor Hacmi</span>
+                    <span class="rc-spec-value">@Model.EngineCapacity</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span class="rc-spec-label">Şanzıman</span>
+                    <span class="rc-spec-value">@Model.TransmissionType</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-gas-pump"></i>
+                    <span class="rc-spec-label">Yakıt</span>
+                    <span class="rc-spec-value">@Model.FuelType</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-road"></i>
+                    <span class="rc-spec-label">Çekiş</span>
+                    <span class="rc-spec-value">@Model.Drivetrain</span>
+                </div>
+                <div class="rc-spec-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="rc-spec-label">0-100 km/h</span>
+                    <span class="rc-spec-value">@Model.Acceleration0To100</span>
+                </div>
+            </div>
+
+            <div class="rc-detail-price-box">
+                <div class="rc-detail-price">@Model.DailyPrice.ToString("N0") TL <small>/ gün</small></div>
+                @if (Model.IsAvailable)
+                {
+                    <a asp-action="Rezervasyon" class="rc-btn-primary">
+                        <i class="fas fa-calendar-check"></i> HEMEN KİRALA
+                    </a>
+                }
+                else
+                {
+                    <span class="rc-badge rc-badge-rented" style="font-size:1rem; padding:10px 24px;">ŞU AN KİRADA</span>
+                }
+            </div>
+
+            <a asp-action="Araclar" class="rc-btn-secondary mt-3">
+                <i class="fas fa-arrow-left"></i> Tüm Araçlar
+            </a>
+        </div>
+    </div>
+</div>

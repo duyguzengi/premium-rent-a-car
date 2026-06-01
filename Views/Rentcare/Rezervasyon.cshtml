@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Rezervasyon Yönetimi";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Rezervasyon Yönetimi</h1>
+    <p>Mevcut rezervasyonunuzu sorgulayın veya yeni rezervasyon oluşturun.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-reserv-grid">
+        <!-- Rezervasyon Sorgulama -->
+        <div class="rc-form-card">
+            <h2 class="rc-section-title"><i class="fas fa-search"></i> Rezervasyon Sorgula</h2>
+            <form>
+                <div class="rc-form-group">
+                    <label class="rc-form-label">Rezervasyon Numarası</label>
+                    <div class="rc-input-icon-wrapper">
+                        <i class="fas fa-hashtag"></i>
+                        <input type="text" class="rc-form-input" placeholder="RNT-000000" />
+                    </div>
+                </div>
+                <div class="rc-form-group">
+                    <label class="rc-form-label">E-posta veya TC Kimlik No</label>
+                    <div class="rc-input-icon-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" class="rc-form-input" placeholder="ornek@email.com veya TC No" />
+                    </div>
+                </div>
+                <button type="submit" class="rc-btn-primary w-100">
+                    <i class="fas fa-search"></i> SORGULA
+                </button>
+            </form>
+        </div>
+
+        <!-- Hızlı Kiralama -->
+        <div class="rc-form-card">
+            <h2 class="rc-section-title"><i class="fas fa-bolt"></i> Hızlı Kiralama</h2>
+            <form>
+                <div class="rc-form-group">
+                    <label class="rc-form-label">Alış Ofisi</label>
+                    <select class="rc-form-input">
+                        <option value="">Ofis seçiniz...</option>
+                        <option>Atatürk Havalimanı</option>
+                        <option>Sabiha Gökçen Havalimanı</option>
+                        <option>Şişli Merkez</option>
+                        <option>Kadıköy</option>
+                        <option>Bakırköy Merkez</option>
+                        <option>Beşiktaş</option>
+                        <option>Ümraniye</option>
+                        <option>Pendik</option>
+                        <option>Avcılar</option>
+                        <option>Tuzla</option>
+                    </select>
+                </div>
+                <div class="rc-form-row">
+                    <div class="rc-form-group">
+                        <label class="rc-form-label">Alış Tarihi</label>
+                        <input type="date" class="rc-form-input" />
+                    </div>
+                    <div class="rc-form-group">
+                        <label class="rc-form-label">İade Tarihi</label>
+                        <input type="date" class="rc-form-input" />
+                    </div>
+                </div>
+                <a asp-action="Araclar" class="rc-btn-primary w-100 text-center d-block">
+                    <i class="fas fa-car"></i> ARAÇLARI GÖR
+                </a>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kiralama Adımları -->
+    <div class="rc-steps">
+        <h2 class="rc-section-title text-center"><i class="fas fa-list-ol"></i> Nasıl Kiralanır?</h2>
+        <div class="rc-steps-grid">
+            <div class="rc-step">
+                <div class="rc-step-number">1</div>
+                <h4>Araç Seçin</h4>
+                <p>Filomuzdan ihtiyacınıza uygun aracı seçin.</p>
+            </div>
+            <div class="rc-step-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="rc-step">
+                <div class="rc-step-number">2</div>
+                <h4>Tarih Belirleyin</h4>
+                <p>Alış ve iade tarih/saatlerinizi seçin.</p>
+            </div>
+            <div class="rc-step-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="rc-step">
+                <div class="rc-step-number">3</div>
+                <h4>Bilgilerinizi Girin</h4>
+                <p>Kişisel ve ehliyet bilgilerinizi doldurun.</p>
+            </div>
+            <div class="rc-step-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="rc-step">
+                <div class="rc-step-number">4</div>
+                <h4>Aracınızı Alın</h4>
+                <p>Seçtiğiniz ofisten aracınızı teslim alın.</p>
+            </div>
+        </div>
+    </div>
+</div>
