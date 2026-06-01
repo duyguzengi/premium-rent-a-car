@@ -66,40 +66,54 @@
     </div>
 </div>
 
-<!-- ===== MAP SECTION ===== -->
+<!-- ===== MAP SECTION (Leaflet Interactive) ===== -->
 <div class="rc-map-section">
-    <div class="rc-map-container">
-        <iframe
-            src="https://www.openstreetmap.org/export/embed.html?bbox=28.6%2C40.85%2C29.35%2C41.25&layer=mapnik"
-            loading="lazy"
-            title="İstanbul Haritası">
-        </iframe>
-        <div class="rc-map-overlay">
-            <div class="rc-marker" style="top:28%; left:18%;" title="Atatürk Havalimanı">1</div>
-            <div class="rc-marker" style="top:22%; left:32%;" title="Bakırköy">2</div>
-            <div class="rc-marker" style="top:38%; left:26%;" title="Avcılar">3</div>
-            <div class="rc-marker" style="top:18%; left:48%;" title="Şişli">4</div>
-            <div class="rc-marker" style="top:30%; left:55%;" title="Kadıköy">5</div>
-            <div class="rc-marker" style="top:15%; left:62%;" title="Beşiktaş">6</div>
-            <div class="rc-marker" style="top:42%; left:68%;" title="Ümraniye">7</div>
-            <div class="rc-marker" style="top:55%; left:45%;" title="Pendik">8</div>
-            <div class="rc-marker" style="top:25%; left:78%;" title="Sabiha Gökçen Havalimanı">9</div>
-            <div class="rc-marker" style="top:48%; left:82%;" title="Tuzla">10</div>
-        </div>
-        <button class="rc-map-refresh" title="Konumumu Bul">
-            <i class="fas fa-sync-alt"></i>
-        </button>
-    </div>
+    <div id="leafletMap" style="width:100%; height:460px; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.12);"></div>
 </div>
 
 @section Scripts {
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // Date defaults
         var today = new Date();
         var end = new Date(today);
         end.setDate(end.getDate() + 2);
         document.getElementById('startDate').valueAsDate = today;
         document.getElementById('endDate').valueAsDate = end;
+
+        // Leaflet Map
+        var map = L.map('leafletMap').setView([41.015, 29.00], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18,
+        }).addTo(map);
+
+        var offices = [
+            { lat: 40.976, lng: 28.820, name: 'Atatürk Havalimanı', num: 1 },
+            { lat: 41.005, lng: 28.872, name: 'Bakırköy', num: 2 },
+            { lat: 40.980, lng: 28.721, name: 'Avcılar', num: 3 },
+            { lat: 41.060, lng: 28.987, name: 'Şişli', num: 4 },
+            { lat: 40.990, lng: 29.025, name: 'Kadıköy', num: 5 },
+            { lat: 41.043, lng: 29.006, name: 'Beşiktaş', num: 6 },
+            { lat: 41.020, lng: 29.120, name: 'Ümraniye', num: 7 },
+            { lat: 40.878, lng: 29.233, name: 'Pendik', num: 8 },
+            { lat: 40.905, lng: 29.309, name: 'Sabiha Gökçen Havalimanı', num: 9 },
+            { lat: 40.845, lng: 29.300, name: 'Tuzla', num: 10 }
+        ];
+
+        offices.forEach(function(o) {
+            var icon = L.divIcon({
+                className: 'rc-leaflet-marker',
+                html: '<div class="rc-marker-num">' + o.num + '</div>',
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
+            });
+            L.marker([o.lat, o.lng], { icon: icon })
+                .addTo(map)
+                .bindPopup('<strong>RENTCARE Ofis #' + o.num + '</strong><br/>' + o.name);
+        });
     });
 </script>
 }

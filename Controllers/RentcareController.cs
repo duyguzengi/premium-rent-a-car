@@ -63,7 +63,32 @@ public class RentcareController : Controller
         return View();
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult KurumsalGiris(string email, string password, string? customerNumber)
+    {
+        TempData["Toast"] = $"Hosgeldiniz! Kurumsal giris basarili.";
+        TempData["LoggedInUser"] = email;
+        TempData["LoggedInType"] = "Kurumsal";
+        return RedirectToAction(nameof(Profil));
+    }
+
     public IActionResult BireyselGiris()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult BireyselGiris(string email, string password)
+    {
+        TempData["Toast"] = $"Hosgeldiniz! Bireysel giris basarili.";
+        TempData["LoggedInUser"] = email;
+        TempData["LoggedInType"] = "Bireysel";
+        return RedirectToAction(nameof(Profil));
+    }
+
+    public IActionResult Profil()
     {
         return View();
     }

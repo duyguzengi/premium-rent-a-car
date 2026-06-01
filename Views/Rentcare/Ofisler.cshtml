@@ -39,24 +39,45 @@
         }
     </div>
 
-    <!-- Map -->
-    <div class="rc-map-container" style="margin-top:30px;">
-        <iframe
-            src="https://www.openstreetmap.org/export/embed.html?bbox=28.6%2C40.85%2C29.35%2C41.25&layer=mapnik"
-            loading="lazy"
-            title="İstanbul Ofis Haritası">
-        </iframe>
-        <div class="rc-map-overlay">
-            <div class="rc-marker" style="top:28%; left:18%;">1</div>
-            <div class="rc-marker" style="top:22%; left:32%;">2</div>
-            <div class="rc-marker" style="top:38%; left:26%;">3</div>
-            <div class="rc-marker" style="top:18%; left:48%;">4</div>
-            <div class="rc-marker" style="top:30%; left:55%;">5</div>
-            <div class="rc-marker" style="top:15%; left:62%;">6</div>
-            <div class="rc-marker" style="top:42%; left:68%;">7</div>
-            <div class="rc-marker" style="top:55%; left:45%;">8</div>
-            <div class="rc-marker" style="top:25%; left:78%;">9</div>
-            <div class="rc-marker" style="top:48%; left:82%;">10</div>
-        </div>
-    </div>
+    <!-- Interactive Leaflet Map -->
+    <div id="officesMap" style="width:100%; height:460px; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.12); margin-top:30px;"></div>
 </div>
+
+@section Scripts {
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var map = L.map('officesMap').setView([41.015, 29.00], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18,
+        }).addTo(map);
+
+        var offices = [
+            { lat: 40.976, lng: 28.820, name: 'Atatürk Havalimanı', num: 1 },
+            { lat: 41.005, lng: 28.872, name: 'Bakırköy Merkez', num: 2 },
+            { lat: 40.980, lng: 28.721, name: 'Avcılar', num: 3 },
+            { lat: 41.060, lng: 28.987, name: 'Şişli Merkez', num: 4 },
+            { lat: 40.990, lng: 29.025, name: 'Kadıköy', num: 5 },
+            { lat: 41.043, lng: 29.006, name: 'Beşiktaş', num: 6 },
+            { lat: 41.020, lng: 29.120, name: 'Ümraniye', num: 7 },
+            { lat: 40.878, lng: 29.233, name: 'Pendik', num: 8 },
+            { lat: 40.905, lng: 29.309, name: 'Sabiha Gökçen Havalimanı', num: 9 },
+            { lat: 40.845, lng: 29.300, name: 'Tuzla', num: 10 }
+        ];
+
+        offices.forEach(function(o) {
+            var icon = L.divIcon({
+                className: 'rc-leaflet-marker',
+                html: '<div class="rc-marker-num">' + o.num + '</div>',
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
+            });
+            L.marker([o.lat, o.lng], { icon: icon })
+                .addTo(map)
+                .bindPopup('<strong>RENTCARE Ofis #' + o.num + '</strong><br/>' + o.name);
+        });
+    });
+</script>
+}

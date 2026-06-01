@@ -15,25 +15,25 @@
         </div>
         <h2 class="rc-section-title text-center">Bireysel Giriş</h2>
 
-        <form>
+        <form asp-action="BireyselGiris" asp-controller="Rentcare" method="post">
             <div class="rc-form-group">
                 <label class="rc-form-label">E-posta</label>
                 <div class="rc-input-icon-wrapper">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" class="rc-form-input" placeholder="ornek@email.com" />
+                    <input type="email" name="email" class="rc-form-input" placeholder="ornek@email.com" required />
                 </div>
             </div>
             <div class="rc-form-group">
                 <label class="rc-form-label">Şifre</label>
                 <div class="rc-input-icon-wrapper">
                     <i class="fas fa-lock"></i>
-                    <input type="password" class="rc-form-input" placeholder="Şifreniz" />
+                    <input type="password" name="password" class="rc-form-input" placeholder="Şifreniz" required />
                 </div>
             </div>
             <div class="rc-checkbox-row" style="margin-bottom:16px;">
                 <input type="checkbox" id="remember" />
                 <label for="remember">Beni hatırla</label>
-                <a href="#" class="ms-auto" style="font-size:0.82rem;">Şifremi unuttum</a>
+                <a asp-action="BireyselGiris" asp-controller="Rentcare" class="ms-auto" style="font-size:0.82rem;">Şifremi unuttum</a>
             </div>
             <button type="submit" class="rc-btn-primary w-100">
                 <i class="fas fa-sign-in-alt"></i> GİRİŞ YAP
