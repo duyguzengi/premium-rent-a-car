@@ -40,15 +40,51 @@ public class RentcareController : Controller
         return Convert.ToBase64String(bytes);
     }
 
+    private bool IsAdmin()
+    {
+        return HttpContext.Session.GetString("MemberType") == "Admin";
+    }
+
     // ─── Pages ───
     public IActionResult Index()
     {
         return View();
     }
 
-    public async Task<IActionResult> Araclar()
+    public async Task<IActionResult> Araclar(string? marka, string? yakit, string? siralama, string? arama)
     {
-        var cars = await _context.Cars.Include(c => c.Brand).OrderBy(c => c.Brand!.Name).ToListAsync();
+        var query = _context.Cars.Include(c => c.Brand).AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(marka))
+            query = query.Where(c => c.Brand != null && c.Brand.Name == marka);
+
+        if (!string.IsNullOrWhiteSpace(yakit))
+            query = query.Where(c => c.FuelType == yakit);
+
+        if (!string.IsNullOrWhiteSpace(arama))
+            query = query.Where(c =>
+                (c.Brand != null && c.Brand.Name.Contains(arama)) ||
+                c.Model.Contains(arama) ||
+                c.PlateNumber.Contains(arama));
+
+        query = siralama switch
+        {
+            "fiyat-artan" => query.OrderBy(c => c.DailyPrice),
+            "fiyat-azalan" => query.OrderByDescending(c => c.DailyPrice),
+            "yil" => query.OrderByDescending(c => c.Year),
+            "guc" => query.OrderByDescending(c => c.HorsePower),
+            _ => query.OrderBy(c => c.Brand!.Name)
+        };
+
+        var cars = await query.ToListAsync();
+        var brands = await _context.Brands.OrderBy(b => b.Name).ToListAsync();
+
+        ViewBag.Brands = brands;
+        ViewBag.SelectedMarka = marka;
+        ViewBag.SelectedYakit = yakit;
+        ViewBag.SelectedSiralama = siralama;
+        ViewBag.SearchQuery = arama;
+
         return View(cars);
     }
 
@@ -64,7 +100,46 @@ public class RentcareController : Controller
     public IActionResult Ofisler() => View();
     public IActionResult Hizmetler() => View();
     public IActionResult YurtDisi() => View();
+    public IActionResult Iletisim() => View();
+    public IActionResult Hakkimizda() => View();
+    public IActionResult SSS() => View();
+    public IActionResult GizlilikPolitikasi() => View();
+
+    // ─── Rezervasyon ───
     public IActionResult Rezervasyon() => View();
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RezervasyonSorgula(string sorguKodu, string kimlik)
+    {
+        if (string.IsNullOrWhiteSpace(sorguKodu) && string.IsNullOrWhiteSpace(kimlik))
+        {
+            TempData["RezervasyonHata"] = "Lutfen rezervasyon numarasi veya kimlik bilgisi giriniz.";
+            return RedirectToAction(nameof(Rezervasyon));
+        }
+
+        var query = _context.Rentals
+            .Include(r => r.Car).ThenInclude(c => c!.Brand)
+            .Include(r => r.Member)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(sorguKodu) && int.TryParse(sorguKodu.Replace("RNT-", ""), out int rentalId))
+            query = query.Where(r => r.Id == rentalId);
+        else if (!string.IsNullOrWhiteSpace(kimlik))
+            query = query.Where(r => r.CustomerTcNumber == kimlik ||
+                (r.Member != null && r.Member.Email == kimlik));
+
+        var results = await query.OrderByDescending(r => r.StartDate).ToListAsync();
+
+        if (!results.Any())
+        {
+            TempData["RezervasyonHata"] = "Belirtilen kriterlere uygun rezervasyon bulunamadi.";
+            return RedirectToAction(nameof(Rezervasyon));
+        }
+
+        ViewBag.SorguSonuclari = results;
+        return View(nameof(Rezervasyon));
+    }
 
     // ─── UyeOl (Register) ───
     public IActionResult UyeOl() => View(new Member());
@@ -127,6 +202,45 @@ public class RentcareController : Controller
         SetSession(member);
         TempData["Toast"] = $"Hosgeldiniz! Bireysel giris basarili.";
         return RedirectToAction(nameof(Profil));
+    }
+
+    // ─── Sifre Sifirla ───
+    public IActionResult SifreSifirla() => View();
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SifreSifirla(string email, string tcKimlikNo, string newPassword, string confirmNewPassword)
+    {
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(tcKimlikNo) ||
+            string.IsNullOrWhiteSpace(newPassword))
+        {
+            TempData["SifreHata"] = "Tum alanlari doldurunuz.";
+            return View();
+        }
+
+        if (newPassword != confirmNewPassword)
+        {
+            TempData["SifreHata"] = "Sifreler uyusmuyor.";
+            return View();
+        }
+
+        if (newPassword.Length < 6)
+        {
+            TempData["SifreHata"] = "Sifre en az 6 karakter olmalidir.";
+            return View();
+        }
+
+        var member = await _context.Members.FirstOrDefaultAsync(m => m.Email == email && m.TcKimlikNo == tcKimlikNo);
+        if (member is null)
+        {
+            TempData["SifreHata"] = "E-posta ve TC Kimlik No eslesmiyor.";
+            return View();
+        }
+
+        member.Password = HashPassword(newPassword);
+        await _context.SaveChangesAsync();
+        TempData["Toast"] = "Sifreniz basariyla guncellendi. Giris yapabilirsiniz.";
+        return RedirectToAction(nameof(BireyselGiris));
     }
 
     // ─── Cikis Yap ───
@@ -248,6 +362,12 @@ public class RentcareController : Controller
     // ─── Admin: Musteriler ───
     public async Task<IActionResult> Musteriler()
     {
+        if (GetLoggedInMemberId() is null)
+        {
+            TempData["LoginError"] = "Yonetici paneline erismek icin giris yapin.";
+            return RedirectToAction(nameof(BireyselGiris));
+        }
+
         var members = await _context.Members.OrderByDescending(m => m.Id).ToListAsync();
         return View(members);
     }
@@ -255,11 +375,42 @@ public class RentcareController : Controller
     // ─── Admin: Kiralamalar (with member info) ───
     public async Task<IActionResult> YoneticiKiralamalar()
     {
+        if (GetLoggedInMemberId() is null)
+        {
+            TempData["LoginError"] = "Yonetici paneline erismek icin giris yapin.";
+            return RedirectToAction(nameof(BireyselGiris));
+        }
+
         var rentals = await _context.Rentals
             .Include(r => r.Car).ThenInclude(c => c!.Brand)
             .Include(r => r.Member)
             .OrderByDescending(r => r.StartDate)
             .ToListAsync();
         return View(rentals);
+    }
+
+    // ─── Arac Ara (JSON endpoint for search modal) ───
+    [HttpGet]
+    public async Task<IActionResult> AracAra(string q)
+    {
+        if (string.IsNullOrWhiteSpace(q))
+            return Json(new List<object>());
+
+        var cars = await _context.Cars.Include(c => c.Brand)
+            .Where(c => (c.Brand != null && c.Brand.Name.Contains(q)) ||
+                        c.Model.Contains(q) || c.PlateNumber.Contains(q))
+            .Take(10)
+            .Select(c => new
+            {
+                c.Id,
+                Brand = c.Brand != null ? c.Brand.Name : "",
+                c.Model,
+                c.DailyPrice,
+                c.IsAvailable,
+                c.FrontImageUrl
+            })
+            .ToListAsync();
+
+        return Json(cars);
     }
 }

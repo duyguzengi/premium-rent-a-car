@@ -3,6 +3,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RENTCARE Premium Araç Kiralama - İstanbul genelinde 10 noktada 7/24 lüks araç kiralama hizmeti." />
+    <meta name="keywords" content="araç kiralama, rent a car, İstanbul, premium araç, RENTCARE" />
+    <meta property="og:title" content="@ViewData["Title"] - RENTCARE" />
+    <meta property="og:description" content="RENTCARE Premium Araç Kiralama Hizmetleri" />
+    <meta property="og:type" content="website" />
     <title>@ViewData["Title"] - RENTCARE</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
           integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
@@ -32,12 +37,43 @@
                 <a asp-controller="Rentcare" asp-action="BireyselGiris" class="rc-top-btn active">BİREYSEL &Uuml;ye Girişi</a>
                 <a asp-controller="Rentcare" asp-action="UyeOl" class="rc-top-btn signup-btn">Rentcare'e &Uuml;ye Ol</a>
             }
-            <div class="rc-lang-select">
+            <div class="rc-lang-select" title="Dil: T&uuml;rk&ccedil;e">
                 <img src="https://flagcdn.com/w40/tr.png" alt="TR" class="flag-icon" />
                 <span>TR</span>
-                <i class="fas fa-chevron-down" style="font-size:0.6rem; margin-left:2px;"></i>
             </div>
         </div>
+
+        <!-- Hamburger for mobile -->
+        <button class="rc-hamburger" id="hamburgerBtn" aria-label="Men&uuml;">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- ===== MOBILE MENU OVERLAY ===== -->
+    <div class="rc-mobile-menu" id="mobileMenu">
+        <button class="rc-mobile-close" id="mobileCloseBtn"><i class="fas fa-times"></i></button>
+        <nav class="rc-mobile-nav">
+            @if (Context.Session.GetInt32("MemberId") != null)
+            {
+                <a asp-controller="Rentcare" asp-action="Profil"><i class="fas fa-user-circle"></i> @Context.Session.GetString("MemberName")</a>
+                <a asp-controller="Rentcare" asp-action="CikisYap"><i class="fas fa-sign-out-alt"></i> &Ccedil;ıkış Yap</a>
+            }
+            else
+            {
+                <a asp-controller="Rentcare" asp-action="BireyselGiris"><i class="fas fa-sign-in-alt"></i> Bireysel Giriş</a>
+                <a asp-controller="Rentcare" asp-action="KurumsalGiris"><i class="fas fa-building"></i> Kurumsal Giriş</a>
+                <a asp-controller="Rentcare" asp-action="UyeOl"><i class="fas fa-user-plus"></i> &Uuml;ye Ol</a>
+            }
+            <hr />
+            <a asp-controller="Rentcare" asp-action="Rezervasyon">Rezervasyon Y&ouml;netimi</a>
+            <a asp-controller="Rentcare" asp-action="Araclar">Ara&ccedil;lar</a>
+            <a asp-controller="Rentcare" asp-action="Kampanyalar">Kampanyalar</a>
+            <a asp-controller="Rentcare" asp-action="Ofisler">Ofisler</a>
+            <a asp-controller="Rentcare" asp-action="Hizmetler">Hizmetler</a>
+            <a asp-controller="Rentcare" asp-action="YurtDisi">Yurt Dışı Ara&ccedil; Kiralama</a>
+            <a asp-controller="Rentcare" asp-action="Iletisim">İletişim</a>
+            <a asp-controller="Rentcare" asp-action="Hakkimizda">Hakkımızda</a>
+        </nav>
     </div>
 
     <!-- ===== NAVIGATION BAR ===== -->
@@ -50,10 +86,22 @@
             <li><a asp-controller="Rentcare" asp-action="Hizmetler">Hizmetler</a></li>
             <li><a asp-controller="Rentcare" asp-action="YurtDisi">Yurt Dışı Ara&ccedil; Kiralama</a></li>
         </ul>
-        <button class="rc-nav-search" aria-label="Ara">
+        <button class="rc-nav-search" id="searchToggleBtn" aria-label="Ara">
             <i class="fas fa-search"></i>
         </button>
     </nav>
+
+    <!-- ===== SEARCH MODAL ===== -->
+    <div class="rc-search-modal" id="searchModal">
+        <div class="rc-search-modal-content">
+            <button class="rc-search-modal-close" id="searchCloseBtn"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-search"></i> Ara&ccedil; Ara</h3>
+            <form asp-controller="Rentcare" asp-action="Araclar" method="get" class="rc-search-form-inline">
+                <input type="text" name="arama" class="rc-form-input" placeholder="Marka, model veya plaka yazın..." autofocus />
+                <button type="submit" class="rc-btn-primary"><i class="fas fa-search"></i> ARA</button>
+            </form>
+        </div>
+    </div>
 
     <!-- ===== MAIN CONTENT ===== -->
     @RenderBody()
@@ -64,6 +112,7 @@
             <div class="rc-footer-col">
                 <h4>RENTCARE</h4>
                 <p>Premium araç kiralama hizmetleri. İstanbul genelinde 10 noktada 7/24 hizmetinizdeyiz.</p>
+                <p class="rc-footer-demo"><em>Bu bir &uuml;niversite demo projesidir.</em></p>
             </div>
             <div class="rc-footer-col">
                 <h4>Hızlı Linkler</h4>
@@ -72,13 +121,22 @@
                     <li><a asp-controller="Rentcare" asp-action="Kampanyalar">Kampanyalar</a></li>
                     <li><a asp-controller="Rentcare" asp-action="Ofisler">Ofisler</a></li>
                     <li><a asp-controller="Rentcare" asp-action="Hizmetler">Hizmetler</a></li>
+                    <li><a asp-controller="Rentcare" asp-action="SSS">S.S.S.</a></li>
+                </ul>
+            </div>
+            <div class="rc-footer-col">
+                <h4>Kurumsal</h4>
+                <ul>
+                    <li><a asp-controller="Rentcare" asp-action="Hakkimizda">Hakkımızda</a></li>
+                    <li><a asp-controller="Rentcare" asp-action="Iletisim">İletişim</a></li>
+                    <li><a asp-controller="Rentcare" asp-action="GizlilikPolitikasi">Gizlilik Politikası</a></li>
                 </ul>
             </div>
             <div class="rc-footer-col">
                 <h4>İletişim</h4>
-                <p><i class="fas fa-phone"></i> 0850 000 00 00</p>
-                <p><i class="fas fa-envelope"></i> info@rentcare.com.tr</p>
-                <p><i class="fas fa-map-marker-alt"></i> İstanbul, Türkiye</p>
+                <p><i class="fas fa-phone"></i> 0850 222 00 33</p>
+                <p><i class="fas fa-envelope"></i> info&#64;rentcare.com.tr</p>
+                <p><i class="fas fa-map-marker-alt"></i> Levent, Beşiktaş / İstanbul</p>
             </div>
         </div>
         <div class="rc-footer-bottom">

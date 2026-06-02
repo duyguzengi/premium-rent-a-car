@@ -13,7 +13,7 @@ public class HomeController : Controller
 
     public IActionResult Rentcare()
     {
-        return View();
+        return RedirectToAction("Index", "Rentcare");
     }
 
     public IActionResult Privacy()

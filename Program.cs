@@ -5,8 +5,8 @@ using MvcMimarisi.Middleware;
 var builder = WebApplication.CreateBuilder(args);
 
 // SQLite: Mac/Windows uyumlu tek dosya veritabani (universite demosu icin pratik).
-var dbPath = Path.Combine(builder.Environment.ContentRootPath, "premium_rentacar.db");
-var connectionString = $"Data Source={dbPath}";
+var connectionString = builder.Configuration.GetConnectionString("PremiumRentSqlite")
+    ?? $"Data Source={Path.Combine(builder.Environment.ContentRootPath, "premium_rentacar.db")}";
 
 builder.Services.AddDbContext<RentACarDbContext>(options =>
     options.UseSqlite(connectionString));
@@ -50,6 +50,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Rentcare}/{action=Index}/{id?}");
 
 app.Run();

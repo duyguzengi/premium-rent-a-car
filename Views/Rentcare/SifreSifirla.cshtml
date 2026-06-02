@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Şifre Sıfırlama";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Şifre Sıfırlama</h1>
+    <p>Şifrenizi sıfırlamak için kayıtlı bilgilerinizi girin.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-form-card rc-form-card-narrow">
+        <div class="rc-login-icon">
+            <i class="fas fa-key"></i>
+        </div>
+        <h2 class="rc-section-title text-center">Yeni Şifre Belirle</h2>
+
+        @if (TempData["SifreHata"] is string err)
+        {
+            <div class="rc-alert-error" style="margin-bottom:16px; padding:10px; background:#fdecea; border:1px solid #e0564b; border-radius:6px; color:#c0392b; text-align:center;">
+                <i class="fas fa-exclamation-circle"></i> @err
+            </div>
+        }
+
+        <form asp-action="SifreSifirla" asp-controller="Rentcare" method="post">
+            <div class="rc-form-group">
+                <label class="rc-form-label">Kayıtlı E-posta</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" class="rc-form-input" placeholder="ornek@email.com" required />
+                </div>
+            </div>
+            <div class="rc-form-group">
+                <label class="rc-form-label">TC Kimlik No</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-id-card"></i>
+                    <input type="text" name="tcKimlikNo" class="rc-form-input" placeholder="11 haneli TC kimlik" required maxlength="11" />
+                </div>
+            </div>
+            <div class="rc-form-group">
+                <label class="rc-form-label">Yeni Şifre</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="newPassword" class="rc-form-input" placeholder="En az 6 karakter" required minlength="6" />
+                </div>
+            </div>
+            <div class="rc-form-group">
+                <label class="rc-form-label">Yeni Şifre (Tekrar)</label>
+                <div class="rc-input-icon-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="confirmNewPassword" class="rc-form-input" placeholder="Şifreyi tekrar girin" required />
+                </div>
+            </div>
+            <button type="submit" class="rc-btn-primary w-100">
+                <i class="fas fa-save"></i> ŞİFREYİ GÜNCELLE
+            </button>
+        </form>
+
+        <div class="rc-login-footer">
+            <a asp-action="BireyselGiris" asp-controller="Rentcare" class="rc-btn-outline w-100">
+                <i class="fas fa-arrow-left"></i> Girişe Dön
+            </a>
+        </div>
+    </div>
+</div>
