@@ -23,6 +23,7 @@ public class Car
     public string Model { get; set; } = string.Empty;
 
     [Display(Name = "Model Yili")]
+    [Required(ErrorMessage = "Model yili zorunludur.")]
     [Range(1990, 2035, ErrorMessage = "Model yili 1990 ile 2035 arasinda olmalidir.")]
     public int Year { get; set; }
 
@@ -34,10 +35,11 @@ public class Car
     [RegularExpression(
         @"^\d{2}\s[A-ZÇĞİÖŞÜ]{1,3}\s\d{2,4}$",
         ErrorMessage = "Plaka formati gecersiz. Ornek: 34 ABC 123 (buyuk harf, tek bosluklar).")]
-    [StringLength(20)]
+    [StringLength(20, ErrorMessage = "Plaka en fazla 20 karakter olabilir.")]
     public string PlateNumber { get; set; } = string.Empty;
 
     [Display(Name = "Gunluk Kiralama Bedeli (TL)")]
+    [Required(ErrorMessage = "Gunluk kiralama bedeli zorunludur.")]
     [Range(500, 100000, ErrorMessage = "Gunluk fiyat 500 ile 100000 TL arasinda olmalidir.")]
     [Column(TypeName = "decimal(18,2)")]
     public decimal DailyPrice { get; set; }
@@ -46,6 +48,7 @@ public class Car
     public bool IsAvailable { get; set; } = true;
 
     [Display(Name = "Motor Gucu (HP)")]
+    [Required(ErrorMessage = "Motor gucu zorunludur.")]
     [Range(50, 2000, ErrorMessage = "Beygir gucu 50 ile 2000 arasinda olmalidir.")]
     public int HorsePower { get; set; }
 
@@ -56,22 +59,22 @@ public class Car
 
     [Display(Name = "Sanziman")]
     [Required(ErrorMessage = "Sanziman tipi zorunludur.")]
-    [StringLength(40)]
+    [StringLength(40, ErrorMessage = "Sanziman tipi en fazla 40 karakter olabilir.")]
     public string TransmissionType { get; set; } = string.Empty;
 
     [Display(Name = "Yakit Tipi")]
     [Required(ErrorMessage = "Yakit tipi zorunludur.")]
-    [StringLength(40)]
+    [StringLength(40, ErrorMessage = "Yakit tipi en fazla 40 karakter olabilir.")]
     public string FuelType { get; set; } = string.Empty;
 
     [Display(Name = "Cekis")]
     [Required(ErrorMessage = "Cekis tipi zorunludur.")]
-    [StringLength(60)]
+    [StringLength(60, ErrorMessage = "Cekis tipi en fazla 60 karakter olabilir.")]
     public string Drivetrain { get; set; } = string.Empty;
 
     [Display(Name = "0-100 km/h")]
     [Required(ErrorMessage = "0-100 hizlanma bilgisi zorunludur.")]
-    [StringLength(30)]
+    [StringLength(30, ErrorMessage = "Hizlanma bilgisi en fazla 30 karakter olabilir.")]
     public string Acceleration0To100 { get; set; } = string.Empty;
 
     [Display(Name = "On Gorsel URL")]
