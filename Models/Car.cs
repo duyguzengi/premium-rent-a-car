@@ -23,6 +23,7 @@ public class Car
     public string Model { get; set; } = string.Empty;
 
     [Display(Name = "Model Yili")]
+    [Required(ErrorMessage = "Model yili zorunludur.")]
     [Range(1990, 2035, ErrorMessage = "Model yili 1990 ile 2035 arasinda olmalidir.")]
     public int Year { get; set; }
 
@@ -38,6 +39,7 @@ public class Car
     public string PlateNumber { get; set; } = string.Empty;
 
     [Display(Name = "Gunluk Kiralama Bedeli (TL)")]
+    [Required(ErrorMessage = "Gunluk kiralama bedeli zorunludur.")]
     [Range(500, 100000, ErrorMessage = "Gunluk fiyat 500 ile 100000 TL arasinda olmalidir.")]
     [Column(TypeName = "decimal(18,2)")]
     public decimal DailyPrice { get; set; }
@@ -46,6 +48,7 @@ public class Car
     public bool IsAvailable { get; set; } = true;
 
     [Display(Name = "Motor Gucu (HP)")]
+    [Required(ErrorMessage = "Motor gucu zorunludur.")]
     [Range(50, 2000, ErrorMessage = "Beygir gucu 50 ile 2000 arasinda olmalidir.")]
     public int HorsePower { get; set; }
 
