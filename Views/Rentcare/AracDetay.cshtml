@@ -17,10 +17,10 @@
                 <img src="@Model.FrontImageUrl" alt="Ön Görsel" id="mainImage" />
             </div>
             <div class="rc-gallery-thumbs">
-                <img src="@Model.FrontImageUrl" alt="Ön" onclick="document.getElementById('mainImage').src=this.src" class="active" />
-                <img src="@Model.RearImageUrl" alt="Arka" onclick="document.getElementById('mainImage').src=this.src" />
-                <img src="@Model.SideImageUrl" alt="Yan" onclick="document.getElementById('mainImage').src=this.src" />
-                <img src="@Model.InteriorImageUrl" alt="İç" onclick="document.getElementById('mainImage').src=this.src" />
+                <img src="@Model.FrontImageUrl" alt="Ön" class="active" />
+                <img src="@Model.RearImageUrl" alt="Arka" />
+                <img src="@Model.SideImageUrl" alt="Yan" />
+                <img src="@Model.InteriorImageUrl" alt="İç" />
             </div>
         </div>
 
@@ -80,7 +80,7 @@
                 <div class="rc-detail-price">@Model.DailyPrice.ToString("N0") TL <small>/ gün</small></div>
                 @if (Model.IsAvailable)
                 {
-                    <a asp-action="Rezervasyon" class="rc-btn-primary">
+                    <a asp-action="Kirala" asp-route-id="@Model.Id" class="rc-btn-primary">
                         <i class="fas fa-calendar-check"></i> HEMEN KİRALA
                     </a>
                 }

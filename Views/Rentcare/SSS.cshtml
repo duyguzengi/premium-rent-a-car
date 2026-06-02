@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Sıkça Sorulan Sorular";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+}
+
+<div class="rc-page-banner">
+    <h1>Sıkça Sorulan Sorular</h1>
+    <p>En çok merak edilen soruların yanıtları.</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-faq-list">
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Araç kiralamak için hangi belgeler gereklidir?</h3>
+            <p>Araç kiralamak için geçerli bir ehliyet (en az 1 yıllık), TC kimlik kartı veya pasaport ve kredi kartı gerekmektedir. Ehliyet yaşı 21'den büyük olmalıdır.</p>
+        </div>
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Minimum kiralama süresi nedir?</h3>
+            <p>Minimum kiralama süresi 1 gündür (24 saat). Aylık ve yıllık kiralama seçenekleri de mevcuttur.</p>
+        </div>
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Araç teslim ve iade saatleri nelerdir?</h3>
+            <p>Havalimanı ofislerimiz 7/24 açıktır. Şehir içi ofislerimiz hafta içi 08:00-20:00, hafta sonu 09:00-18:00 arasında hizmet vermektedir.</p>
+        </div>
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Farklı bir noktaya iade yapabilir miyim?</h3>
+            <p>Evet, RENTCARE ofisleri arasında farklı noktadan iade yapabilirsiniz. Tek yön ücreti uygulanabilir.</p>
+        </div>
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Sigorta kapsamı nedir?</h3>
+            <p>Tüm araçlarımız zorunlu trafik sigortası ve kapsamlı kasko ile teslim edilir. İsteğe bağlı ek koruma paketleri de sunulmaktadır.</p>
+        </div>
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Yurt dışına çıkabilir miyim?</h3>
+            <p>Yurt dışı kiralama hizmetimiz mevcuttur. Detaylı bilgi için Yurt Dışı Araç Kiralama sayfamızı ziyaret edin veya 0850 222 00 33'ü arayın.</p>
+        </div>
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Yakıt politikası nedir?</h3>
+            <p>"Dolu al, dolu ver" politikası uygulanmaktadır. Aracı aldığınızdaki yakıt seviyesiyle iade etmeniz beklenir.</p>
+        </div>
+        <div class="rc-faq-item">
+            <h3><i class="fas fa-question-circle"></i> Rezervasyonumu nasıl iptal edebilirim?</h3>
+            <p>Kiralama başlangıcından 24 saat öncesine kadar ücretsiz iptal yapılabilir. Sonrasında 1 günlük kiralama bedeli tahsil edilir.</p>
+        </div>
+    </div>
+
+    <div class="text-center" style="margin-top:40px;">
+        <p style="color:#888;">Sorunuzun yanıtını bulamadınız mı?</p>
+        <a asp-action="Iletisim" asp-controller="Rentcare" class="rc-btn-primary">
+            <i class="fas fa-headset"></i> BİZE ULAŞIN
+        </a>
+    </div>
+</div>

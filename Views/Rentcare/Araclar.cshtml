@@ -2,6 +2,11 @@
 @{
     ViewData["Title"] = "Araçlar";
     Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+    var brands = ViewBag.Brands as List<MvcMimarisi.Models.Brand> ?? new List<MvcMimarisi.Models.Brand>();
+    var selectedMarka = ViewBag.SelectedMarka as string;
+    var selectedYakit = ViewBag.SelectedYakit as string;
+    var selectedSiralama = ViewBag.SelectedSiralama as string;
+    var searchQuery = ViewBag.SearchQuery as string;
 }
 
 <div class="rc-page-banner">
@@ -10,6 +15,50 @@
 </div>
 
 <div class="rc-content">
+    <!-- Filter Bar -->
+    <form asp-action="Araclar" method="get" class="rc-filter-bar">
+        <div class="rc-filter-group">
+            <label class="rc-filter-label">Marka</label>
+            <select name="marka" class="rc-form-input rc-form-input-sm" onchange="this.form.submit()">
+                <option value="">Tümü</option>
+                @foreach (var b in brands)
+                {
+                    <option value="@b.Name" selected="@(selectedMarka == b.Name ? "selected" : null)">@b.Name</option>
+                }
+            </select>
+        </div>
+        <div class="rc-filter-group">
+            <label class="rc-filter-label">Yakıt</label>
+            <select name="yakit" class="rc-form-input rc-form-input-sm" onchange="this.form.submit()">
+                <option value="">Tümü</option>
+                <option value="Benzin" selected="@(selectedYakit == "Benzin" ? "selected" : null)">Benzin</option>
+                <option value="Dizel" selected="@(selectedYakit == "Dizel" ? "selected" : null)">Dizel</option>
+                <option value="Elektrik" selected="@(selectedYakit == "Elektrik" ? "selected" : null)">Elektrik</option>
+            </select>
+        </div>
+        <div class="rc-filter-group">
+            <label class="rc-filter-label">Sıralama</label>
+            <select name="siralama" class="rc-form-input rc-form-input-sm" onchange="this.form.submit()">
+                <option value="">Varsayılan</option>
+                <option value="fiyat-artan" selected="@(selectedSiralama == "fiyat-artan" ? "selected" : null)">Fiyat (Artan)</option>
+                <option value="fiyat-azalan" selected="@(selectedSiralama == "fiyat-azalan" ? "selected" : null)">Fiyat (Azalan)</option>
+                <option value="yil" selected="@(selectedSiralama == "yil" ? "selected" : null)">Yıl (Yeni)</option>
+                <option value="guc" selected="@(selectedSiralama == "guc" ? "selected" : null)">Motor Gücü</option>
+            </select>
+        </div>
+        <div class="rc-filter-group">
+            <label class="rc-filter-label">Ara</label>
+            <input type="text" name="arama" class="rc-form-input rc-form-input-sm" placeholder="Marka veya model..." value="@searchQuery" />
+        </div>
+        <button type="submit" class="rc-btn-primary rc-btn-sm"><i class="fas fa-filter"></i> Filtrele</button>
+        @if (!string.IsNullOrEmpty(selectedMarka) || !string.IsNullOrEmpty(selectedYakit) || !string.IsNullOrEmpty(selectedSiralama) || !string.IsNullOrEmpty(searchQuery))
+        {
+            <a asp-action="Araclar" class="rc-btn-secondary rc-btn-sm"><i class="fas fa-times"></i> Temizle</a>
+        }
+    </form>
+
+    <p class="rc-result-count">Toplam <strong>@Model.Count()</strong> araç listeleniyor.</p>
+
     <div class="rc-car-grid">
         @foreach (var car in Model)
         {
@@ -48,7 +97,7 @@
                         </a>
                         @if (car.IsAvailable)
                         {
-                            <a asp-action="Rezervasyon" class="rc-btn-outline rc-btn-sm">
+                            <a asp-action="Kirala" asp-route-id="@car.Id" class="rc-btn-outline rc-btn-sm">
                                 <i class="fas fa-calendar-check"></i> Kirala
                             </a>
                         }
@@ -57,4 +106,13 @@
             </div>
         }
     </div>
+
+    @if (!Model.Any())
+    {
+        <div class="rc-empty-state">
+            <i class="fas fa-car"></i>
+            <p>Arama kriterlerinize uygun araç bulunamadı.</p>
+            <a asp-action="Araclar" class="rc-btn-primary rc-btn-sm">Tüm Araçları Göster</a>
+        </div>
+    }
 </div>

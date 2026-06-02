@@ -18,6 +18,8 @@ public class CarsController : Controller
         _context = context;
     }
 
+    private bool IsLoggedIn() => HttpContext.Session.GetInt32("MemberId") != null;
+
     public async Task<IActionResult> Index()
     {
         var cars = await _context.Cars

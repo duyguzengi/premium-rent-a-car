@@ -1,6 +1,7 @@
 @{
     ViewData["Title"] = "Rezervasyon Yönetimi";
     Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+    var sonuclar = ViewBag.SorguSonuclari as List<MvcMimarisi.Models.Rental>;
 }
 
 <div class="rc-page-banner">
@@ -9,23 +10,30 @@
 </div>
 
 <div class="rc-content">
+    @if (TempData["RezervasyonHata"] is string hata)
+    {
+        <div class="rc-alert-error" style="margin-bottom:16px; padding:12px; background:#fdecea; border:1px solid #e0564b; border-radius:6px; color:#c0392b; text-align:center;">
+            <i class="fas fa-exclamation-circle"></i> @hata
+        </div>
+    }
+
     <div class="rc-reserv-grid">
         <!-- Rezervasyon Sorgulama -->
         <div class="rc-form-card">
             <h2 class="rc-section-title"><i class="fas fa-search"></i> Rezervasyon Sorgula</h2>
-            <form>
+            <form asp-action="RezervasyonSorgula" asp-controller="Rentcare" method="post">
                 <div class="rc-form-group">
                     <label class="rc-form-label">Rezervasyon Numarası</label>
                     <div class="rc-input-icon-wrapper">
                         <i class="fas fa-hashtag"></i>
-                        <input type="text" class="rc-form-input" placeholder="RNT-000000" />
+                        <input type="text" name="sorguKodu" class="rc-form-input" placeholder="RNT-000000" />
                     </div>
                 </div>
                 <div class="rc-form-group">
                     <label class="rc-form-label">E-posta veya TC Kimlik No</label>
                     <div class="rc-input-icon-wrapper">
                         <i class="fas fa-user"></i>
-                        <input type="text" class="rc-form-input" placeholder="ornek@email.com veya TC No" />
+                        <input type="text" name="kimlik" class="rc-form-input" placeholder="ornek@email.com veya TC No" />
                     </div>
                 </div>
                 <button type="submit" class="rc-btn-primary w-100">
@@ -37,10 +45,10 @@
         <!-- Hızlı Kiralama -->
         <div class="rc-form-card">
             <h2 class="rc-section-title"><i class="fas fa-bolt"></i> Hızlı Kiralama</h2>
-            <form>
+            <form asp-action="Araclar" asp-controller="Rentcare" method="get">
                 <div class="rc-form-group">
                     <label class="rc-form-label">Alış Ofisi</label>
-                    <select class="rc-form-input">
+                    <select name="ofis" class="rc-form-input">
                         <option value="">Ofis seçiniz...</option>
                         <option>Atatürk Havalimanı</option>
                         <option>Sabiha Gökçen Havalimanı</option>
@@ -57,19 +65,53 @@
                 <div class="rc-form-row">
                     <div class="rc-form-group">
                         <label class="rc-form-label">Alış Tarihi</label>
-                        <input type="date" class="rc-form-input" />
+                        <input type="date" name="alis" class="rc-form-input" />
                     </div>
                     <div class="rc-form-group">
                         <label class="rc-form-label">İade Tarihi</label>
-                        <input type="date" class="rc-form-input" />
+                        <input type="date" name="iade" class="rc-form-input" />
                     </div>
                 </div>
-                <a asp-action="Araclar" class="rc-btn-primary w-100 text-center d-block">
+                <button type="submit" class="rc-btn-primary w-100">
                     <i class="fas fa-car"></i> ARAÇLARI GÖR
-                </a>
+                </button>
             </form>
         </div>
     </div>
+
+    @if (sonuclar != null && sonuclar.Any())
+    {
+        <div class="rc-form-card" style="margin-top:24px;">
+            <h2 class="rc-section-title"><i class="fas fa-list"></i> Sorgu Sonuçları (@sonuclar.Count kayıt)</h2>
+            <div class="table-responsive">
+                <table class="table table-striped" style="font-size:0.9rem;">
+                    <thead style="background:#E30613; color:#fff;">
+                        <tr>
+                            <th>Rez. No</th>
+                            <th>Araç</th>
+                            <th>Müşteri</th>
+                            <th>Başlangıç</th>
+                            <th>Bitiş</th>
+                            <th>Toplam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in sonuclar)
+                        {
+                            <tr>
+                                <td>RNT-@r.Id.ToString("D6")</td>
+                                <td>@r.Car?.Brand?.Name @r.Car?.Model</td>
+                                <td>@r.CustomerFullName</td>
+                                <td>@r.StartDate.ToString("dd.MM.yyyy")</td>
+                                <td>@r.EndDate.ToString("dd.MM.yyyy")</td>
+                                <td>@r.TotalPrice.ToString("N0") TL</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
 
     <!-- Kiralama Adımları -->
     <div class="rc-steps">

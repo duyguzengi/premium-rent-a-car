@@ -18,6 +18,8 @@ public class RentalsController : Controller
         _context = context;
     }
 
+    private bool IsLoggedIn() => HttpContext.Session.GetInt32("MemberId") != null;
+
     public async Task<IActionResult> Index()
     {
         // Juri sorusu: "Neden ThenInclude?" -> Rental -> Car -> Brand zincirini eager load eder; N+1 sorgu engellenir.

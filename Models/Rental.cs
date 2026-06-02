@@ -42,4 +42,10 @@ public class Rental
     [Range(0, 10_000_000, ErrorMessage = "Toplam tutar gecerli aralikta olmalidir.")]
     [Column(TypeName = "decimal(18,2)")]
     public decimal TotalPrice { get; set; }
+
+    [Display(Name = "Uye")]
+    public int? MemberId { get; set; }
+
+    [ForeignKey(nameof(MemberId))]
+    public Member? Member { get; set; }
 }

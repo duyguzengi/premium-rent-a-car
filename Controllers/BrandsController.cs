@@ -17,6 +17,8 @@ public class BrandsController : Controller
         _context = context;
     }
 
+    private bool IsLoggedIn() => HttpContext.Session.GetInt32("MemberId") != null;
+
     public async Task<IActionResult> Index()
     {
         return View(await _context.Brands.AsNoTracking().OrderBy(b => b.Name).ToListAsync());

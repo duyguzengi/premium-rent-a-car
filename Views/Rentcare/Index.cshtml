@@ -20,15 +20,22 @@
     <div class="rc-search-box">
         <div class="rc-search-section location-section">
             <span class="rc-search-label">TESLİMAT KONUMU</span>
-            <div class="rc-input-group">
+            <div class="rc-input-group" style="position:relative;">
                 <span class="input-icon"><i class="fas fa-search"></i></span>
-                <input type="text" placeholder="Konum Seçiniz" id="locationInput" />
+                <input type="text" placeholder="Konum Seçiniz" id="locationInput" autocomplete="off" />
                 <span class="input-icon input-icon-right"><i class="fas fa-map-marker-alt"></i></span>
+                <div class="rc-autocomplete-dropdown" id="locationDropdown"></div>
             </div>
             <label class="rc-checkbox-row">
-                <input type="checkbox" />
+                <input type="checkbox" id="diffLocationCheckbox" />
                 Farklı bir noktaya teslim etmek istiyorum.
             </label>
+            <div id="diffLocationInput" style="display:none; margin-top:6px;">
+                <div class="rc-input-group">
+                    <span class="input-icon"><i class="fas fa-map-marker-alt"></i></span>
+                    <input type="text" placeholder="İade Konumu Seçiniz" />
+                </div>
+            </div>
         </div>
         <div class="rc-search-section">
             <span class="rc-search-label">Alış Tarihi</span>
@@ -61,7 +68,22 @@
         </div>
         <div class="rc-search-section action-section">
             <a href="@Url.Action("Araclar", "Rentcare")" class="rc-rent-btn" id="rentBtn">ARAÇLARI GÖR &rsaquo;</a>
-            <span class="rc-discount-link">RENTCARE İNDİRİM NUMARASI &rsaquo;</span>
+            <a href="#" class="rc-discount-link" id="discountLink">RENTCARE İNDİRİM NUMARASI &rsaquo;</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== DISCOUNT MODAL ===== -->
+<div class="rc-search-modal" id="discountModal">
+    <div class="rc-search-modal-content">
+        <button class="rc-search-modal-close" id="discountCloseBtn"><i class="fas fa-times"></i></button>
+        <h3><i class="fas fa-tag"></i> İndirim Numarası</h3>
+        <p style="color:#666; margin-bottom:16px;">Kupon veya indirim kodunuzu girerek özel fırsatlardan yararlanın.</p>
+        <div class="rc-search-form-inline">
+            <input type="text" class="rc-form-input" placeholder="İndirim kodunuzu girin..." />
+            <button class="rc-btn-primary" onclick="this.innerHTML='<i class=\'fas fa-check\'></i> Kod uygulandı!'; this.disabled=true;">
+                <i class="fas fa-check"></i> UYGULA
+            </button>
         </div>
     </div>
 </div>
@@ -76,14 +98,12 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Date defaults
         var today = new Date();
         var end = new Date(today);
         end.setDate(end.getDate() + 2);
         document.getElementById('startDate').valueAsDate = today;
         document.getElementById('endDate').valueAsDate = end;
 
-        // Leaflet Map
         var map = L.map('leafletMap').setView([41.015, 29.00], 11);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors',
