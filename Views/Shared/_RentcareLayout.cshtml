@@ -17,9 +17,21 @@
     <div class="rc-top-bar">
         <a asp-controller="Rentcare" asp-action="Index" class="rc-logo">RENTCARE</a>
         <div class="rc-top-actions">
-            <a asp-controller="Rentcare" asp-action="KurumsalGiris" class="rc-top-btn">KURUMSAL &Uuml;ye Girişi</a>
-            <a asp-controller="Rentcare" asp-action="BireyselGiris" class="rc-top-btn active">BİREYSEL &Uuml;ye Girişi</a>
-            <a asp-controller="Rentcare" asp-action="UyeOl" class="rc-top-btn signup-btn">Rentcare'e &Uuml;ye Ol</a>
+            @if (Context.Session.GetInt32("MemberId") != null)
+            {
+                <a asp-controller="Rentcare" asp-action="Profil" class="rc-top-btn">
+                    <i class="fas fa-user-circle"></i> @Context.Session.GetString("MemberName")
+                </a>
+                <a asp-controller="Rentcare" asp-action="CikisYap" class="rc-top-btn signup-btn">
+                    <i class="fas fa-sign-out-alt"></i> &Ccedil;ıkış Yap
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Rentcare" asp-action="KurumsalGiris" class="rc-top-btn">KURUMSAL &Uuml;ye Girişi</a>
+                <a asp-controller="Rentcare" asp-action="BireyselGiris" class="rc-top-btn active">BİREYSEL &Uuml;ye Girişi</a>
+                <a asp-controller="Rentcare" asp-action="UyeOl" class="rc-top-btn signup-btn">Rentcare'e &Uuml;ye Ol</a>
+            }
             <div class="rc-lang-select">
                 <img src="https://flagcdn.com/w40/tr.png" alt="TR" class="flag-icon" />
                 <span>TR</span>

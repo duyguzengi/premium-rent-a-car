@@ -48,7 +48,7 @@
                         </a>
                         @if (car.IsAvailable)
                         {
-                            <a asp-action="Rezervasyon" class="rc-btn-outline rc-btn-sm">
+                            <a asp-action="Kirala" asp-route-id="@car.Id" class="rc-btn-outline rc-btn-sm">
                                 <i class="fas fa-calendar-check"></i> Kirala
                             </a>
                         }

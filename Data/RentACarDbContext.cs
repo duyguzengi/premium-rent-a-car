@@ -17,6 +17,7 @@ public class RentACarDbContext : DbContext
     public DbSet<Brand> Brands => Set<Brand>();
     public DbSet<Car> Cars => Set<Car>();
     public DbSet<Rental> Rentals => Set<Rental>();
+    public DbSet<Member> Members => Set<Member>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -44,6 +45,18 @@ public class RentACarDbContext : DbContext
             .WithMany(c => c.Rentals)
             .HasForeignKey(r => r.CarId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Member (1) ----< (N) Rental (optional)
+        modelBuilder.Entity<Rental>()
+            .HasOne(r => r.Member)
+            .WithMany()
+            .HasForeignKey(r => r.MemberId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        // Member: unique email
+        modelBuilder.Entity<Member>()
+            .HasIndex(m => m.Email)
+            .IsUnique();
 
         // --- HasData (talep): Markalar + premium araclar (BMW M4 / AMG GT / Audi RS6) ---
         // Not: Ilk kurulumda veri garantisi icin ayrica <see cref="PremiumRentSeed"/> calisir (bos DB).

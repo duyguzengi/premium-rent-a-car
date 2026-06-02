@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = "Araç Kirala";
+    Layout = "~/Views/Shared/_RentcareLayout.cshtml";
+    var car = ViewBag.Car as MvcMimarisi.Models.Car;
+    var member = ViewBag.Member as MvcMimarisi.Models.Member;
+}
+
+@if (TempData["Toast"] is string toast)
+{
+    <div class="rc-toast">
+        <i class="fas fa-check-circle"></i> @toast
+    </div>
+}
+
+<div class="rc-page-banner">
+    <h1>Araç Kirala</h1>
+    <p>@car?.Brand?.Name @car?.Model — Kiralama bilgilerinizi girin</p>
+</div>
+
+<div class="rc-content">
+    <div class="rc-form-card" style="max-width:800px; margin:0 auto;">
+        <div asp-validation-summary="All" class="rc-alert-error"></div>
+
+        <div style="display:flex; gap:24px; margin-bottom:24px; flex-wrap:wrap;">
+            <div style="flex:0 0 280px;">
+                <img src="@car?.FrontImageUrl" alt="@car?.Model" style="width:100%; border-radius:10px;" />
+            </div>
+            <div style="flex:1; min-width:200px;">
+                <h2 style="color:#E30613; margin-bottom:8px;">@car?.Brand?.Name @car?.Model</h2>
+                <p><i class="fas fa-calendar"></i> @car?.Year &middot; <i class="fas fa-id-badge"></i> @car?.PlateNumber</p>
+                <p><i class="fas fa-horse-head"></i> @car?.HorsePower HP &middot; <i class="fas fa-gas-pump"></i> @car?.FuelType</p>
+                <p><i class="fas fa-cog"></i> @car?.TransmissionType &middot; <i class="fas fa-road"></i> @car?.Drivetrain</p>
+                <div style="margin-top:12px; padding:12px; background:#fef2f2; border-radius:8px; text-align:center;">
+                    <span style="font-size:1.5rem; font-weight:700; color:#E30613;">@car?.DailyPrice.ToString("N0") TL</span>
+                    <span style="font-size:0.85rem; color:#666;"> / gün</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="rc-divider" />
+
+        <h3 class="rc-section-title"><i class="fas fa-user"></i> Kiralayan Bilgileri</h3>
+        <div class="rc-form-row">
+            <div class="rc-form-group">
+                <label class="rc-form-label">Ad Soyad</label>
+                <input type="text" class="rc-form-input" value="@member?.FirstName @member?.LastName" readonly style="background:#e9ecef;" />
+            </div>
+            <div class="rc-form-group">
+                <label class="rc-form-label">TC Kimlik No</label>
+                <input type="text" class="rc-form-input" value="@member?.TcKimlikNo" readonly style="background:#e9ecef;" />
+            </div>
+        </div>
+        <div class="rc-form-group">
+            <label class="rc-form-label">E-posta</label>
+            <input type="email" class="rc-form-input" value="@member?.Email" readonly style="background:#e9ecef;" />
+        </div>
+
+        <hr class="rc-divider" />
+
+        <h3 class="rc-section-title"><i class="fas fa-calendar-alt"></i> Kiralama Tarihleri</h3>
+        <form asp-action="Kirala" asp-controller="Rentcare" method="post">
+            <input type="hidden" name="carId" value="@car?.Id" />
+            <div class="rc-form-row">
+                <div class="rc-form-group">
+                    <label class="rc-form-label">Alış Tarihi</label>
+                    <input type="date" name="startDate" class="rc-form-input" required min="@DateTime.Today.ToString("yyyy-MM-dd")" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="rc-form-group">
+                    <label class="rc-form-label">İade Tarihi</label>
+                    <input type="date" name="endDate" class="rc-form-input" required min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" value="@DateTime.Today.AddDays(3).ToString("yyyy-MM-dd")" />
+                </div>
+            </div>
+
+            <div style="margin-top:16px; padding:16px; background:#f0fdf4; border:1px solid #22c55e; border-radius:8px; text-align:center;">
+                <p style="margin:0; color:#16a34a; font-weight:600;">
+                    <i class="fas fa-info-circle"></i> Günlük ücret: @car?.DailyPrice.ToString("N0") TL — Toplam tutar kiralama süresine göre hesaplanacaktır.
+                </p>
+            </div>
+
+            <div class="rc-form-actions" style="margin-top:24px;">
+                <button type="submit" class="rc-btn-primary">
+                    <i class="fas fa-check-circle"></i> KİRALAMAYI ONAYLA
+                </button>
+                <a asp-action="AracDetay" asp-controller="Rentcare" asp-route-id="@car?.Id" class="rc-btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

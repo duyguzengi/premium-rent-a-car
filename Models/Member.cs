@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MvcMimarisi.Models;
 
@@ -40,6 +41,7 @@ public class Member
     [DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 
+    [NotMapped]
     [Display(Name = "Sifre Tekrar")]
     [Required(ErrorMessage = "Sifre tekrari zorunludur.")]
     [Compare(nameof(Password), ErrorMessage = "Sifreler uyusmuyor.")]

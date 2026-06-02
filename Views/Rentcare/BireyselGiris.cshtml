@@ -15,6 +15,13 @@
         </div>
         <h2 class="rc-section-title text-center">Bireysel Giriş</h2>
 
+        @if (TempData["LoginError"] is string err)
+        {
+            <div class="rc-alert-error" style="margin-bottom:16px; padding:10px; background:#fdecea; border:1px solid #e0564b; border-radius:6px; color:#c0392b; text-align:center;">
+                <i class="fas fa-exclamation-circle"></i> @err
+            </div>
+        }
+
         <form asp-action="BireyselGiris" asp-controller="Rentcare" method="post">
             <div class="rc-form-group">
                 <label class="rc-form-label">E-posta</label>
