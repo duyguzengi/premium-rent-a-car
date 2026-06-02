@@ -23,11 +23,18 @@ builder.Services.AddSession(options =>
 
 var app = builder.Build();
 
-// Code-First: migration + bos DB ise premium filo seed (HasData ile ayni icerik).
+// Code-First: migration veya EnsureCreated ile DB olustur, sonra seed data ekle.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<RentACarDbContext>();
-    db.Database.Migrate();
+    try
+    {
+        db.Database.Migrate();
+    }
+    catch
+    {
+        db.Database.EnsureCreated();
+    }
     PremiumRentSeed.EnsurePremiumFleetAsync(db).GetAwaiter().GetResult();
 }
 
